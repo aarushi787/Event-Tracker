@@ -4,6 +4,7 @@ import { auth } from "@/auth";
 import { getCalendarData } from "@/lib/calendar";
 import { buildCalendarItems } from "@/lib/calendar-events";
 import { getAllUserActionItems } from "@/lib/notes";
+import { generateCalendarToken } from "@/lib/calendar-token";
 import { CalendarView } from "@/components/calendar/calendar-view";
 
 export const metadata: Metadata = {
@@ -24,12 +25,16 @@ export default async function CalendarPage() {
     userId ? getAllUserActionItems(userId) : Promise.resolve([]),
   ]);
   const items = buildCalendarItems(events, personalEvents, userEvents);
+  const feedUrl = userId
+    ? `${process.env.APP_BASE_URL ?? ""}/api/calendar/${generateCalendarToken(userId)}`
+    : null;
 
   return (
     <CalendarView
       items={items}
       actionItems={actionItems}
       isLoggedIn={Boolean(session?.user)}
+      feedUrl={feedUrl}
     />
   );
 }

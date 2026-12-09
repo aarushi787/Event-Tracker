@@ -13,6 +13,7 @@ import { toggleActionItemAction } from "@/lib/actions/action-items"
 import { CalendarFilters } from "@/components/calendar/calendar-filters"
 import { EventDetailDialog } from "@/components/calendar/event-detail-dialog"
 import { AddPersonalEventDialog } from "@/components/calendar/add-personal-event-dialog"
+import { SubscribeButton } from "@/components/calendar/subscribe-calendar-button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { cn } from "cn"
 
@@ -22,6 +23,7 @@ interface CalendarViewProps {
   items: CalendarItem[]
   actionItems: ActionItemWithEvent[]
   isLoggedIn: boolean
+  feedUrl?: string | null
 }
 
 const MONTH_LABEL_FORMATTER = new Intl.DateTimeFormat("en-IN", {
@@ -59,7 +61,7 @@ function statusBadge(item: CalendarItem): { label: string; className: string } |
   return null
 }
 
-export function CalendarView({ items, actionItems, isLoggedIn }: CalendarViewProps) {
+export function CalendarView({ items, actionItems, isLoggedIn, feedUrl }: CalendarViewProps) {
   const [search, setSearch] = useState("")
   const [selectedCategories, setSelectedCategories] = useState<Set<EventCategory>>(new Set())
   const [selectedModes, setSelectedModes] = useState<Set<EventMode>>(new Set())
@@ -263,6 +265,7 @@ export function CalendarView({ items, actionItems, isLoggedIn }: CalendarViewPro
             Free only
           </button>
           {isLoggedIn && <AddPersonalEventDialog />}
+          {isLoggedIn && feedUrl && <SubscribeButton feedUrl={feedUrl} />}
         </div>
       </section>
 

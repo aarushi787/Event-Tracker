@@ -214,9 +214,17 @@ export default async function EventPage({ params }: EventPageProps) {
         )}
       </div>
 
-      <div className="mt-8">
+      <div className="mt-8 flex flex-wrap gap-2">
         <Button nativeButton={false} render={<a href={event.primaryUrl} target="_blank" rel="noopener noreferrer" />} size="lg">
           Register
+        </Button>
+        <Button
+          nativeButton={false}
+          render={<a href={`/api/events/${event.slug}/ics`} />}
+          variant="outline"
+          size="lg"
+        >
+          Add to calendar
         </Button>
       </div>
 
