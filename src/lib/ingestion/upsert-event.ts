@@ -2,7 +2,31 @@ import { prisma } from "@/lib/prisma"
 import { classifyEvent } from "@/lib/ingestion/classifier"
 import { buildFingerprint, buildContentHash } from "@/lib/ingestion/fingerprint"
 import { generateUniqueSlug } from "@/lib/slugify"
+import { sendPushNotification } from "@/lib/push"
 import type { RawEvent, SourceConfig } from "@/lib/ingestion/types"
+
+async function notifyTrackersOfChange(eventId: string, slug: string, title: string): Promise<void> {
+  const trackers = await prisma.userEvent.findMany({
+    where: { eventId, status: { in: ["registered", "going"] } },
+    select: { userId: true },
+  })
+
+  for (const tracker of trackers) {
+    const body = `${title} has been updated — check the details.`
+    const url = `/events/${slug}`
+
+    await prisma.notification.create({
+      data: { userId: tracker.userId, eventId, title: "Event updated", body, url },
+    })
+
+    const subscriptions = await prisma.pushSubscription.findMany({
+      where: { userId: tracker.userId },
+    })
+    for (const subscription of subscriptions) {
+      await sendPushNotification(subscription, { title: "Event updated", body, url })
+    }
+  }
+}
 
 export type UpsertOutcome = "created" | "updated" | "unchanged" | "skipped_not_ai"
 
@@ -54,6 +78,7 @@ export async function upsertEventFromRaw(raw: RawEvent, source: SourceConfig): P
         contentHash,
       },
     })
+    await notifyTrackersOfChange(existing.id, existing.slug, raw.title)
     return "updated"
   }
 

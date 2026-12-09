@@ -4,6 +4,9 @@ import { revalidatePath } from "next/cache"
 import { auth } from "@/auth"
 import { prisma } from "@/lib/prisma"
 import type { UserEventStatus } from "@/generated/prisma/enums"
+import { cancelEventReminders, scheduleEventReminders } from "@/lib/reminders"
+
+const REMINDER_STATUSES: UserEventStatus[] = ["registered", "going"]
 
 export async function setEventStatusAction(
   eventId: string,
@@ -20,6 +23,24 @@ export async function setEventStatusAction(
     create: { userId: session.user.id, eventId, status },
     update: { status },
   })
+
+  if (REMINDER_STATUSES.includes(status)) {
+    const [event, user] = await Promise.all([
+      prisma.event.findUnique({
+        where: { id: eventId },
+        select: { id: true, startAt: true, registrationDeadline: true, lat: true, lng: true },
+      }),
+      prisma.user.findUnique({
+        where: { id: session.user.id },
+        select: { homeLat: true, homeLng: true },
+      }),
+    ])
+    if (event && user) {
+      await scheduleEventReminders(session.user.id, event, user)
+    }
+  } else {
+    await cancelEventReminders(session.user.id, eventId)
+  }
 
   revalidatePath(`/events/${slug}`)
 }
