@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { io } from "next/cache";
 import { auth } from "@/auth";
 import { searchUserNotes, getAllUserActionItems } from "@/lib/notes";
 import { Badge } from "@/components/ui/badge";
@@ -21,6 +22,7 @@ interface NotesPageProps {
 }
 
 export default async function NotesPage({ searchParams }: NotesPageProps) {
+  await io();
   const session = await auth();
 
   if (!session?.user) {
@@ -38,7 +40,7 @@ export default async function NotesPage({ searchParams }: NotesPageProps) {
     <div className="mx-auto max-w-3xl px-4 py-10">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold tracking-tight">Your notes</h1>
-        <Button render={<a href="/api/notes/export" />} variant="outline" size="sm">
+        <Button nativeButton={false} render={<a href="/api/notes/export" />} variant="outline" size="sm">
           Export Markdown
         </Button>
       </div>

@@ -1,9 +1,13 @@
 import Link from "next/link"
+import { io } from "next/cache"
 import { auth } from "@/auth"
 import { logoutAction } from "@/lib/actions/auth"
 import { Button } from "@/components/ui/button"
 
 export async function SiteNav() {
+  // auth() reads cookies() then synchronously generates a token value;
+  // io() forces the suspend point before that read during prerendering.
+  await io()
   const session = await auth()
 
   return (
@@ -23,7 +27,7 @@ export async function SiteNav() {
       ) : (
         <>
           <Link href="/login">Log in</Link>
-          <Button render={<Link href="/signup" />} size="sm">
+          <Button nativeButton={false} render={<Link href="/signup" />} size="sm">
             Sign up
           </Button>
         </>

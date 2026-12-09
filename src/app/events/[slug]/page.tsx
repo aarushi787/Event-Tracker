@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { io } from "next/cache";
 import { auth } from "@/auth";
 import { getEventBySlug } from "@/lib/events";
 import { getUserEvent } from "@/lib/user-events";
@@ -18,6 +19,7 @@ interface EventStatusSectionProps {
 }
 
 async function EventStatusSection({ event }: EventStatusSectionProps) {
+  await io();
   const session = await auth();
   const userEvent = session?.user
     ? await getUserEvent(session.user.id, event.id)
@@ -207,7 +209,7 @@ export default async function EventPage({ params }: EventPageProps) {
       </div>
 
       <div className="mt-8">
-        <Button render={<a href={event.primaryUrl} target="_blank" rel="noopener noreferrer" />} size="lg">
+        <Button nativeButton={false} render={<a href={event.primaryUrl} target="_blank" rel="noopener noreferrer" />} size="lg">
           Register
         </Button>
       </div>

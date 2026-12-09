@@ -1,3 +1,4 @@
+import { io } from "next/cache"
 import { auth } from "@/auth"
 import { getEventNotesData } from "@/lib/notes"
 import { NoteEditor } from "@/components/notes/note-editor"
@@ -11,6 +12,7 @@ interface EventNotesSectionProps {
 }
 
 export async function EventNotesSection({ eventId, slug }: EventNotesSectionProps) {
+  await io()
   const session = await auth()
 
   if (!session?.user) {

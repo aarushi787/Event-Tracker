@@ -13,7 +13,7 @@ export default function Home() {
         full details and the original registration link.
       </p>
       <div className="mt-8 flex gap-4">
-        <Button render={<Link href="/events" />} size="lg">
+        <Button nativeButton={false} render={<Link href="/events" />} size="lg">
           Browse events
         </Button>
       </div>

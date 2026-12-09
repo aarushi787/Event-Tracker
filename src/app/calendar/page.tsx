@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { io } from "next/cache";
 import { auth } from "@/auth";
 import { getCalendarData } from "@/lib/calendar";
 import { buildCalendarItems } from "@/lib/calendar-events";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 export const instant = false;
 
 export default async function CalendarPage() {
+  await io();
   const session = await auth();
   const userId = session?.user?.id ?? null;
   const { events, personalEvents, userEvents } = await getCalendarData(userId);

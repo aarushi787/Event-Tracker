@@ -69,7 +69,7 @@ export function EventDetailDialog({ item, onClose, isClashing }: EventDetailDial
 
             <DialogFooter>
               {item.kind === "event" && item.slug && (
-                <Button render={<Link href={`/events/${item.slug}`} />} variant="outline">
+                <Button nativeButton={false} render={<Link href={`/events/${item.slug}`} />} variant="outline">
                   View event
                 </Button>
               )}
