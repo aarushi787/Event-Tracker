@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Instrument_Serif, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { SiteNav } from "@/components/site-nav";
+import { PwaRegister } from "@/components/pwa-register";
 import "./globals.css";
 
 const sans = Plus_Jakarta_Sans({
@@ -27,6 +28,15 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Pune AI Events",
   description: "Every AI event in Pune, in one calendar.",
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: "/icons/icon-192.png",
+    apple: "/icons/icon-192.png",
+  },
+};
+
+export const viewport = {
+  themeColor: "#c2410c",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -57,6 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </header>
         <main className="flex-1">{children}</main>
+        <PwaRegister />
       </body>
     </html>
   );
