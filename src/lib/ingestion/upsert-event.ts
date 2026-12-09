@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma"
-import { classifyEvent } from "@/lib/ingestion/classifier"
+import { classifyEventWithAi } from "@/lib/ingestion/llm-classifier"
 import { buildFingerprint, buildContentHash } from "@/lib/ingestion/fingerprint"
 import { createEventWithUniqueSlug } from "@/lib/slugify"
 import { sendPushNotification } from "@/lib/push"
@@ -49,7 +49,7 @@ async function linkEventSource(eventId: string, source: SourceConfig): Promise<v
 }
 
 export async function upsertEventFromRaw(raw: RawEvent, source: SourceConfig): Promise<UpsertOutcome> {
-  const classification = classifyEvent(raw.title, raw.description)
+  const classification = await classifyEventWithAi(raw.title, raw.description)
 
   if (!classification.isAiRelated) {
     return "skipped_not_ai"

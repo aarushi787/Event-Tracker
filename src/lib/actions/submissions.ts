@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache"
 import { prisma } from "@/lib/prisma"
-import { classifyEvent } from "@/lib/ingestion/classifier"
+import { classifyEventWithAi } from "@/lib/ingestion/llm-classifier"
 import { buildFingerprint, buildContentHash } from "@/lib/ingestion/fingerprint"
 import { createEventWithUniqueSlug } from "@/lib/slugify"
 import { submissionSchema } from "@/lib/validation/submission"
@@ -43,7 +43,7 @@ export async function submitEventAction(
   const endAt = data.endAt ? new Date(data.endAt) : null
   const description = data.description || null
 
-  const classification = classifyEvent(data.title, description)
+  const classification = await classifyEventWithAi(data.title, description)
 
   const fingerprintInput = {
     title: data.title,
