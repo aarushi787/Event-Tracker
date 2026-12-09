@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { EventStatusControl } from "@/components/event-status-control";
+import { EventNotesSection } from "@/components/notes/event-notes-section";
 import type { Event } from "@/generated/prisma/client";
 
 interface EventStatusSectionProps {
@@ -215,6 +216,10 @@ export default async function EventPage({ params }: EventPageProps) {
 
       <Suspense fallback={<div className="h-9" />}>
         <EventStatusSection event={event} />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <EventNotesSection eventId={event.id} slug={event.slug} />
       </Suspense>
     </div>
   );
