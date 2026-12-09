@@ -56,6 +56,10 @@ interface EventPageProps {
   params: Promise<{ slug: string }>;
 }
 
+// Event detail is looked up by a dynamic slug with no generateStaticParams,
+// so there is no static shell worth prerendering here.
+export const instant = false;
+
 export async function generateMetadata({
   params,
 }: EventPageProps): Promise<Metadata> {
