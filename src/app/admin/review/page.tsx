@@ -1,0 +1,74 @@
+import type { Metadata } from "next"
+import { io } from "next/cache"
+import { prisma } from "@/lib/prisma"
+import { requireAdmin } from "@/lib/admin"
+import { categoryLabels, modeLabels } from "@/lib/event-meta"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { approveEventAction, rejectEventAction } from "@/lib/actions/admin-review"
+
+export const metadata: Metadata = {
+  title: "Review queue | Pune AI Events",
+  description: "Admin queue of events awaiting review.",
+}
+
+export const instant = false
+
+export default async function AdminReviewPage() {
+  await io()
+  await requireAdmin()
+
+  const events = await prisma.event.findMany({
+    where: { needsReview: true },
+    orderBy: { createdAt: "desc" },
+    include: { sources: { select: { sourceName: true, sourceUrl: true } } },
+  })
+
+  return (
+    <main className="mx-auto max-w-3xl px-4 py-10">
+      <h1 className="mb-6 text-2xl font-semibold">Review queue ({events.length})</h1>
+
+      {events.length === 0 ? (
+        <p className="text-sm text-muted-foreground">Nothing needs review right now.</p>
+      ) : (
+        <ul className="flex flex-col gap-4">
+          {events.map((event) => (
+            <li key={event.id} className="rounded-lg border p-4">
+              <div className="mb-2 flex flex-wrap items-center gap-2">
+                <h2 className="font-medium">{event.title}</h2>
+                <Badge variant="secondary">{categoryLabels[event.category]}</Badge>
+                <Badge variant="outline">{modeLabels[event.mode]}</Badge>
+                <Badge variant="outline">conf. {Math.round(event.aiConfidence * 100)}%</Badge>
+              </div>
+              <p className="mb-1 text-sm text-muted-foreground">
+                {event.startAt.toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}
+                {event.venueName ? ` · ${event.venueName}` : ""}
+              </p>
+              {event.description && (
+                <p className="mb-2 line-clamp-3 text-sm text-muted-foreground">{event.description}</p>
+              )}
+              <p className="mb-3 text-xs text-muted-foreground">
+                Source: {event.sources.map((s) => s.sourceName).join(", ") || "unknown"} ·{" "}
+                <a href={event.primaryUrl} target="_blank" rel="noopener noreferrer" className="underline">
+                  {event.primaryUrl}
+                </a>
+              </p>
+              <div className="flex gap-2">
+                <form action={approveEventAction.bind(null, event.id)}>
+                  <Button type="submit" size="sm" nativeButton>
+                    Approve
+                  </Button>
+                </form>
+                <form action={rejectEventAction.bind(null, event.id)}>
+                  <Button type="submit" size="sm" variant="destructive" nativeButton>
+                    Reject
+                  </Button>
+                </form>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </main>
+  )
+}

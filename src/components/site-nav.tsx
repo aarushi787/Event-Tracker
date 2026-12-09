@@ -21,10 +21,26 @@ export async function SiteNav() {
       <Link href="/calendar" className="hover:text-ink">
         Calendar
       </Link>
+      <Link href="/map" className="hover:text-ink">
+        Map
+      </Link>
+      <Link href="/submit" className="hover:text-ink">
+        Submit event
+      </Link>
       {session?.user && (
         <Link href="/notes" className="hover:text-ink">
           Notes
         </Link>
+      )}
+      {session?.user?.role === "admin" && (
+        <>
+          <Link href="/admin/review" className="hover:text-ink">
+            Review
+          </Link>
+          <Link href="/admin/dashboard" className="hover:text-ink">
+            Dashboard
+          </Link>
+        </>
       )}
       <div className="flex items-center gap-3">
         {session?.user ? (
