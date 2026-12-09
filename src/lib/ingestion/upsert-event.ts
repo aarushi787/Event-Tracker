@@ -1,0 +1,88 @@
+import { prisma } from "@/lib/prisma"
+import { classifyEvent } from "@/lib/ingestion/classifier"
+import { buildFingerprint, buildContentHash } from "@/lib/ingestion/fingerprint"
+import { generateUniqueSlug } from "@/lib/slugify"
+import type { RawEvent, SourceConfig } from "@/lib/ingestion/types"
+
+export type UpsertOutcome = "created" | "updated" | "unchanged" | "skipped_not_ai"
+
+async function linkEventSource(eventId: string, source: SourceConfig): Promise<void> {
+  const existing = await prisma.eventSource.findFirst({
+    where: { eventId, sourceName: source.name },
+  })
+
+  if (existing) {
+    await prisma.eventSource.update({
+      where: { id: existing.id },
+      data: { lastSeenAt: new Date() },
+    })
+    return
+  }
+
+  await prisma.eventSource.create({
+    data: { eventId, sourceName: source.name, sourceUrl: source.url },
+  })
+}
+
+export async function upsertEventFromRaw(raw: RawEvent, source: SourceConfig): Promise<UpsertOutcome> {
+  const classification = classifyEvent(raw.title, raw.description)
+
+  if (!classification.isAiRelated) {
+    return "skipped_not_ai"
+  }
+
+  const fingerprint = buildFingerprint(raw)
+  const contentHash = buildContentHash(raw)
+  const existing = await prisma.event.findFirst({ where: { fingerprint } })
+
+  if (existing) {
+    await linkEventSource(existing.id, source)
+
+    if (existing.contentHash === contentHash) {
+      return "unchanged"
+    }
+
+    await prisma.event.update({
+      where: { id: existing.id },
+      data: {
+        title: raw.title,
+        description: raw.description,
+        startAt: raw.startAt,
+        endAt: raw.endAt,
+        venueName: raw.venueName,
+        address: raw.address,
+        contentHash,
+      },
+    })
+    return "updated"
+  }
+
+  const slug = await generateUniqueSlug(raw.title, raw.startAt)
+
+  const event = await prisma.event.create({
+    data: {
+      slug,
+      title: raw.title,
+      description: raw.description,
+      startAt: raw.startAt,
+      endAt: raw.endAt,
+      venueName: raw.venueName,
+      address: raw.address,
+      isFree: raw.isFree ?? true,
+      priceText: raw.priceText,
+      organizer: raw.organizer,
+      imageUrl: raw.imageUrl,
+      primaryUrl: raw.primaryUrl,
+      category: classification.category,
+      mode: classification.mode,
+      topics: classification.topics,
+      aiConfidence: classification.confidence,
+      needsReview: classification.needsReview,
+      fingerprint,
+      contentHash,
+    },
+  })
+
+  await linkEventSource(event.id, source)
+  return "created"
+}
