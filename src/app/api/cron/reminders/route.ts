@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { sendPushNotification } from "@/lib/push"
+import { sendTelegramMessage } from "@/lib/telegram"
 
 const REMINDER_LABELS: Record<string, string> = {
   before: "is coming up",
@@ -21,6 +22,7 @@ export async function GET(request: Request): Promise<Response> {
     where: { sentAt: null, remindAt: { lte: new Date() } },
     include: {
       event: { select: { id: true, slug: true, title: true } },
+      user: { select: { telegramChatId: true } },
     },
   })
 
@@ -58,6 +60,13 @@ export async function GET(request: Request): Promise<Response> {
 
     for (const subscription of subscriptions) {
       await sendPushNotification(subscription, { title: "Event reminder", body, url })
+    }
+
+    if (reminder.user.telegramChatId) {
+      const link = reminder.event
+        ? `${process.env.APP_BASE_URL ?? ""}/events/${reminder.event.slug}`
+        : process.env.APP_BASE_URL ?? ""
+      await sendTelegramMessage(reminder.user.telegramChatId, `${body}\n${link}`)
     }
 
     sent += 1

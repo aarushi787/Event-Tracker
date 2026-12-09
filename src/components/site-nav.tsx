@@ -30,9 +30,14 @@ export async function SiteNav() {
         </Link>
       ))}
       {session?.user && (
-        <Link href="/notes" className="hover:text-ink">
-          Notes
-        </Link>
+        <>
+          <Link href="/notes" className="hover:text-ink">
+            Notes
+          </Link>
+          <Link href="/settings" className="hover:text-ink">
+            Settings
+          </Link>
+        </>
       )}
       {isAdmin && (
         <>
