@@ -34,10 +34,19 @@ function flattenJsonLd(parsed: unknown): JsonLdEvent[] {
     return []
   }
 
-  const obj = parsed as { "@graph"?: unknown[] } & JsonLdEvent
+  const obj = parsed as {
+    "@graph"?: unknown[]
+    itemListElement?: { item?: unknown }[]
+  } & JsonLdEvent
 
   if (Array.isArray(obj["@graph"])) {
     return obj["@graph"].flatMap(flattenJsonLd)
+  }
+
+  // Some event-listing pages (e.g. AI Tinkerers chapter sites) wrap each
+  // event as an ItemList of ListItems rather than a flat array or @graph.
+  if (Array.isArray(obj.itemListElement)) {
+    return obj.itemListElement.flatMap((entry) => flattenJsonLd(entry.item))
   }
 
   return isEventType(obj["@type"]) ? [obj] : []

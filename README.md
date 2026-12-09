@@ -1,12 +1,11 @@
-# Pune AI Events
+# Pune AI Gazette (Pune AI Events)
 
 Every AI event in Pune, in one calendar — with reminders and personal notes.
-Built with Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, and
-Prisma + PostgreSQL.
+Built with Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui (Base UI
+primitives), and Prisma 7 + PostgreSQL.
 
-This README is updated as each build phase lands. Right now it covers
-**Phase 1**: project setup, the database schema, seed data, and the public
-events list/detail pages.
+All 7 planned build phases have landed, plus an editorial redesign on top.
+See [Project status](#project-status) below for what each phase covers.
 
 ## Prerequisites
 
@@ -28,10 +27,24 @@ Copy the template and fill in the values:
 cp .env.example .env
 ```
 
-At minimum for Phase 1, set `DATABASE_URL` to your Postgres connection
-string (from Supabase/Neon). The other required variables
-(`NEXTAUTH_SECRET`, `CRON_SECRET`, VAPID keys, etc.) are used by later
-phases (auth, reminders, push notifications) and can stay blank for now.
+| Variable | Required for | Notes |
+| --- | --- | --- |
+| `DATABASE_URL` | Everything | Postgres connection string (Supabase/Neon). |
+| `NEXTAUTH_URL`, `NEXTAUTH_SECRET` | Auth | `NEXTAUTH_SECRET`: `openssl rand -base64 32`. |
+| `APP_BASE_URL` | Links in emails/notifications | |
+| `CRON_SECRET` | `/api/cron/ingest` | Bearer token the scheduled job must send. |
+| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_SUBJECT` | Web push notifications | |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` | Password reset / notification emails | |
+| `CLASSIFIER` | Event ingestion | `keywords` (default), `ollama`, or `claude` — see below. |
+| `OLLAMA_URL`, `OLLAMA_MODEL` | Ingestion classifier | Only used when `CLASSIFIER=ollama`. |
+| `ANTHROPIC_API_KEY` | Ingestion classifier | Only used when `CLASSIFIER=claude`. |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME`, `TELEGRAM_WEBHOOK_SECRET` | Telegram reminders | Optional. |
+| `GITHUB_ID`, `GITHUB_SECRET` | GitHub OAuth login | Optional. |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` | Optional storage/integration | Optional. |
+
+Everything except `DATABASE_URL` can stay blank for local development; each
+feature degrades gracefully (e.g. push buttons hide themselves, Telegram
+linking is skipped) when its variables are missing.
 
 ## 3. Run migrations and seed sample data
 
@@ -49,21 +62,106 @@ realistic sample Pune AI events (`prisma/seed.ts`).
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Browse to `/events`
-for the full list, and click any event for its detail page.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Project structure (so far)
+Test account (seeded by `prisma/seed.ts`):
+
+```text
+Email: phase2-test@example.com
+Password: testpass123
+```
+
+## Project status
+
+Everything below is implemented and live on `main`:
+
+- **Phase 1 — Core listing**: Prisma schema, seed data, public `/events`
+  list and `/events/[slug]` detail pages (schema.org JSON-LD + Open Graph).
+- **Phase 2 — Accounts & calendar**: NextAuth email/password auth with
+  password reset, the built-in `/calendar` (filters, personal events, clash
+  detection).
+- **Phase 3 — Ingestion**: source adapters (ICS / JSON-LD / HTML), a
+  keyword (+ optional LLM) classifier, de-duplication by fingerprint, and
+  scheduled ingestion. See [Where events come from](#where-events-come-from).
+- **Phase 4 — Notes**: per-event notes, contacts, action items, and the
+  `/notes` page.
+- **Phase 5 — Calendar sync**: `.ics` export for individual events and a
+  per-user personal calendar feed; ingestion cron moved from Vercel Hobby's
+  daily-only limit to a GitHub Actions workflow.
+- **Phase 6 — Notifications**: web push subscriptions, reminders, and an
+  in-app notification center (`/notifications`).
+- **Phase 7 — Admin & discovery**: `/submit` event submission form,
+  `/admin/review` moderation queue, `/admin/dashboard`, and a `/map` view.
+- **Hardening**: closed a password-reset token leak and a cron fail-open
+  bug; unreviewed/unapproved events are hidden from public pages; closed a
+  JSON-LD XSS vector in event descriptions.
+- **Editorial redesign ("Pune AI Gazette")**: site-wide visual redesign
+  (serif/mono type, warm paper palette, masthead header), the calendar
+  rebuilt as a day-grouped agenda with a mini month index and margin notes,
+  and navigation UX fixes (responsive mobile menu, icon-only notification
+  controls).
+
+## Where events come from
+
+Nothing in the UI fetches events live — pages only read already-ingested
+rows from Postgres via `src/lib/events.ts`. Getting events into that table
+is a separate, scheduled pipeline:
+
+1. **`src/lib/ingestion/sources.ts`** — the list of real external feeds to
+   poll: public Meetup group `.ics` calendar exports, plus pages that embed
+   schema.org `Event` JSON-LD. Currently configured:
+   - Meetup groups (ICS): Pune AI Group, Women in ML & DS Pune, OpenSearch
+     Pune, Pune User Group, GDG Pune, Pune AI & Data Science Community
+     (`ai-pnq`), MLOps Network Pune Chapter, Calyon AI, Pune New Technology
+     Meetup Group, Pune GPU Community.
+   - JSON-LD page: AI Tinkerers Pune.
+   - Every URL is periodically worth re-verifying — Meetup group slugs do
+     get renamed/retired, and organizer pages change their rendering
+     (e.g. GDG Pune's own community page dropped server-rendered JSON-LD,
+     so it's now sourced via its Meetup group instead).
+2. **`src/lib/ingestion/adapters/`** — `ics.ts`, `json-ld.ts`, `html.ts`
+   parse each source's response into a common `RawEvent` shape.
+3. **`src/lib/ingestion/classifier.ts`** (+ `llm-classifier.ts`) — scores
+   each event for AI-relevance by keyword match, optionally escalating
+   ambiguous cases (confidence between 0 and 0.6) to an LLM (Ollama or
+   Claude, per `CLASSIFIER`) for a second opinion. Events that aren't
+   AI-related are skipped — so it's safe to add broader Pune tech-community
+   sources alongside AI-specific ones.
+4. **`src/lib/ingestion/fingerprint.ts`** + **`upsert-event.ts`** — dedupes
+   by a stable fingerprint so the same event seen across feeds, or re-fetched
+   on a later run, doesn't create duplicate rows; existing events are
+   updated in place and tracked users are notified of changes.
+5. **`src/app/api/cron/ingest/route.ts`** — a `GET` endpoint guarded by
+   `CRON_SECRET`, invoked on a schedule (GitHub Actions, per Phase 5) to run
+   the pipeline above.
+
+To add a source: add an entry to `SOURCES` in `sources.ts` with a verified
+live URL, matching one of the three adapter types.
+
+## Project structure
 
 - `prisma/schema.prisma` — full data model (events, users, notes, reminders,
-  etc. — most models are defined ahead of the phases that use them).
-- `prisma/seed.ts` — sample event data.
+  notifications, push subscriptions, ingestion runs, etc.).
+- `prisma/seed.ts` — sample event data for local development.
 - `src/lib/prisma.ts` — shared Prisma client (uses the `pg` driver adapter,
   required by Prisma 7).
-- `src/lib/events.ts` — data access functions for events.
-- `src/lib/format-date.ts` — IST date/time formatting helpers.
-- `src/app/events/page.tsx` — events list page.
-- `src/app/events/[slug]/page.tsx` — event detail page (with schema.org
-  JSON-LD and Open Graph metadata).
+- `src/lib/events.ts`, `src/lib/calendar.ts`, `src/lib/calendar-events.ts` —
+  event/calendar data access.
+- `src/lib/ingestion/` — the ingestion pipeline (see above).
+- `src/lib/notes.ts`, `src/lib/actions/action-items.ts` — notes & action
+  items.
+- `src/lib/notifications.ts`, `src/lib/push.ts`, `src/lib/reminders.ts`,
+  `src/lib/telegram.ts` — notification channels.
+- `src/lib/admin.ts` — admin review/moderation helpers.
+- `src/app/events/`, `src/app/events/[slug]/` — public events list & detail.
+- `src/app/calendar/` — the built-in calendar.
+- `src/app/notes/`, `src/app/notifications/`, `src/app/settings/` —
+  signed-in user pages.
+- `src/app/submit/`, `src/app/admin/review/`, `src/app/admin/dashboard/`,
+  `src/app/map/` — submission & admin/discovery pages.
+- `src/app/api/cron/ingest/` — the scheduled ingestion endpoint.
+- `src/components/site-nav.tsx` — global nav (responsive, with a
+  dependency-free `<details>`-based mobile menu).
 
 ## Notes on tooling choices
 
@@ -73,12 +171,3 @@ for the full list, and click any event for its detail page.
 - **shadcn/ui** was initialized with the "Nova" preset, which uses
   [Base UI](https://base-ui.com) primitives rather than Radix. Its `Button`
   uses a `render` prop for polymorphism instead of `asChild`.
-
-## Coming up
-
-Auth, the built-in calendar, source adapters/ingestion, notes, reminders,
-and the admin review queue will follow in later phases per the project
-spec.
-
-Email: `phase2-test@example.com`
-Password: `testpass123`

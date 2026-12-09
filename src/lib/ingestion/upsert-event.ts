@@ -3,6 +3,7 @@ import { classifyEventWithAi } from "@/lib/ingestion/llm-classifier"
 import { buildFingerprint, buildContentHash } from "@/lib/ingestion/fingerprint"
 import { createEventWithUniqueSlug } from "@/lib/slugify"
 import { sendPushNotification } from "@/lib/push"
+import { notifyAdminOfNewEvent } from "@/lib/notify-admin"
 import type { RawEvent, SourceConfig } from "@/lib/ingestion/types"
 
 async function notifyTrackersOfChange(eventId: string, slug: string, title: string): Promise<void> {
@@ -109,5 +110,6 @@ export async function upsertEventFromRaw(raw: RawEvent, source: SourceConfig): P
   )
 
   await linkEventSource(event.id, source)
+  await notifyAdminOfNewEvent(event)
   return "created"
 }

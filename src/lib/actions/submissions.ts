@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma"
 import { classifyEventWithAi } from "@/lib/ingestion/llm-classifier"
 import { buildFingerprint, buildContentHash } from "@/lib/ingestion/fingerprint"
 import { createEventWithUniqueSlug } from "@/lib/slugify"
+import { notifyAdminOfNewEvent } from "@/lib/notify-admin"
 import { submissionSchema } from "@/lib/validation/submission"
 
 export interface SubmitEventResult {
@@ -98,6 +99,8 @@ export async function submitEventAction(
       rawJson: data.submitterEmail ? { submitterEmail: data.submitterEmail } : undefined,
     },
   })
+
+  await notifyAdminOfNewEvent(event)
 
   revalidatePath("/admin/review")
   return { ok: true }
