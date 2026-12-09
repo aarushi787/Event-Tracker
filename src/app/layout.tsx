@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
@@ -31,7 +32,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/" className="font-semibold">
               Pune AI Events
             </Link>
-            <SiteNav />
+            <Suspense fallback={<div className="h-8 w-20" />}>
+              <SiteNav />
+            </Suspense>
           </div>
         </header>
         <main className="flex-1">{children}</main>

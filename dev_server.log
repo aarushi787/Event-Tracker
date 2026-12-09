@@ -49,3 +49,264 @@ See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode de
 (Use `node --trace-warnings ...` to show where the warning was created)
  POST /api/auth/callback/credentials 302 in 5.2s (next.js: 7ms, application-code: 5.2s)
  GET /api/auth/session 200 in 111ms (next.js: 25ms, application-code: 87ms)
+ GET / 200 in 218ms (next.js: 37ms, application-code: 181ms)
+Error: Route "/": Next.js encountered the unstable value `crypto.getRandomValues()` while prerendering.
+
+This value can change between renders, so it must be either prerendered or computed later.
+
+Ways to fix this:
+  - [dynamic] Render at request time by calling `await io()` before this read inside a parent `<Suspense>` boundary
+  - [cache] Prerender and cache the value with `"use cache"`
+  - [client] Move the read into a Client Component and wrap it in a parent `<Suspense>` boundary
+
+Learn more: https://nextjs.org/docs/messages/blocking-prerender-crypto
+    at RootLayout (src\app\layout.tsx:34:13)
+  32 |               Pune AI Events
+  33 |             </Link>
+> 34 |             <SiteNav />
+     |             ^
+  35 |           </div>
+  36 |         </header>
+  37 |         <main className="flex-1">{children}</main>
+ GET / 200 in 163ms (next.js: 6ms, application-code: 157ms)
+Error: Route "/": Next.js encountered the unstable value `crypto.getRandomValues()` while prerendering.
+
+This value can change between renders, so it must be either prerendered or computed later.
+
+Ways to fix this:
+  - [dynamic] Render at request time by calling `await io()` before this read inside a parent `<Suspense>` boundary
+  - [cache] Prerender and cache the value with `"use cache"`
+  - [client] Move the read into a Client Component and wrap it in a parent `<Suspense>` boundary
+
+Learn more: https://nextjs.org/docs/messages/blocking-prerender-crypto
+    at RootLayout (src\app\layout.tsx:34:13)
+  32 |               Pune AI Events
+  33 |             </Link>
+> 34 |             <SiteNav />
+     |             ^
+  35 |           </div>
+  36 |         </header>
+  37 |         <main className="flex-1">{children}</main>
+ GET /events 200 in 6.1s (next.js: 37ms, application-code: 6.1s)
+ GET /signup 200 in 110ms (next.js: 5ms, application-code: 106ms)
+Error: Route "/signup": Next.js encountered the unstable value `crypto.getRandomValues()` while prerendering.
+
+This value can change between renders, so it must be either prerendered or computed later.
+
+Ways to fix this:
+  - [dynamic] Render at request time by calling `await io()` before this read inside a parent `<Suspense>` boundary
+  - [cache] Prerender and cache the value with `"use cache"`
+  - [client] Move the read into a Client Component and wrap it in a parent `<Suspense>` boundary
+
+Learn more: https://nextjs.org/docs/messages/blocking-prerender-crypto
+    at RootLayout (src\app\layout.tsx:34:13)
+  32 |               Pune AI Events
+  33 |             </Link>
+> 34 |             <SiteNav />
+     |             ^
+  35 |           </div>
+  36 |         </header>
+  37 |         <main className="flex-1">{children}</main>
+Error: Route "/events": Next.js encountered the unstable value `new Date()` while prerendering.
+
+This value can change between renders, so it must be either prerendered or computed later.
+
+Ways to fix this:
+  - [dynamic] Render at request time by calling `await io()` before this read inside a parent `<Suspense>` boundary
+  - [cache] Prerender and cache the value with `"use cache"`
+  - [client] Move the read into a Client Component and wrap it in a parent `<Suspense>` boundary
+  - [measure] If the value is for telemetry, use a timing API such as `performance.now()`
+
+Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time
+    at getUpcomingEvents (src\lib\events.ts:8:23)
+    at EventsPage (src\app\events\page.tsx:15:41)
+    at EventsPage (<anonymous>)
+   6 |     where: {
+   7 |       status: { not: "cancelled" },
+>  8 |       startAt: { gte: new Date() },
+     |                       ^
+   9 |     },
+  10 |     orderBy: { startAt: "asc" },
+  11 |   })
+ GET /login 200 in 177ms (next.js: 43ms, application-code: 134ms)
+Error: Route "/login": Next.js encountered the unstable value `crypto.getRandomValues()` while prerendering.
+
+This value can change between renders, so it must be either prerendered or computed later.
+
+Ways to fix this:
+  - [dynamic] Render at request time by calling `await io()` before this read inside a parent `<Suspense>` boundary
+  - [cache] Prerender and cache the value with `"use cache"`
+  - [client] Move the read into a Client Component and wrap it in a parent `<Suspense>` boundary
+
+Learn more: https://nextjs.org/docs/messages/blocking-prerender-crypto
+    at RootLayout (src\app\layout.tsx:34:13)
+  32 |               Pune AI Events
+  33 |             </Link>
+> 34 |             <SiteNav />
+     |             ^
+  35 |           </div>
+  36 |         </header>
+  37 |         <main className="flex-1">{children}</main>
+ GET /forgot-password 200 in 218ms (next.js: 53ms, application-code: 164ms)
+Error: Route "/forgot-password": Next.js encountered the unstable value `crypto.getRandomValues()` while prerendering.
+
+This value can change between renders, so it must be either prerendered or computed later.
+
+Ways to fix this:
+  - [dynamic] Render at request time by calling `await io()` before this read inside a parent `<Suspense>` boundary
+  - [cache] Prerender and cache the value with `"use cache"`
+  - [client] Move the read into a Client Component and wrap it in a parent `<Suspense>` boundary
+
+Learn more: https://nextjs.org/docs/messages/blocking-prerender-crypto
+    at RootLayout (src\app\layout.tsx:34:13)
+  32 |               Pune AI Events
+  33 |             </Link>
+> 34 |             <SiteNav />
+     |             ^
+  35 |           </div>
+  36 |         </header>
+  37 |         <main className="flex-1">{children}</main>
+ GET /reset-password 200 in 317ms (next.js: 53ms, application-code: 264ms)
+Error: Route "/reset-password": Next.js encountered the unstable value `crypto.getRandomValues()` while prerendering.
+
+This value can change between renders, so it must be either prerendered or computed later.
+
+Ways to fix this:
+  - [dynamic] Render at request time by calling `await io()` before this read inside a parent `<Suspense>` boundary
+  - [cache] Prerender and cache the value with `"use cache"`
+  - [client] Move the read into a Client Component and wrap it in a parent `<Suspense>` boundary
+
+Learn more: https://nextjs.org/docs/messages/blocking-prerender-crypto
+    at RootLayout (src\app\layout.tsx:34:13)
+  32 |               Pune AI Events
+  33 |             </Link>
+> 34 |             <SiteNav />
+     |             ^
+  35 |           </div>
+  36 |         </header>
+  37 |         <main className="flex-1">{children}</main>
+ GET /events 200 in 5.9s (next.js: 13ms, application-code: 5.9s)
+✓ Finished filesystem cache database compaction in 10.6s
+Error: Route "/events": Next.js encountered the unstable value `new Date()` while prerendering.
+
+This value can change between renders, so it must be either prerendered or computed later.
+
+Ways to fix this:
+  - [dynamic] Render at request time by calling `await io()` before this read inside a parent `<Suspense>` boundary
+  - [cache] Prerender and cache the value with `"use cache"`
+  - [client] Move the read into a Client Component and wrap it in a parent `<Suspense>` boundary
+  - [measure] If the value is for telemetry, use a timing API such as `performance.now()`
+
+Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time
+    at getUpcomingEvents (src\lib\events.ts:8:23)
+    at EventsPage (src\app\events\page.tsx:15:41)
+    at EventsPage (<anonymous>)
+   6 |     where: {
+   7 |       status: { not: "cancelled" },
+>  8 |       startAt: { gte: new Date() },
+     |                       ^
+   9 |     },
+  10 |     orderBy: { startAt: "asc" },
+  11 |   })
+ GET /events/ai-bharath-club-webinar-prompt-engineering 200 in 5.8s (next.js: 91ms, generate-params: 4.5s, application-code: 1138ms)
+Error: Route "/events/[slug]": Next.js encountered the unstable value `crypto.getRandomValues()` while prerendering.
+
+This value can change between renders, so it must be either prerendered or computed later.
+
+Ways to fix this:
+  - [dynamic] Render at request time by calling `await io()` before this read inside a parent `<Suspense>` boundary
+  - [cache] Prerender and cache the value with `"use cache"`
+  - [client] Move the read into a Client Component and wrap it in a parent `<Suspense>` boundary
+
+Learn more: https://nextjs.org/docs/messages/blocking-prerender-crypto
+    at RootLayout (src\app\layout.tsx:34:13)
+  32 |               Pune AI Events
+  33 |             </Link>
+> 34 |             <SiteNav />
+     |             ^
+  35 |           </div>
+  36 |         </header>
+  37 |         <main className="flex-1">{children}</main>
+ GET /events/ai-bharath-club-webinar-prompt-engineering 200 in 828ms (next.js: 10ms, generate-params: 29ms, application-code: 789ms)
+Error: Route "/events/[slug]": Next.js encountered the unstable value `crypto.getRandomValues()` while prerendering.
+
+This value can change between renders, so it must be either prerendered or computed later.
+
+Ways to fix this:
+  - [dynamic] Render at request time by calling `await io()` before this read inside a parent `<Suspense>` boundary
+  - [cache] Prerender and cache the value with `"use cache"`
+  - [client] Move the read into a Client Component and wrap it in a parent `<Suspense>` boundary
+
+Learn more: https://nextjs.org/docs/messages/blocking-prerender-crypto
+    at RootLayout (src\app\layout.tsx:34:13)
+  32 |               Pune AI Events
+  33 |             </Link>
+> 34 |             <SiteNav />
+     |             ^
+  35 |           </div>
+  36 |         </header>
+  37 |         <main className="flex-1">{children}</main>
+ GET /events/ai-bharath-club-webinar-prompt-engineering 200 in 5.2s (next.js: 7ms, generate-params: 0.1ms, application-code: 5.2s)
+Error: Route "/events/[slug]": Next.js encountered uncached data during prerendering.
+
+`fetch(...)` or `connection()` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
+
+Ways to fix this:
+  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access
+  - [cache] Cache the data access with `"use cache"` (does not apply to `connection()`)
+  - [block] Set `export const instant = false` to allow a blocking route
+
+Learn more: https://nextjs.org/docs/messages/blocking-prerender-dynamic
+    at SiteNav (src\components\site-nav.tsx:7:29)
+    at RootLayout (src\app\layout.tsx:34:13)
+   5 |
+   6 | export async function SiteNav() {
+>  7 |   const session = await auth()
+     |                             ^
+   8 |
+   9 |   return (
+  10 |     <nav className="flex items-center gap-4 text-sm text-muted-foreground">
+Error: Route "/events/[slug]": Next.js encountered uncached data during prerendering.
+
+`fetch(...)` or `connection()` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
+
+Ways to fix this:
+  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access
+  - [cache] Cache the data access with `"use cache"` (does not apply to `connection()`)
+  - [block] Set `export const instant = false` to allow a blocking route
+
+Learn more: https://nextjs.org/docs/messages/blocking-prerender-dynamic
+    at Module.generateMetadata (src\app\events\[slug]\page.tsx:40:37)
+  38 | }: EventPageProps): Promise<Metadata> {
+  39 |   const { slug } = await params;
+> 40 |   const event = await getEventBySlug(slug);
+     |                                     ^
+  41 |
+  42 |   if (!event) {
+  43 |     return { title: "Event not found | Pune AI Events" };
+ GET /events/ai-bharath-club-webinar-prompt-engineering 200 in 830ms (next.js: 7ms, generate-params: 20ms, application-code: 804ms)
+Error: Route "/events/[slug]": Next.js encountered the unstable value `crypto.getRandomValues()` while prerendering.
+
+This value can change between renders, so it must be either prerendered or computed later.
+
+Ways to fix this:
+  - [dynamic] Render at request time by calling `await io()` before this read inside a parent `<Suspense>` boundary
+  - [cache] Prerender and cache the value with `"use cache"`
+  - [client] Move the read into a Client Component and wrap it in a parent `<Suspense>` boundary
+
+Learn more: https://nextjs.org/docs/messages/blocking-prerender-crypto
+    at RootLayout (src\app\layout.tsx:34:13)
+  32 |               Pune AI Events
+  33 |             </Link>
+> 34 |             <SiteNav />
+     |             ^
+  35 |           </div>
+  36 |         </header>
+  37 |         <main className="flex-1">{children}</main>
+✓ Compiled in 1526ms
+✓ Compiled in 295ms
+✓ Compiled in 493ms
+✓ Compiled in 511ms
+✓ Compiled in 368ms
+✓ Compiled in 190ms
+✓ Compiled in 444ms

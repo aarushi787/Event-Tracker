@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getUpcomingEvents } from "@/lib/events";
@@ -11,12 +12,11 @@ export const metadata: Metadata = {
   description: "Every AI meetup, conference, workshop and hackathon in Pune.",
 };
 
-export default async function EventsPage() {
+async function EventsList() {
   const events = await getUpcomingEvents();
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10">
-      <h1 className="text-2xl font-bold tracking-tight">Upcoming AI events in Pune</h1>
+    <>
       <p className="mt-1 text-muted-foreground">
         {events.length} upcoming event{events.length === 1 ? "" : "s"}
       </p>
@@ -56,6 +56,17 @@ export default async function EventsPage() {
           No upcoming events found. Run the seed script to add sample data.
         </p>
       )}
+    </>
+  );
+}
+
+export default function EventsPage() {
+  return (
+    <div className="mx-auto max-w-5xl px-4 py-10">
+      <h1 className="text-2xl font-bold tracking-tight">Upcoming AI events in Pune</h1>
+      <Suspense fallback={<p className="mt-1 text-muted-foreground">Loading events…</p>}>
+        <EventsList />
+      </Suspense>
     </div>
   );
 }

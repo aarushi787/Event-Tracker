@@ -1,7 +1,10 @@
+import { io } from "next/cache"
 import { prisma } from "@/lib/prisma"
 import type { Event } from "@/generated/prisma/client"
 
 export async function getUpcomingEvents(): Promise<Event[]> {
+  await io()
+
   return prisma.event.findMany({
     where: {
       status: { not: "cancelled" },
