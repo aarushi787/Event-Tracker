@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { BellPlus, BellOff } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { subscribePushAction, unsubscribePushAction } from "@/lib/actions/push-subscription"
 
@@ -83,12 +84,24 @@ export function PushSubscribeButton() {
   if (state === "loading") return null
 
   return state === "subscribed" ? (
-    <Button variant="outline" size="sm" onClick={handleUnsubscribe}>
-      Disable notifications
+    <Button
+      variant="ghost"
+      size="icon"
+      title="Disable push notifications"
+      className="rounded-full text-stone hover:bg-sand hover:text-ink"
+      onClick={handleUnsubscribe}
+    >
+      <BellOff className="size-4" />
     </Button>
   ) : (
-    <Button variant="outline" size="sm" onClick={handleSubscribe}>
-      Enable notifications
+    <Button
+      variant="ghost"
+      size="icon"
+      title="Enable push notifications"
+      className="rounded-full text-stone hover:bg-sand hover:text-ink"
+      onClick={handleSubscribe}
+    >
+      <BellPlus className="size-4" />
     </Button>
   )
 }

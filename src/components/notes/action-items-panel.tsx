@@ -22,16 +22,19 @@ export function ActionItemsPanel({ eventId, slug, actionItems }: ActionItemsPane
   const [state, formAction, isPending] = useActionState(boundAction, {})
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       <ul className="space-y-2">
         {actionItems.map((item) => (
-          <li key={item.id} className="flex items-center justify-between gap-2 rounded-md border p-2 text-sm">
-            <label className="flex items-center gap-2">
+          <li
+            key={item.id}
+            className="flex items-center justify-between gap-2 rounded-lg border border-rule bg-cream p-3 text-[13px]"
+          >
+            <label className="flex items-center gap-2.5">
               <Checkbox
                 checked={item.done}
                 onCheckedChange={() => void toggleActionItemAction(item.id, slug)}
               />
-              <span className={item.done ? "text-muted-foreground line-through" : ""}>
+              <span className={item.done ? "text-stone line-through" : "text-ink"}>
                 {item.text}
               </span>
             </label>
@@ -39,6 +42,7 @@ export function ActionItemsPanel({ eventId, slug, actionItems }: ActionItemsPane
               type="button"
               variant="ghost"
               size="sm"
+              className="rounded-full text-stone hover:text-terracotta"
               onClick={() => void deleteActionItemAction(item.id, slug)}
             >
               Remove
@@ -46,7 +50,7 @@ export function ActionItemsPanel({ eventId, slug, actionItems }: ActionItemsPane
           </li>
         ))}
         {actionItems.length === 0 && (
-          <p className="text-sm text-muted-foreground">No action items yet.</p>
+          <p className="font-mono text-[11px] uppercase tracking-widest text-stone">No action items yet.</p>
         )}
       </ul>
 
@@ -54,8 +58,8 @@ export function ActionItemsPanel({ eventId, slug, actionItems }: ActionItemsPane
         {eventId && <input type="hidden" name="eventId" value={eventId} />}
         <Input name="text" placeholder="New action item" required className="flex-1" />
         <Input name="dueDate" type="date" className="w-fit" />
-        {state.error && <p className="w-full text-sm text-destructive">{state.error}</p>}
-        <Button type="submit" size="sm" disabled={isPending}>
+        {state.error && <p className="w-full text-[13px] text-terracotta">{state.error}</p>}
+        <Button type="submit" size="sm" disabled={isPending} className="rounded-full">
           {isPending ? "Adding…" : "Add"}
         </Button>
       </form>
