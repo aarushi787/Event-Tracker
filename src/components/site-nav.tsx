@@ -9,6 +9,7 @@ export async function SiteNav() {
   return (
     <nav className="flex items-center gap-4 text-sm text-muted-foreground">
       <Link href="/events">Events</Link>
+      <Link href="/calendar">Calendar</Link>
       {session?.user ? (
         <>
           <span className="hidden sm:inline">{session.user.email}</span>
