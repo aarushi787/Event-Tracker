@@ -20,6 +20,7 @@ export default async function MapPage() {
       startAt: { gte: new Date() },
       lat: { not: null },
       lng: { not: null },
+      needsReview: false,
     },
     orderBy: { startAt: "asc" },
     select: { id: true, slug: true, title: true, venueName: true, lat: true, lng: true, startAt: true },

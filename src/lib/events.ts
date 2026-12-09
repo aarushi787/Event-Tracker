@@ -9,13 +9,17 @@ export async function getUpcomingEvents(): Promise<Event[]> {
     where: {
       status: { not: "cancelled" },
       startAt: { gte: new Date() },
+      needsReview: false,
     },
     orderBy: { startAt: "asc" },
   })
 }
 
+// Events awaiting admin review (public submissions, low-confidence ingested
+// events) are not publicly visible yet, so this intentionally excludes them —
+// the public page 404s until an admin approves it in /admin/review.
 export async function getEventBySlug(slug: string): Promise<Event | null> {
-  return prisma.event.findUnique({
-    where: { slug },
+  return prisma.event.findFirst({
+    where: { slug, needsReview: false },
   })
 }

@@ -13,7 +13,7 @@ export async function getCalendarData(userId: string | null): Promise<CalendarDa
 
   const [events, personalEvents, userEvents] = await Promise.all([
     prisma.event.findMany({
-      where: { status: { not: "cancelled" } },
+      where: { status: { not: "cancelled" }, needsReview: false },
       orderBy: { startAt: "asc" },
     }),
     userId

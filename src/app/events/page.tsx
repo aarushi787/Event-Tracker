@@ -25,13 +25,24 @@ async function EventsList() {
         {events.map((event) => (
           <Link key={event.id} href={`/events/${event.slug}`}>
             <Card className="h-full overflow-hidden bg-cream border-rule transition-colors hover:border-terracotta/50 py-0 gap-0">
-              {event.imageUrl && (
+              {event.imageUrl ? (
                 <div className="h-32 w-full overflow-hidden border-b border-rule">
+                  {/* eslint-disable-next-line @next/next/no-img-element --
+                      imageUrl comes from arbitrary external/submitted sources;
+                      next/image would need a broad remote-pattern allowlist,
+                      making the server-side optimizer fetch attacker-influenced
+                      URLs (SSRF risk). A plain client-fetched <img> avoids that. */}
                   <img
                     src={event.imageUrl}
                     alt={event.title}
                     className="h-full w-full object-cover"
                   />
+                </div>
+              ) : (
+                <div className="flex h-32 w-full items-center justify-center border-b border-rule bg-sand">
+                  <span className="font-serif text-3xl italic text-stone/60">
+                    {categoryLabels[event.category]}
+                  </span>
                 </div>
               )}
               <CardHeader className="pt-5">

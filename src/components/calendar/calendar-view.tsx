@@ -301,6 +301,11 @@ export function CalendarView({ items, actionItems, isLoggedIn }: CalendarViewPro
                       <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
                         {item.imageUrl && (
                           <div className="md:col-span-4 rounded-lg overflow-hidden border border-rule h-36">
+                            {/* eslint-disable-next-line @next/next/no-img-element --
+                                imageUrl comes from arbitrary external/submitted sources;
+                                next/image would need a broad remote-pattern allowlist,
+                                making the server-side optimizer fetch attacker-influenced
+                                URLs (SSRF risk). A plain client-fetched <img> avoids that. */}
                             <img
                               src={item.imageUrl}
                               alt={item.title}
@@ -448,7 +453,7 @@ export function CalendarView({ items, actionItems, isLoggedIn }: CalendarViewPro
                   </li>
                 ))}
                 {openActionItems.length === 0 && (
-                  <p className="text-stone">No open action items. Add one from any event's notes.</p>
+                  <p className="text-stone">No open action items. Add one from any event&apos;s notes.</p>
                 )}
               </ul>
               {openActionItems.length > 5 && (

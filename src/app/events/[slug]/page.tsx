@@ -125,7 +125,13 @@ export default async function EventPage({ params }: EventPageProps) {
     <div className="mx-auto max-w-2xl px-4 py-10">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          // JSON.stringify doesn't escape "<", so an event field containing
+          // "</script>" could otherwise break out of this tag and inject a
+          // real <script>; < keeps it valid JSON while making that
+          // impossible.
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
       />
 
       <div className="flex flex-wrap gap-2">
