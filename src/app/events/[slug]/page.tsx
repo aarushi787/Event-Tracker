@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { auth } from "@/auth";
 import { getEventBySlug } from "@/lib/events";
+import { getUserEvent } from "@/lib/user-events";
 import { formatEventDateRange } from "@/lib/format-date";
 import { categoryLabels, modeLabels } from "@/lib/event-meta";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import { EventStatusControl } from "@/components/event-status-control";
 
 interface Speaker {
   name: string;
@@ -58,6 +61,11 @@ export default async function EventPage({ params }: EventPageProps) {
   if (!event) {
     notFound();
   }
+
+  const session = await auth();
+  const userEvent = session?.user
+    ? await getUserEvent(session.user.id, event.id)
+    : null;
 
   const speakers = parseSpeakers(event.speakers);
   const mapsUrl =
@@ -180,6 +188,16 @@ export default async function EventPage({ params }: EventPageProps) {
           Register
         </Button>
       </div>
+
+      <Separator className="my-6" />
+
+      <EventStatusControl
+        eventId={event.id}
+        slug={event.slug}
+        isLoggedIn={Boolean(session?.user)}
+        currentStatus={userEvent?.status ?? null}
+        bookmarked={userEvent?.bookmarked ?? false}
+      />
     </div>
   );
 }
