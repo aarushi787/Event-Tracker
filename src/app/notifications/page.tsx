@@ -25,9 +25,9 @@ export default async function NotificationsPage() {
   const notifications = await getUserNotifications(session.user.id)
 
   return (
-    <main className="mx-auto max-w-2xl px-4 py-10">
-      <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Notifications</h1>
+    <main className="mx-auto max-w-2xl px-4 py-12 sm:py-16">
+      <div className="mb-8 flex items-center justify-between">
+        <h1 className="font-serif text-3xl font-extrabold text-ink">Notifications</h1>
         <form action={markAllNotificationsReadAction}>
           <Button type="submit" variant="outline" size="sm">
             Mark all read
@@ -36,20 +36,23 @@ export default async function NotificationsPage() {
       </div>
 
       {notifications.length === 0 ? (
-        <p className="text-sm text-muted-foreground">No notifications yet.</p>
+        <p className="rounded-md border border-rule bg-cream px-4 py-3 text-sm text-stone">
+          No notifications yet.
+        </p>
       ) : (
         <ul className="flex flex-col gap-3">
-          {notifications.map((notification) => (
+          {notifications.map((notification, index) => (
             <li
               key={notification.id}
-              className={`rounded-lg border p-4 ${notification.readAt ? "bg-background" : "bg-muted"}`}
+              className={`glass-card fade-in-up p-4 ${notification.readAt ? "" : "border-terracotta/25 bg-terracotta-soft/40"}`}
+              style={{ animationDelay: `${index * 80}ms` }}
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="font-medium">{notification.title}</p>
-                  <p className="text-sm text-muted-foreground">{notification.body}</p>
+                  <p className="font-semibold text-ink">{notification.title}</p>
+                  <p className="text-sm text-stone">{notification.body}</p>
                   {notification.url && (
-                    <Link href={notification.url} className="text-sm underline">
+                    <Link href={notification.url} className="text-sm text-terracotta underline">
                       View
                     </Link>
                   )}

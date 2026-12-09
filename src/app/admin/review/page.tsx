@@ -25,31 +25,44 @@ export default async function AdminReviewPage() {
   })
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="mb-6 text-2xl font-semibold">Review queue ({events.length})</h1>
+    <main className="mx-auto max-w-3xl px-4 py-12 sm:py-16">
+      <h1 className="mb-8 font-serif text-3xl font-extrabold text-ink">
+        Review queue ({events.length})
+      </h1>
 
       {events.length === 0 ? (
-        <p className="text-sm text-muted-foreground">Nothing needs review right now.</p>
+        <p className="rounded-md border border-forest/15 bg-forest-soft px-4 py-3 text-sm text-forest">
+          Nothing needs review right now.
+        </p>
       ) : (
         <ul className="flex flex-col gap-4">
-          {events.map((event) => (
-            <li key={event.id} className="rounded-lg border p-4">
+          {events.map((event, index) => (
+            <li
+              key={event.id}
+              className="glass-card fade-in-up p-6"
+              style={{ animationDelay: `${index * 80}ms` }}
+            >
               <div className="mb-2 flex flex-wrap items-center gap-2">
-                <h2 className="font-medium">{event.title}</h2>
+                <h2 className="font-serif text-lg font-bold text-ink">{event.title}</h2>
                 <Badge variant="secondary">{categoryLabels[event.category]}</Badge>
                 <Badge variant="outline">{modeLabels[event.mode]}</Badge>
                 <Badge variant="outline">conf. {Math.round(event.aiConfidence * 100)}%</Badge>
               </div>
-              <p className="mb-1 text-sm text-muted-foreground">
+              <p className="mb-1 text-sm text-stone">
                 {event.startAt.toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}
                 {event.venueName ? ` · ${event.venueName}` : ""}
               </p>
               {event.description && (
-                <p className="mb-2 line-clamp-3 text-sm text-muted-foreground">{event.description}</p>
+                <p className="mb-2 line-clamp-3 text-sm text-stone">{event.description}</p>
               )}
-              <p className="mb-3 text-xs text-muted-foreground">
+              <p className="mb-3 text-xs text-stone-subtle">
                 Source: {event.sources.map((s) => s.sourceName).join(", ") || "unknown"} ·{" "}
-                <a href={event.primaryUrl} target="_blank" rel="noopener noreferrer" className="underline">
+                <a
+                  href={event.primaryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-terracotta underline"
+                >
                   {event.primaryUrl}
                 </a>
               </p>
@@ -60,7 +73,7 @@ export default async function AdminReviewPage() {
                 <select
                   name="category"
                   defaultValue={event.category}
-                  className="h-8 rounded-md border bg-background px-2 text-xs"
+                  className="h-8 rounded-md border border-rule bg-white px-2 text-xs text-ink"
                 >
                   {Object.entries(categoryLabels).map(([value, label]) => (
                     <option key={value} value={value}>
@@ -71,7 +84,7 @@ export default async function AdminReviewPage() {
                 <select
                   name="mode"
                   defaultValue={event.mode}
-                  className="h-8 rounded-md border bg-background px-2 text-xs"
+                  className="h-8 rounded-md border border-rule bg-white px-2 text-xs text-ink"
                 >
                   {Object.entries(modeLabels).map(([value, label]) => (
                     <option key={value} value={value}>

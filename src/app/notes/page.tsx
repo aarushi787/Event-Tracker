@@ -57,11 +57,12 @@ export default async function NotesPage({ searchParams }: NotesPageProps) {
       </form>
 
       <div className="mt-6 space-y-3">
-        {notes.map((note) => (
+        {notes.map((note, index) => (
           <Link
             key={note.id}
             href={`/events/${note.event.slug}`}
-            className="block rounded-xl border border-rule bg-cream p-4 text-[13px] transition-colors hover:border-terracotta/50"
+            className="glass-card fade-in-up block p-4 text-[13px]"
+            style={{ animationDelay: `${index * 80}ms` }}
           >
             <div className="flex items-center justify-between gap-2">
               <span className="font-serif text-lg text-ink">{note.event.title}</span>

@@ -14,7 +14,7 @@ export function SubmitEventForm() {
 
   if (state.ok) {
     return (
-      <div className="rounded-lg border bg-muted p-6 text-sm">
+      <div className="rounded-lg border border-forest/15 bg-forest-soft p-6 text-sm text-forest">
         Thanks! Your event has been submitted and will appear once an admin reviews it.
       </div>
     )
@@ -45,7 +45,7 @@ export function SubmitEventForm() {
 
       <div>
         <Label htmlFor="mode">Mode</Label>
-        <select id="mode" name="mode" required className="h-9 w-full rounded-md border bg-background px-3 text-sm">
+        <select id="mode" name="mode" required className="h-9 w-full rounded-lg border border-rule bg-white px-3 text-sm text-ink focus-visible:border-terracotta focus-visible:ring-4 focus-visible:ring-terracotta/10 focus-visible:outline-none">
           <option value="in_person">In-person</option>
           <option value="online">Online</option>
           <option value="hybrid">Hybrid</option>

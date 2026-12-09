@@ -22,9 +22,14 @@ async function EventsList() {
       </p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        {events.map((event) => (
-          <Link key={event.id} href={`/events/${event.slug}`}>
-            <Card className="h-full overflow-hidden bg-cream border-rule transition-colors hover:border-terracotta/50 py-0 gap-0">
+        {events.map((event, index) => (
+          <Link
+            key={event.id}
+            href={`/events/${event.slug}`}
+            className="fade-in-up block"
+            style={{ animationDelay: `${Math.min(index, 8) * 80}ms` }}
+          >
+            <Card className="h-full overflow-hidden bg-cream py-0 gap-0 [&_img]:transition-transform [&_img]:duration-500 hover:[&_img]:scale-105">
               {event.imageUrl ? (
                 <div className="h-32 w-full overflow-hidden border-b border-rule">
                   {/* eslint-disable-next-line @next/next/no-img-element --

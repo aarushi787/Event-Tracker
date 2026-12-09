@@ -34,7 +34,7 @@ export function CalendarFilters({
   isLoggedIn,
 }: CalendarFiltersProps) {
   return (
-    <div className="space-y-5 rounded-xl border border-rule bg-cream p-5">
+    <div className="glass-card space-y-5 p-5">
       <div className="flex items-center justify-between">
         <h2 className="font-serif text-xl text-ink">Refine</h2>
       </div>

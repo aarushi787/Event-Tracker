@@ -27,7 +27,7 @@ export function ActionItemsPanel({ eventId, slug, actionItems }: ActionItemsPane
         {actionItems.map((item) => (
           <li
             key={item.id}
-            className="flex items-center justify-between gap-2 rounded-lg border border-rule bg-cream p-3 text-[13px]"
+            className="flex items-center justify-between gap-2 rounded-lg border border-rule bg-white/70 p-3 text-[13px] backdrop-blur-sm transition-colors hover:bg-white/90"
           >
             <label className="flex items-center gap-2.5">
               <Checkbox

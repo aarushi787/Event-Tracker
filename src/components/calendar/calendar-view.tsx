@@ -229,9 +229,9 @@ export function CalendarView({ items, actionItems, isLoggedIn, feedUrl }: Calend
               setFreeOnly(false)
             }}
             className={cn(
-              "px-3.5 py-1.5 rounded-full text-[12px] font-medium border",
+              "px-3.5 py-1.5 rounded-full text-[12px] font-medium border transition-all duration-300",
               !selectedArea && !freeOnly
-                ? "bg-ink text-cream border-transparent"
+                ? "bg-terracotta text-white border-transparent"
                 : "bg-cream border-rule text-stone hover:text-ink"
             )}
           >
@@ -243,9 +243,9 @@ export function CalendarView({ items, actionItems, isLoggedIn, feedUrl }: Calend
               type="button"
               onClick={() => setSelectedArea((prev) => (prev === area ? null : area))}
               className={cn(
-                "px-3.5 py-1.5 rounded-full text-[12px] font-medium border",
+                "px-3.5 py-1.5 rounded-full text-[12px] font-medium border transition-all duration-300",
                 selectedArea === area
-                  ? "bg-ink text-cream border-transparent"
+                  ? "bg-terracotta text-white border-transparent"
                   : "bg-cream border-rule text-stone hover:text-ink"
               )}
             >
@@ -256,9 +256,9 @@ export function CalendarView({ items, actionItems, isLoggedIn, feedUrl }: Calend
             type="button"
             onClick={() => setFreeOnly((prev) => !prev)}
             className={cn(
-              "px-3.5 py-1.5 rounded-full text-[12px] font-medium border",
+              "px-3.5 py-1.5 rounded-full text-[12px] font-medium border transition-all duration-300",
               freeOnly
-                ? "bg-ink text-cream border-transparent"
+                ? "bg-terracotta text-white border-transparent"
                 : "bg-cream border-rule text-stone hover:text-ink"
             )}
           >
@@ -297,8 +297,8 @@ export function CalendarView({ items, actionItems, isLoggedIn, feedUrl }: Calend
                     <article
                       key={item.id}
                       className={cn(
-                        "bg-cream border rounded-xl p-5 flex flex-col gap-3",
-                        item.userStatus === "going" ? "border-2 border-forest/40" : "border-rule"
+                        "glass-card fade-in-up flex flex-col gap-3 p-5",
+                        item.userStatus === "going" && "border-2 border-forest/40"
                       )}
                     >
                       <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
@@ -368,14 +368,14 @@ export function CalendarView({ items, actionItems, isLoggedIn, feedUrl }: Calend
           })}
 
           {upcomingByDay.length === 0 && (
-            <p className="rounded-xl border border-rule bg-cream p-8 text-center text-stone">
+            <p className="glass-card p-8 text-center text-stone">
               No upcoming gatherings match these filters.
             </p>
           )}
         </div>
 
         <aside className="lg:col-span-4 flex flex-col gap-6">
-          <section className="bg-cream border border-rule rounded-xl p-5 flex flex-col gap-4">
+          <section className="glass-card flex flex-col gap-4 p-5">
             <div className="flex items-center justify-between">
               <h2 className="font-serif text-xl text-ink">
                 {MONTH_LABEL_FORMATTER.format(new Date(Date.UTC(monthCursor.year, monthCursor.month, 1)))}
@@ -414,7 +414,7 @@ export function CalendarView({ items, actionItems, isLoggedIn, feedUrl }: Calend
                     className={cn(
                       "py-1.5 rounded-full",
                       !cell.inCurrentMonth && "italic text-stone/50",
-                      isToday && "bg-ink text-cream font-semibold",
+                      isToday && "bg-terracotta text-white font-semibold",
                       !isToday && highlight === "going" && "bg-forest-soft text-forest font-semibold",
                       !isToday && highlight === "item" && "bg-cobalt-soft text-cobalt font-semibold"
                     )}
@@ -439,7 +439,7 @@ export function CalendarView({ items, actionItems, isLoggedIn, feedUrl }: Calend
           />
 
           {isLoggedIn && (
-            <section className="bg-sand/70 border border-rule rounded-xl p-5 flex flex-col gap-3">
+            <section className="glass-card flex flex-col gap-3 bg-sand/60 p-5">
               <div className="flex items-center justify-between">
                 <h2 className="font-serif text-xl text-ink">Margin Notes</h2>
                 <span className="font-mono text-[11px] text-stone">{openActionItems.length} open</span>
@@ -467,7 +467,7 @@ export function CalendarView({ items, actionItems, isLoggedIn, feedUrl }: Calend
             </section>
           )}
 
-          <section className="bg-cream border border-rule rounded-xl p-5 flex flex-col gap-2">
+          <section className="glass-card flex flex-col gap-2 p-5">
             <div className="flex items-center gap-2 text-ink">
               <MapPin className="size-4 text-terracotta" />
               <span className="font-medium text-[13px]">

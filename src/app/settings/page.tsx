@@ -34,18 +34,18 @@ export default async function SettingsPage() {
     : null
 
   return (
-    <main className="mx-auto max-w-2xl px-4 py-10">
-      <h1 className="text-2xl font-semibold">Settings</h1>
+    <main className="mx-auto max-w-2xl px-4 py-12 sm:py-16">
+      <h1 className="font-serif text-3xl font-extrabold text-ink">Settings</h1>
 
-      <section className="mt-8 rounded-lg border border-rule p-6">
-        <h2 className="text-lg font-medium text-ink">Telegram reminders</h2>
+      <section className="glass-card mt-8 p-6">
+        <h2 className="text-lg font-semibold text-ink">Telegram reminders</h2>
         <p className="mt-1 text-sm text-stone">
           Get event reminders sent to Telegram in addition to push notifications.
         </p>
 
         {user?.telegramChatId ? (
           <form action={disconnectTelegramAction} className="mt-4">
-            <p className="mb-3 text-sm text-ink">✓ Telegram is connected.</p>
+            <p className="mb-3 text-sm font-semibold text-forest">✓ Telegram is connected.</p>
             <Button type="submit" variant="outline" size="sm">
               Disconnect Telegram
             </Button>
