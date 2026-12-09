@@ -11,8 +11,9 @@ const REMINDER_LABELS: Record<string, string> = {
 
 export async function GET(request: Request): Promise<Response> {
   const authHeader = request.headers.get("authorization")
+  const cronSecret = process.env.CRON_SECRET
 
-  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
   }
 
@@ -26,6 +27,16 @@ export async function GET(request: Request): Promise<Response> {
   let sent = 0
 
   for (const reminder of dueReminders) {
+    // Claim the reminder atomically first: only a run that flips sentAt from
+    // null wins the race, so a concurrent or retried invocation can't resend.
+    const claim = await prisma.reminder.updateMany({
+      where: { id: reminder.id, sentAt: null },
+      data: { sentAt: new Date() },
+    })
+    if (claim.count === 0) {
+      continue
+    }
+
     const title = reminder.event?.title ?? "Event reminder"
     const label = REMINDER_LABELS[reminder.type] ?? "reminder"
     const body = `${title} ${label}`
@@ -48,11 +59,6 @@ export async function GET(request: Request): Promise<Response> {
     for (const subscription of subscriptions) {
       await sendPushNotification(subscription, { title: "Event reminder", body, url })
     }
-
-    await prisma.reminder.update({
-      where: { id: reminder.id },
-      data: { sentAt: new Date() },
-    })
 
     sent += 1
   }

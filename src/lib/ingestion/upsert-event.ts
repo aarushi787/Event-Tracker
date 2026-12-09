@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma"
 import { classifyEvent } from "@/lib/ingestion/classifier"
 import { buildFingerprint, buildContentHash } from "@/lib/ingestion/fingerprint"
-import { generateUniqueSlug } from "@/lib/slugify"
+import { createEventWithUniqueSlug } from "@/lib/slugify"
 import { sendPushNotification } from "@/lib/push"
 import type { RawEvent, SourceConfig } from "@/lib/ingestion/types"
 
@@ -82,31 +82,31 @@ export async function upsertEventFromRaw(raw: RawEvent, source: SourceConfig): P
     return "updated"
   }
 
-  const slug = await generateUniqueSlug(raw.title, raw.startAt)
-
-  const event = await prisma.event.create({
-    data: {
-      slug,
-      title: raw.title,
-      description: raw.description,
-      startAt: raw.startAt,
-      endAt: raw.endAt,
-      venueName: raw.venueName,
-      address: raw.address,
-      isFree: raw.isFree ?? true,
-      priceText: raw.priceText,
-      organizer: raw.organizer,
-      imageUrl: raw.imageUrl,
-      primaryUrl: raw.primaryUrl,
-      category: classification.category,
-      mode: classification.mode,
-      topics: classification.topics,
-      aiConfidence: classification.confidence,
-      needsReview: classification.needsReview,
-      fingerprint,
-      contentHash,
-    },
-  })
+  const event = await createEventWithUniqueSlug(raw.title, raw.startAt, (slug) =>
+    prisma.event.create({
+      data: {
+        slug,
+        title: raw.title,
+        description: raw.description,
+        startAt: raw.startAt,
+        endAt: raw.endAt,
+        venueName: raw.venueName,
+        address: raw.address,
+        isFree: raw.isFree ?? true,
+        priceText: raw.priceText,
+        organizer: raw.organizer,
+        imageUrl: raw.imageUrl,
+        primaryUrl: raw.primaryUrl,
+        category: classification.category,
+        mode: classification.mode,
+        topics: classification.topics,
+        aiConfidence: classification.confidence,
+        needsReview: classification.needsReview,
+        fingerprint,
+        contentHash,
+      },
+    })
+  )
 
   await linkEventSource(event.id, source)
   return "created"

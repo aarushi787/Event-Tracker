@@ -5,7 +5,7 @@ import { requireAdmin } from "@/lib/admin"
 import { categoryLabels, modeLabels } from "@/lib/event-meta"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { approveEventAction, rejectEventAction } from "@/lib/actions/admin-review"
+import { approveEventAction, rejectEventAction, updateReviewedEventAction } from "@/lib/actions/admin-review"
 
 export const metadata: Metadata = {
   title: "Review queue | Pune AI Events",
@@ -53,10 +53,40 @@ export default async function AdminReviewPage() {
                   {event.primaryUrl}
                 </a>
               </p>
+              <form
+                action={updateReviewedEventAction.bind(null, event.id)}
+                className="mb-3 flex flex-wrap items-center gap-2"
+              >
+                <select
+                  name="category"
+                  defaultValue={event.category}
+                  className="h-8 rounded-md border bg-background px-2 text-xs"
+                >
+                  {Object.entries(categoryLabels).map(([value, label]) => (
+                    <option key={value} value={value}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  name="mode"
+                  defaultValue={event.mode}
+                  className="h-8 rounded-md border bg-background px-2 text-xs"
+                >
+                  {Object.entries(modeLabels).map(([value, label]) => (
+                    <option key={value} value={value}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+                <Button type="submit" size="sm" variant="secondary" nativeButton>
+                  Save &amp; approve
+                </Button>
+              </form>
               <div className="flex gap-2">
                 <form action={approveEventAction.bind(null, event.id)}>
                   <Button type="submit" size="sm" nativeButton>
-                    Approve
+                    Approve as-is
                   </Button>
                 </form>
                 <form action={rejectEventAction.bind(null, event.id)}>

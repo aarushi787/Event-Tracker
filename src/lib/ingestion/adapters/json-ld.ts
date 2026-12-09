@@ -69,7 +69,7 @@ export async function fetchJsonLdEvents(source: JsonLdSourceConfig): Promise<Raw
 
   return events
     .filter((event): event is JsonLdEvent & { name: string; startDate: string } =>
-      Boolean(event.name && event.startDate)
+      Boolean(event.name && event.startDate && !Number.isNaN(Date.parse(event.startDate)))
     )
     .map((event) => ({
       title: event.name,

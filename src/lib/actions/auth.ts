@@ -4,6 +4,7 @@ import crypto from "crypto"
 import { AuthError } from "next-auth"
 import { prisma } from "@/lib/prisma"
 import { hashPassword } from "@/lib/password"
+import { sendEmail } from "@/lib/email"
 import { signIn, signOut } from "@/auth"
 import {
   signupSchema,
@@ -84,7 +85,7 @@ export async function logoutAction(): Promise<void> {
 }
 
 export interface ForgotPasswordResult extends ActionResult {
-  resetUrl?: string
+  sent?: boolean
 }
 
 export async function forgotPasswordAction(
@@ -100,9 +101,10 @@ export async function forgotPasswordAction(
   const user = await prisma.user.findUnique({ where: { email: parsed.data.email } })
 
   // Same response whether or not the account exists, so we don't leak which
-  // emails are registered.
+  // emails are registered. The reset token itself is only ever emailed to the
+  // account's address, never returned to the caller of this action.
   if (!user) {
-    return {}
+    return { sent: true }
   }
 
   const rawToken = crypto.randomBytes(32).toString("hex")
@@ -117,7 +119,15 @@ export async function forgotPasswordAction(
   })
 
   const base = process.env.APP_BASE_URL ?? ""
-  return { resetUrl: `${base}/reset-password?token=${rawToken}` }
+  const resetUrl = `${base}/reset-password?token=${rawToken}`
+
+  await sendEmail(
+    user.email,
+    "Reset your Pune AI Events password",
+    `<p>Click the link below to reset your password. This link expires in 1 hour.</p><p><a href="${resetUrl}">${resetUrl}</a></p>`
+  )
+
+  return { sent: true }
 }
 
 export async function resetPasswordAction(

@@ -1,7 +1,6 @@
 "use client"
 
 import { useActionState } from "react"
-import Link from "next/link"
 import { forgotPasswordAction, type ForgotPasswordResult } from "@/lib/actions/auth"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -35,23 +34,9 @@ export default function ForgotPasswordPage() {
         </Button>
       </form>
 
-      {state.resetUrl && (
-        <div className="mt-6 rounded-md border bg-muted/50 p-4 text-sm">
-          <p className="font-medium">Development mode: no email is sent.</p>
-          <p className="mt-1 text-muted-foreground">Use this link to reset the password:</p>
-          <Link
-            href={state.resetUrl}
-            className="mt-1 block break-all text-primary underline underline-offset-4"
-          >
-            {state.resetUrl}
-          </Link>
-        </div>
-      )}
-
-      {!state.resetUrl && state.error === undefined && (
-        <p className="mt-4 text-xs text-muted-foreground">
-          If that email has an account, a reset link will appear here (dev mode — no
-          email is sent yet).
+      {state.sent && (
+        <p className="mt-4 text-sm text-muted-foreground">
+          If that email has an account, we&apos;ve sent a password reset link to it.
         </p>
       )}
     </div>

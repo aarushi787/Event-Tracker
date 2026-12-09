@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache"
 import { prisma } from "@/lib/prisma"
 import { classifyEvent } from "@/lib/ingestion/classifier"
 import { buildFingerprint, buildContentHash } from "@/lib/ingestion/fingerprint"
-import { generateUniqueSlug } from "@/lib/slugify"
+import { createEventWithUniqueSlug } from "@/lib/slugify"
 import { submissionSchema } from "@/lib/validation/submission"
 
 export interface SubmitEventResult {
@@ -65,30 +65,30 @@ export async function submitEventAction(
     return { ok: false, error: "An event with this title and date already exists." }
   }
 
-  const slug = await generateUniqueSlug(data.title, startAt)
-
-  const event = await prisma.event.create({
-    data: {
-      slug,
-      title: data.title,
-      description,
-      startAt,
-      endAt,
-      venueName: data.venueName || null,
-      address: data.address || null,
-      mode: data.mode,
-      isFree: data.isFree,
-      priceText: data.priceText || null,
-      organizer: data.organizer || null,
-      primaryUrl: data.primaryUrl,
-      category: classification.category,
-      topics: classification.topics,
-      aiConfidence: classification.confidence,
-      needsReview: true,
-      fingerprint,
-      contentHash,
-    },
-  })
+  const event = await createEventWithUniqueSlug(data.title, startAt, (slug) =>
+    prisma.event.create({
+      data: {
+        slug,
+        title: data.title,
+        description,
+        startAt,
+        endAt,
+        venueName: data.venueName || null,
+        address: data.address || null,
+        mode: data.mode,
+        isFree: data.isFree,
+        priceText: data.priceText || null,
+        organizer: data.organizer || null,
+        primaryUrl: data.primaryUrl,
+        category: classification.category,
+        topics: classification.topics,
+        aiConfidence: classification.confidence,
+        needsReview: true,
+        fingerprint,
+        contentHash,
+      },
+    })
+  )
 
   await prisma.eventSource.create({
     data: {
