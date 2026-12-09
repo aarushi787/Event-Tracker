@@ -42,6 +42,7 @@ export async function createActionItemAction(
     revalidatePath(`/events/${slug}`)
   }
   revalidatePath("/notes")
+  revalidatePath("/calendar")
   return {}
 }
 
@@ -68,6 +69,7 @@ export async function toggleActionItemAction(actionItemId: string, slug: string 
     revalidatePath(`/events/${slug}`)
   }
   revalidatePath("/notes")
+  revalidatePath("/calendar")
 }
 
 export async function deleteActionItemAction(actionItemId: string, slug: string | null): Promise<void> {
@@ -84,4 +86,5 @@ export async function deleteActionItemAction(actionItemId: string, slug: string 
     revalidatePath(`/events/${slug}`)
   }
   revalidatePath("/notes")
+  revalidatePath("/calendar")
 }

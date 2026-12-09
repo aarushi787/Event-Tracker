@@ -17,28 +17,39 @@ async function EventsList() {
 
   return (
     <>
-      <p className="mt-1 text-muted-foreground">
-        {events.length} upcoming event{events.length === 1 ? "" : "s"}
+      <p className="mt-1 font-mono text-[11px] uppercase tracking-widest text-stone">
+        {events.length} upcoming gathering{events.length === 1 ? "" : "s"}
       </p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         {events.map((event) => (
           <Link key={event.id} href={`/events/${event.slug}`}>
-            <Card className="h-full transition-colors hover:border-foreground/30">
-              <CardHeader>
+            <Card className="h-full overflow-hidden bg-cream border-rule transition-colors hover:border-terracotta/50 py-0 gap-0">
+              {event.imageUrl && (
+                <div className="h-32 w-full overflow-hidden border-b border-rule">
+                  <img
+                    src={event.imageUrl}
+                    alt={event.title}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              )}
+              <CardHeader className="pt-5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-medium text-muted-foreground">
+                  <span className="font-mono text-[11px] text-stone">
                     {formatShortDate(event.startAt)}
                   </span>
                   {event.almostFull && <Badge variant="destructive">Almost full</Badge>}
                 </div>
-                <CardTitle className="text-lg leading-snug">{event.title}</CardTitle>
+                <CardTitle className="font-serif text-xl leading-snug text-ink">
+                  {event.title}
+                </CardTitle>
               </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">
+              <CardContent className="pb-5">
+                <p className="text-sm text-stone">
                   {formatEventDateRange(event.startAt, event.endAt)}
                 </p>
-                <p className="mt-1 text-sm text-muted-foreground">
+                <p className="mt-1 text-sm text-stone">
                   {event.organizer} · {event.area ?? "Pune"}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -52,7 +63,7 @@ async function EventsList() {
       </div>
 
       {events.length === 0 && (
-        <p className="mt-10 text-center text-muted-foreground">
+        <p className="mt-10 text-center text-stone">
           No upcoming events found. Run the seed script to add sample data.
         </p>
       )}
@@ -63,8 +74,11 @@ async function EventsList() {
 export default function EventsPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
-      <h1 className="text-2xl font-bold tracking-tight">Upcoming AI events in Pune</h1>
-      <Suspense fallback={<p className="mt-1 text-muted-foreground">Loading events…</p>}>
+      <p className="font-mono text-[11px] uppercase tracking-widest text-terracotta mb-1">
+        The Listings
+      </p>
+      <h1 className="font-serif text-4xl text-ink">Upcoming AI events in Pune</h1>
+      <Suspense fallback={<p className="mt-1 text-stone">Loading events…</p>}>
         <EventsList />
       </Suspense>
     </div>

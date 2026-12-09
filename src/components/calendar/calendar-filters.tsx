@@ -34,21 +34,29 @@ export function CalendarFilters({
   isLoggedIn,
 }: CalendarFiltersProps) {
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 rounded-xl border border-rule bg-cream p-5">
+      <div className="flex items-center justify-between">
+        <h2 className="font-serif text-xl text-ink">Refine</h2>
+      </div>
+
       <div>
-        <Label htmlFor="calendar-search">Search</Label>
+        <Label htmlFor="calendar-search" className="font-mono text-[11px] uppercase tracking-widest text-stone">
+          Search
+        </Label>
         <Input
           id="calendar-search"
-          placeholder="Search events…"
+          placeholder="Search meetups, venues…"
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
-          className="mt-1.5"
+          className="mt-1.5 border-rule bg-paper"
         />
       </div>
 
       {isLoggedIn && (
         <div className="flex items-center justify-between">
-          <Label htmlFor="my-events-only">My events only</Label>
+          <Label htmlFor="my-events-only" className="text-sm text-ink">
+            My events only
+          </Label>
           <Switch
             id="my-events-only"
             checked={myEventsOnly}
@@ -58,10 +66,10 @@ export function CalendarFilters({
       )}
 
       <div>
-        <p className="text-sm font-medium">Category</p>
+        <p className="font-mono text-[11px] uppercase tracking-widest text-stone">Category</p>
         <div className="mt-2 space-y-2">
           {ALL_CATEGORIES.map((category) => (
-            <label key={category} className="flex items-center gap-2 text-sm">
+            <label key={category} className="flex items-center gap-2 text-sm text-ink">
               <Checkbox
                 checked={selectedCategories.has(category)}
                 onCheckedChange={() => onToggleCategory(category)}
@@ -73,10 +81,10 @@ export function CalendarFilters({
       </div>
 
       <div>
-        <p className="text-sm font-medium">Mode</p>
+        <p className="font-mono text-[11px] uppercase tracking-widest text-stone">Mode</p>
         <div className="mt-2 space-y-2">
           {ALL_MODES.map((mode) => (
-            <label key={mode} className="flex items-center gap-2 text-sm">
+            <label key={mode} className="flex items-center gap-2 text-sm text-ink">
               <Checkbox
                 checked={selectedModes.has(mode)}
                 onCheckedChange={() => onToggleMode(mode)}

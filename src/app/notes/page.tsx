@@ -39,8 +39,14 @@ export default async function NotesPage({ searchParams }: NotesPageProps) {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold tracking-tight">Your notes</h1>
-        <Button nativeButton={false} render={<a href="/api/notes/export" />} variant="outline" size="sm">
+        <h1 className="font-serif text-3xl text-ink">Margin Notes</h1>
+        <Button
+          nativeButton={false}
+          render={<a href="/api/notes/export" />}
+          variant="outline"
+          size="sm"
+          className="rounded-full"
+        >
           Export Markdown
         </Button>
       </div>
@@ -80,7 +86,7 @@ export default async function NotesPage({ searchParams }: NotesPageProps) {
         )}
       </div>
 
-      <h2 className="mt-10 text-lg font-semibold">Action items</h2>
+      <h2 className="mt-10 font-serif text-xl text-ink">Action items</h2>
       <div className="mt-3">
         <ActionItemsPanel eventId={null} slug={null} actionItems={actionItems} />
       </div>

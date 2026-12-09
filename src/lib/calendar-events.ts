@@ -19,6 +19,9 @@ export interface CalendarItem {
   notes?: string | null
   userStatus?: UserEvent["status"] | null
   bookmarked?: boolean
+  imageUrl?: string | null
+  description?: string | null
+  organizer?: string | null
 }
 
 const CATEGORY_COLORS: Record<Event["category"], string> = {
@@ -60,6 +63,9 @@ export function buildCalendarItems(
       almostFull: event.almostFull,
       userStatus: userEvent?.status ?? null,
       bookmarked: userEvent?.bookmarked ?? false,
+      imageUrl: event.imageUrl,
+      description: event.description,
+      organizer: event.organizer,
     }
   })
 

@@ -3,6 +3,7 @@ import { io } from "next/cache";
 import { auth } from "@/auth";
 import { getCalendarData } from "@/lib/calendar";
 import { buildCalendarItems } from "@/lib/calendar-events";
+import { getAllUserActionItems } from "@/lib/notes";
 import { CalendarView } from "@/components/calendar/calendar-view";
 
 export const metadata: Metadata = {
@@ -18,8 +19,17 @@ export default async function CalendarPage() {
   await io();
   const session = await auth();
   const userId = session?.user?.id ?? null;
-  const { events, personalEvents, userEvents } = await getCalendarData(userId);
+  const [{ events, personalEvents, userEvents }, actionItems] = await Promise.all([
+    getCalendarData(userId),
+    userId ? getAllUserActionItems(userId) : Promise.resolve([]),
+  ]);
   const items = buildCalendarItems(events, personalEvents, userEvents);
 
-  return <CalendarView items={items} isLoggedIn={Boolean(session?.user)} />;
+  return (
+    <CalendarView
+      items={items}
+      actionItems={actionItems}
+      isLoggedIn={Boolean(session?.user)}
+    />
+  );
 }

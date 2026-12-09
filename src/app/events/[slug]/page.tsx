@@ -135,12 +135,12 @@ export default async function EventPage({ params }: EventPageProps) {
         {event.status === "cancelled" && <Badge variant="destructive">Cancelled</Badge>}
       </div>
 
-      <h1 className="mt-3 text-3xl font-bold tracking-tight">{event.title}</h1>
-      <p className="mt-2 text-muted-foreground">
+      <h1 className="mt-3 font-serif text-4xl leading-tight text-ink">{event.title}</h1>
+      <p className="mt-2 font-mono text-[12px] text-stone">
         {formatEventDateRange(event.startAt, event.endAt)}
       </p>
 
-      <Separator className="my-6" />
+      <Separator className="my-6 bg-rule" />
 
       <div className="space-y-4 text-sm">
         {event.venueName && (
