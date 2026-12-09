@@ -80,6 +80,5 @@ Auth, the built-in calendar, source adapters/ingestion, notes, reminders,
 and the admin review queue will follow in later phases per the project
 spec.
 
-
-Email: phase2-test@example.com
-Password: testpass123
+Email: `phase2-test@example.com`
+Password: `testpass123`
