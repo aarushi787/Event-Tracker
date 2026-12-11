@@ -149,3 +149,14 @@ Import trace:
 ✓ Compiled in 9.5s
  GET /events 200 in 3.7s (next.js: 182ms, application-code: 3.5s)
  GET / 200 in 214ms (next.js: 15ms, application-code: 199ms)
+✓ Compiled in 7.7s
+✓ Compiled in 2.1s
+ GET /events 200 in 3.3s (next.js: 89ms, application-code: 3.2s)
+✓ Compiled in 4.5s
+ GET /events 200 in 1213ms (next.js: 10ms, application-code: 1202ms)
+ GET /events/women-in-ml-ds-pune-december-circle 200 in 3.6s (next.js: 135ms, generate-params: 110ms, application-code: 3.4s)
+ GET /events/women-in-ml-ds-pune-december-circle 200 in 622ms (next.js: 6ms, generate-params: 0.1ms, application-code: 615ms)
+ GET /events/pune-devcon-2026-2026-12-12 200 in 4.6s (next.js: 40ms, generate-params: 40ms, application-code: 4.5s)
+ GET /events/women-in-ml-ds-pune-december-circle 200 in 2.7s (next.js: 8ms, generate-params: 0.1ms, application-code: 2.7s)
+ GET /events/women-in-ml-ds-pune-december-circle 200 in 1982ms (next.js: 7ms, generate-params: 14ms, application-code: 1961ms)
+ GET /api/events/women-in-ml-ds-pune-december-circle/ics 200 in 5.1s (next.js: 3.2s, application-code: 1908ms)

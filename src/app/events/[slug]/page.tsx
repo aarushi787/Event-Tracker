@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Card, CardContent } from "@/components/ui/card";
+import { AddToCalendarButton } from "@/components/calendar/add-to-calendar-button";
 import { EventStatusControl } from "@/components/event-status-control";
 import { EventNotesSection } from "@/components/notes/event-notes-section";
 import type { Event } from "@/generated/prisma/client";
@@ -255,15 +256,14 @@ export default async function EventPage({ params }: EventPageProps) {
                 >
                   Register
                 </Button>
-                <Button
-                  nativeButton={false}
-                  render={<a href={`/api/events/${event.slug}/ics`} />}
-                  variant="outline"
-                  size="lg"
-                  className="w-full"
-                >
-                  Add to calendar
-                </Button>
+                <AddToCalendarButton
+                  slug={event.slug}
+                  title={event.title}
+                  description={event.description}
+                  location={event.venueName ?? event.address}
+                  startAt={event.startAt.toISOString()}
+                  endAt={event.endAt?.toISOString()}
+                />
               </div>
 
               <Separator />
