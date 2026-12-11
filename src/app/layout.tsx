@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { Inter } from "next/font/google";
 import { SiteNav } from "@/components/site-nav";
 import { PwaRegister } from "@/components/pwa-register";
@@ -29,8 +30,8 @@ export const metadata: Metadata = {
   description: "Every AI event in Pune, in one calendar.",
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: "/icons/icon-192.png",
-    apple: "/icons/icon-192.png",
+    icon: "/mccia-logo.png",
+    apple: "/mccia-logo.png",
   },
 };
 
@@ -48,9 +49,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <header className="border-b border-rule bg-paper/95 backdrop-blur-xl sticky top-0 z-40">
           <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 h-16">
             <Link href="/" className="flex items-center gap-2.5">
-              <span className="w-8 h-8 shrink-0 rounded-lg bg-terracotta text-white flex items-center justify-center font-serif text-[18px] font-extrabold">
-                P
-              </span>
+              <Image
+                src="/mccia-logo.png"
+                alt="MCCIA"
+                width={40}
+                height={40}
+                className="h-9 w-9 shrink-0 object-contain"
+                priority
+              />
               <span>
                 <span className="block font-serif text-[20px] font-extrabold leading-none text-ink">
                   Pune AI Events

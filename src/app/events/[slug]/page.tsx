@@ -10,6 +10,7 @@ import { categoryLabels, modeLabels } from "@/lib/event-meta";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import { Card, CardContent } from "@/components/ui/card";
 import { EventStatusControl } from "@/components/event-status-control";
 import { EventNotesSection } from "@/components/notes/event-notes-section";
 import type { Event } from "@/generated/prisma/client";
@@ -122,7 +123,7 @@ export default async function EventPage({ params }: EventPageProps) {
   };
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-10">
+    <div className="mx-auto max-w-5xl px-4 py-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -134,109 +135,146 @@ export default async function EventPage({ params }: EventPageProps) {
         }}
       />
 
-      <div className="flex flex-wrap gap-2">
-        <Badge variant="secondary">{categoryLabels[event.category]}</Badge>
-        <Badge variant="outline">{modeLabels[event.mode]}</Badge>
-        {event.almostFull && <Badge variant="destructive">Almost full</Badge>}
-        {event.status === "cancelled" && <Badge variant="destructive">Cancelled</Badge>}
-      </div>
-
-      <h1 className="mt-3 font-serif text-4xl leading-tight text-ink">{event.title}</h1>
-      <p className="mt-2 font-mono text-[12px] text-stone">
-        {formatEventDateRange(event.startAt, event.endAt)}
-      </p>
-
-      <Separator className="my-6 bg-rule" />
-
-      <div className="space-y-4 text-sm">
-        {event.venueName && (
-          <div>
-            <div className="font-medium">Venue</div>
-            <div className="text-muted-foreground">
-              {event.venueName}
-              {event.address ? `, ${event.address}` : ""}
+      <div className="grid gap-8 lg:grid-cols-3">
+        <div className="lg:col-span-2">
+          {event.imageUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element --
+            // imageUrl comes from arbitrary external/submitted sources;
+            // next/image would need a broad remote-pattern allowlist,
+            // making the server-side optimizer fetch attacker-influenced
+            // URLs (SSRF risk). A plain client-fetched <img> avoids that.
+            <img
+              src={event.imageUrl}
+              alt={event.title}
+              className="h-64 w-full rounded-2xl border border-rule object-cover sm:h-80"
+            />
+          ) : (
+            <div className="flex h-64 w-full items-center justify-center rounded-2xl border border-rule bg-sand sm:h-80">
+              <span className="font-serif text-4xl font-extrabold text-stone/50">
+                {categoryLabels[event.category]}
+              </span>
             </div>
-            {mapsUrl && (
-              <a
-                href={mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary underline underline-offset-4"
-              >
-                Open in Google Maps
-              </a>
-            )}
-          </div>
-        )}
+          )}
 
-        <div>
-          <div className="font-medium">Price</div>
-          <div className="text-muted-foreground">
-            {event.isFree ? "Free" : event.priceText ?? "Paid"}
+          <div className="mt-6 flex flex-wrap gap-2">
+            <Badge variant="secondary">{categoryLabels[event.category]}</Badge>
+            <Badge variant="outline">{modeLabels[event.mode]}</Badge>
+            {event.almostFull && <Badge variant="destructive">Almost full</Badge>}
+            {event.status === "cancelled" && <Badge variant="destructive">Cancelled</Badge>}
           </div>
+
+          <h1 className="mt-3 font-serif text-3xl leading-tight text-ink sm:text-4xl">
+            {event.title}
+          </h1>
+          <p className="mt-2 font-mono text-[12px] text-stone">
+            {formatEventDateRange(event.startAt, event.endAt)}
+          </p>
+
+          <Card className="mt-6">
+            <CardContent className="space-y-5 text-sm">
+              {event.venueName && (
+                <div>
+                  <div className="font-medium text-ink">Venue</div>
+                  <div className="text-muted-foreground">
+                    {event.venueName}
+                    {event.address ? `, ${event.address}` : ""}
+                  </div>
+                  {mapsUrl && (
+                    <a
+                      href={mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-primary underline underline-offset-4"
+                    >
+                      Open in Google Maps
+                    </a>
+                  )}
+                </div>
+              )}
+
+              {event.organizer && (
+                <div>
+                  <div className="font-medium text-ink">Organizer</div>
+                  <div className="text-muted-foreground">{event.organizer}</div>
+                </div>
+              )}
+
+              {speakers.length > 0 && (
+                <div>
+                  <div className="font-medium text-ink">Speakers</div>
+                  <ul className="text-muted-foreground">
+                    {speakers.map((speaker) => (
+                      <li key={speaker.name}>
+                        {speaker.name} — {speaker.title}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {event.description && (
+                <div>
+                  <div className="font-medium text-ink">About</div>
+                  <p className="text-muted-foreground">{event.description}</p>
+                </div>
+              )}
+
+              {event.topics.length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {event.topics.map((topic) => (
+                    <Badge key={topic} variant="outline">
+                      {topic}
+                    </Badge>
+                  ))}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          <Suspense fallback={null}>
+            <EventNotesSection eventId={event.id} slug={event.slug} />
+          </Suspense>
         </div>
 
-        {event.organizer && (
-          <div>
-            <div className="font-medium">Organizer</div>
-            <div className="text-muted-foreground">{event.organizer}</div>
-          </div>
-        )}
+        <div className="lg:col-span-1">
+          <Card className="lg:sticky lg:top-24">
+            <CardContent className="space-y-4">
+              <div>
+                <div className="text-xs font-medium tracking-wide text-stone uppercase">Price</div>
+                <div className="mt-0.5 text-lg font-semibold text-ink">
+                  {event.isFree ? "Free" : event.priceText ?? "Paid"}
+                </div>
+              </div>
 
-        {speakers.length > 0 && (
-          <div>
-            <div className="font-medium">Speakers</div>
-            <ul className="text-muted-foreground">
-              {speakers.map((speaker) => (
-                <li key={speaker.name}>
-                  {speaker.name} — {speaker.title}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+              <div className="flex flex-col gap-2">
+                <Button
+                  nativeButton={false}
+                  render={<a href={event.primaryUrl} target="_blank" rel="noopener noreferrer" />}
+                  size="lg"
+                  className="w-full"
+                >
+                  Register
+                </Button>
+                <Button
+                  nativeButton={false}
+                  render={<a href={`/api/events/${event.slug}/ics`} />}
+                  variant="outline"
+                  size="lg"
+                  className="w-full"
+                >
+                  Add to calendar
+                </Button>
+              </div>
 
-        {event.description && (
-          <div>
-            <div className="font-medium">About</div>
-            <p className="text-muted-foreground">{event.description}</p>
-          </div>
-        )}
+              <Separator />
 
-        {event.topics.length > 0 && (
-          <div className="flex flex-wrap gap-2">
-            {event.topics.map((topic) => (
-              <Badge key={topic} variant="outline">
-                {topic}
-              </Badge>
-            ))}
-          </div>
-        )}
+              <Suspense fallback={<div className="h-9" />}>
+                <EventStatusSection event={event} />
+              </Suspense>
+            </CardContent>
+          </Card>
+        </div>
       </div>
-
-      <div className="mt-8 flex flex-wrap gap-2">
-        <Button nativeButton={false} render={<a href={event.primaryUrl} target="_blank" rel="noopener noreferrer" />} size="lg">
-          Register
-        </Button>
-        <Button
-          nativeButton={false}
-          render={<a href={`/api/events/${event.slug}/ics`} />}
-          variant="outline"
-          size="lg"
-        >
-          Add to calendar
-        </Button>
-      </div>
-
-      <Separator className="my-6" />
-
-      <Suspense fallback={<div className="h-9" />}>
-        <EventStatusSection event={event} />
-      </Suspense>
-
-      <Suspense fallback={null}>
-        <EventNotesSection eventId={event.id} slug={event.slug} />
-      </Suspense>
     </div>
   );
 }

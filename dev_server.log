@@ -134,3 +134,15 @@ Import trace:
  GET /events 200 in 3.7s (next.js: 127ms, application-code: 3.5s)
  GET /events/coep-aitech-fest-ai-track-2027 200 in 8.4s (next.js: 17ms, generate-params: 0.3ms, application-code: 8.4s)
  GET /events 200 in 5.8s (next.js: 24ms, application-code: 5.8s)
+✓ Compiled in 10.4s
+✓ Compiled in 5.3s
+ GET / 200 in 734ms (next.js: 180ms, application-code: 554ms)
+ GET /events 200 in 2.4s (next.js: 155ms, application-code: 2.3s)
+ GET /events 200 in 4.4s (next.js: 21ms, application-code: 4.4s)
+ GET /events 200 in 7.9s (next.js: 6ms, application-code: 7.9s)
+✓ Compiled in 6.1s
+ GET /events 200 in 2.5s (next.js: 15ms, application-code: 2.5s)
+✓ Compiled in 3.5s
+ GET /events 200 in 2.8s (next.js: 27ms, application-code: 2.8s)
+ GET /events 200 in 3.3s (next.js: 19ms, application-code: 3.3s)
+ GET /events/women-in-ml-ds-pune-december-circle 200 in 2.4s (next.js: 22ms, generate-params: 44ms, application-code: 2.3s)
