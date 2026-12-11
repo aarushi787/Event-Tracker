@@ -10,7 +10,7 @@ const buttonVariants = cva(
         default:
           "btn-gradient-primary text-primary-foreground hover:-translate-y-0.5",
         outline:
-          "border-rule bg-white/60 text-ink backdrop-blur-sm hover:-translate-y-0.5 hover:border-terracotta/40 hover:text-terracotta aria-expanded:border-terracotta/40 aria-expanded:text-terracotta dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
+          "border-rule bg-white text-ink hover:-translate-y-0.5 hover:border-terracotta/40 hover:text-terracotta aria-expanded:border-terracotta/40 aria-expanded:text-terracotta dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         secondary:
           "bg-secondary text-secondary-foreground hover:-translate-y-0.5 hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
         ghost:

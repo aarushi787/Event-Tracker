@@ -1,24 +1,24 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Bricolage_Grotesque, Outfit } from "next/font/google";
+import { Inter } from "next/font/google";
 import { SiteNav } from "@/components/site-nav";
 import { PwaRegister } from "@/components/pwa-register";
 import "./globals.css";
 
-const sans = Outfit({
+const sans = Inter({
   variable: "--font-sans",
   weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
 });
 
-const serif = Bricolage_Grotesque({
+const serif = Inter({
   variable: "--font-serif",
   weight: ["700", "800"],
   subsets: ["latin"],
 });
 
-const mono = Outfit({
+const mono = Inter({
   variable: "--font-mono",
   weight: ["600", "700"],
   subsets: ["latin"],
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: "#003f8a",
+  themeColor: "#df1827",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -48,15 +48,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <header className="border-b border-rule bg-paper/95 backdrop-blur-xl sticky top-0 z-40">
           <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 h-16">
             <Link href="/" className="flex items-center gap-2.5">
-              <span className="w-8 h-8 shrink-0 rounded-full bg-terracotta text-cream flex items-center justify-center font-serif text-[18px] italic">
+              <span className="w-8 h-8 shrink-0 rounded-lg bg-terracotta text-white flex items-center justify-center font-serif text-[18px] font-extrabold">
                 P
               </span>
               <span>
-                <span className="block font-serif text-[22px] leading-none text-ink">
-                  Pune AI Gazette
+                <span className="block font-serif text-[20px] font-extrabold leading-none text-ink">
+                  Pune AI Events
                 </span>
                 <span className="block font-mono text-[10px] uppercase tracking-widest text-stone">
-                  City Field Guide · IST
+                  Discover · Register · Attend
                 </span>
               </span>
             </Link>

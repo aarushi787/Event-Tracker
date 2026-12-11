@@ -30,33 +30,37 @@ async function EventsList() {
             style={{ animationDelay: `${Math.min(index, 8) * 80}ms` }}
           >
             <Card className="h-full overflow-hidden bg-cream py-0 gap-0 [&_img]:transition-transform [&_img]:duration-500 hover:[&_img]:scale-105">
-              {event.imageUrl ? (
-                <div className="h-32 w-full overflow-hidden border-b border-rule">
-                  {/* eslint-disable-next-line @next/next/no-img-element --
-                      imageUrl comes from arbitrary external/submitted sources;
-                      next/image would need a broad remote-pattern allowlist,
-                      making the server-side optimizer fetch attacker-influenced
-                      URLs (SSRF risk). A plain client-fetched <img> avoids that. */}
-                  <img
-                    src={event.imageUrl}
-                    alt={event.title}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              ) : (
-                <div className="flex h-32 w-full items-center justify-center border-b border-rule bg-sand">
-                  <span className="font-serif text-3xl italic text-stone/60">
-                    {categoryLabels[event.category]}
+              <div className="relative">
+                {event.imageUrl ? (
+                  <div className="h-44 w-full overflow-hidden border-b border-rule">
+                    {/* eslint-disable-next-line @next/next/no-img-element --
+                        imageUrl comes from arbitrary external/submitted sources;
+                        next/image would need a broad remote-pattern allowlist,
+                        making the server-side optimizer fetch attacker-influenced
+                        URLs (SSRF risk). A plain client-fetched <img> avoids that. */}
+                    <img
+                      src={event.imageUrl}
+                      alt={event.title}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                ) : (
+                  <div className="flex h-44 w-full items-center justify-center border-b border-rule bg-sand">
+                    <span className="font-serif text-3xl font-extrabold text-stone/50">
+                      {categoryLabels[event.category]}
+                    </span>
+                  </div>
+                )}
+                {event.almostFull && (
+                  <span className="absolute top-3 right-3 rounded-full bg-terracotta px-2.5 py-1 text-[10px] font-bold tracking-wide text-white uppercase shadow-[0_0_0_4px_rgba(223,24,39,0.15)]">
+                    Filling fast
                   </span>
-                </div>
-              )}
+                )}
+              </div>
               <CardHeader className="pt-5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] text-stone">
-                    {formatShortDate(event.startAt)}
-                  </span>
-                  {event.almostFull && <Badge variant="destructive">Almost full</Badge>}
-                </div>
+                <span className="font-mono text-[11px] text-stone">
+                  {formatShortDate(event.startAt)}
+                </span>
                 <CardTitle className="font-serif text-xl leading-snug text-ink">
                   {event.title}
                 </CardTitle>
@@ -72,6 +76,9 @@ async function EventsList() {
                   <Badge variant="secondary">{categoryLabels[event.category]}</Badge>
                   <Badge variant="outline">{event.isFree ? "Free" : event.priceText ?? "Paid"}</Badge>
                 </div>
+                <span className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-terracotta py-2 text-[13px] font-bold tracking-wide text-white uppercase transition-transform group-hover/card:-translate-y-0.5">
+                  View &amp; Register
+                </span>
               </CardContent>
             </Card>
           </Link>

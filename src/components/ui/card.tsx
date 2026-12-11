@@ -11,7 +11,7 @@ function Card({
       data-slot="card"
       data-size={size}
       className={cn(
-        "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-2xl border border-rule bg-card py-(--card-spacing) text-sm text-card-foreground shadow-[0_15px_40px_-10px_rgba(0,63,138,0.04)] backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 hover:-translate-y-1 hover:border-terracotta/25 hover:bg-white/95 hover:shadow-[0_20px_40px_rgba(0,63,138,0.08)] data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-2xl *:[img:last-child]:rounded-b-2xl",
+        "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-2xl border border-rule bg-card py-(--card-spacing) text-sm text-card-foreground shadow-[0_1px_3px_rgba(0,0,0,0.06)] transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 hover:-translate-y-1 hover:border-terracotta/25 hover:shadow-[0_8px_24px_rgba(0,0,0,0.1)] data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-2xl *:[img:last-child]:rounded-b-2xl",
         className
       )}
       {...props}

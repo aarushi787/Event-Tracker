@@ -1,0 +1,2585 @@
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link rel="shortcut icon" href="/static/assets/images/logos/Favicon.png" type="image/png"><title>MCCIA</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css" integrity="sha384-TX8t27EcRE3e/ihU7zmQxVncDAy5uIKz4rEkgIXeMed4M0jlfIDPvg6uqKI2xXr2" crossorigin="anonymous"><script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"><link rel="stylesheet" href="/static/assets/scss/main.css"><style>
+/* .mccia-nav */
+.mccia-nav,
+.navbar.mccia-nav {
+  --mccia-green: #1fa855;
+  --mccia-navy: #003a69;
+  --mccia-blue: #006bb6;
+  position: sticky !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1030 !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: .75rem 1.25rem !important;
+  margin: 0 !important;
+  margin-bottom: 0 !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  box-shadow: 0 2px 12px rgba(0, 58, 105, .10) !important;
+  transition: box-shadow .25s ease;
+}
+.mccia-nav.is-stuck {
+  box-shadow: 0 4px 18px rgba(0, 58, 105, .14) !important;
+}
+
+.events-section {
+  margin-top: 1.25rem !important;
+}
+
+/* awards: no gap under nav */
+.category-container:has([id$="-detail-root"]),
+.category-container:has([id$="-form-root"]),
+.category-container:has(.award-nom-page),
+.category-container:has([class*="-award-page"]) {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+  background: transparent !important;
+}
+.category-container:has([id$="-detail-root"]) > .container,
+.category-container:has([id$="-form-root"]) > .container,
+.category-container:has(.award-nom-page) > .container,
+.category-container:has([class*="-award-page"]) > .container,
+.category-container:has([id$="-detail-root"]) .container.mob-file-container,
+.category-container:has([id$="-form-root"]) .container.mob-file-container,
+.category-container:has(.award-nom-page) .container.mob-file-container,
+.category-container:has([class*="-award-page"]) .container.mob-file-container {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 0 !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.category-container:has([id$="-detail-root"]) .row.pt-5,
+.category-container:has([id$="-detail-root"]) .row.pt-2,
+.category-container:has([id$="-form-root"]) .row.pt-5,
+.category-container:has([id$="-form-root"]) .row.pt-2,
+.category-container:has(.award-nom-page) .row.pt-5,
+.category-container:has(.award-nom-page) .row.pt-2,
+.category-container:has([class*="-award-page"]) .row.pt-5,
+.category-container:has([class*="-award-page"]) .row.pt-2 {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* sidebar pages (not awards) */
+.category-container:not(:has([id$="-detail-root"])):not(:has([id$="-form-root"])):not(:has(.award-nom-page)):not(:has([class*="-award-page"])) {
+  padding-top: 0 !important;
+}
+.category-container:not(:has([id$="-detail-root"])):not(:has([id$="-form-root"])):not(:has(.award-nom-page)):not(:has([class*="-award-page"])) > .container.mt-4,
+.category-container:not(:has([id$="-detail-root"])):not(:has([id$="-form-root"])):not(:has(.award-nom-page)):not(:has([class*="-award-page"])) > .container.mob-container-margin {
+  margin-top: 0.75rem !important;
+}
+.category-container:not(:has([id$="-detail-root"])):not(:has([id$="-form-root"])):not(:has(.award-nom-page)):not(:has([class*="-award-page"])) .mob-file-container > .row.pt-5,
+.category-container:not(:has([id$="-detail-root"])):not(:has([id$="-form-root"])):not(:has(.award-nom-page)):not(:has([class*="-award-page"])) .mob-file-container > .row.mt-5,
+.category-container:not(:has([id$="-detail-root"])):not(:has([id$="-form-root"])):not(:has(.award-nom-page)):not(:has([class*="-award-page"])) .mob-file-container > .row.mt-5.pt-5,
+.category-container:not(:has([id$="-detail-root"])):not(:has([id$="-form-root"])):not(:has(.award-nom-page)):not(:has([class*="-award-page"])) .row.pt-5,
+.category-container:not(:has([id$="-detail-root"])):not(:has([id$="-form-root"])):not(:has(.award-nom-page)):not(:has([class*="-award-page"])) .row.mt-5.pt-5 {
+  padding-top: 0.5rem !important;
+  margin-top: 0 !important;
+}
+.category-container .make-me-sticky {
+  top: 4.5rem !important;
+}
+.category-container .make-me-sticky.mt-4 {
+  margin-top: 0 !important;
+}
+.category-container:not(:has([id$="-detail-root"])):not(:has([id$="-form-root"])):not(:has(.award-nom-page)):not(:has([class*="-award-page"])) .form-content > .container.p-4.form-container {
+  padding-top: 1rem !important;
+}
+
+.mccia-nav .navbar-brand img { height: 44px; width: auto; max-width: 100%; }
+
+.navbar.mccia-nav > .container,
+.navbar.mccia-nav > .container.mobile-container,
+.mccia-nav .container,
+.mccia-nav .container.mobile-container {
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  padding-left: 1.25rem !important;
+  padding-right: 1.25rem !important;
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  height: auto !important;
+}
+.mccia-nav .navbar-brand {
+  margin-left: 0;
+  margin-right: 1.5rem;
+  padding: 0;
+  order: 1;
+}
+
+.mccia-nav .dropdown-menu {
+  border-radius: 16px !important;
+  padding: .5rem !important;
+  border: 0;
+  box-shadow: 0 10px 28px rgba(0,0,0,.22);
+}
+.mccia-nav .dropdown-menu .dropdown-item { border-radius: 10px; margin: 2px 0; }
+.mccia-nav .nav-link {
+  font-weight: 600;
+  font-size: .85rem;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  transition: color .2s ease;
+}
+.mccia-nav .dropdown-item { font-size: .82rem; white-space: normal; }
+
+.mccia-nav .dropdown-menu .dropdown-item:hover,
+.mccia-nav .dropdown-menu .dropdown-item:focus,
+.mccia-nav .dropdown-menu .dropdown-item:active,
+.mccia-nav .dropdown-menu .dropdown-item:focus-visible,
+.mccia-nav .dropdown-menu .dropdown-item.active,
+.mccia-nav .dropdown-submenu > .submenu-toggle:hover,
+.mccia-nav .dropdown-submenu > .submenu-toggle:focus,
+.mccia-nav .dropdown-submenu.open > .submenu-toggle,
+.mccia-nav .dropdown-submenu:has(> .submenu-flyout:hover) > .submenu-toggle {
+  background-color: var(--mccia-green) !important;
+  color: #fff !important;
+}
+.mccia-nav .dropdown-menu .dropdown-item:hover .submenu-arrow,
+.mccia-nav .dropdown-submenu > .submenu-toggle:hover .submenu-arrow,
+.mccia-nav .dropdown-submenu.open > .submenu-toggle .submenu-arrow,
+.mccia-nav .dropdown-submenu:has(> .submenu-flyout:hover) > .submenu-toggle .submenu-arrow {
+  color: #fff !important;
+}
+
+.mccia-nav .navbar-toggler {
+  border: 0;
+  padding: .45rem .55rem;
+  order: 3;
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: transparent;
+  z-index: 2;
+}
+.mccia-nav .navbar-toggler:focus {
+  outline: 2px solid var(--mccia-blue);
+  outline-offset: 2px;
+}
+.mccia-nav .navbar-toggler .toggler-bars {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 22px;
+}
+.mccia-nav .navbar-toggler .toggler-bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  margin: 3px 0;
+  background: #3a3a3a;
+  border-radius: 2px;
+  transition: transform .25s ease, opacity .2s ease, background .2s ease;
+}
+.mccia-nav .navbar-toggler[aria-expanded="true"] .toggler-bar:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.mccia-nav .navbar-toggler[aria-expanded="true"] .toggler-bar:nth-child(2) {
+  opacity: 0;
+}
+.mccia-nav .navbar-toggler[aria-expanded="true"] .toggler-bar:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+.mccia-nav .navbar-collapse { order: 4; width: 100%; }
+
+.mccia-nav .login-item:not(.dropdown) > .nav-link {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  background: var(--mccia-blue) !important;
+  color: #fff !important;
+  border-radius: 999px !important;
+  padding: .45rem 1.15rem !important;
+  margin-left: .35rem;
+  box-shadow: 0 4px 12px rgba(0, 107, 182, .25);
+  transition: background .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.mccia-nav .login-item:not(.dropdown) > .nav-link:hover,
+.mccia-nav .login-item:not(.dropdown) > .nav-link:focus {
+  background: #1a7fc4 !important;
+  color: #fff !important;
+  box-shadow: 0 4px 14px rgba(0, 107, 182, .28);
+  transform: none;
+}
+
+.mccia-nav .dropdown-toggle::after {
+  display: inline-block;
+  margin-left: .4em;
+  vertical-align: .15em;
+  border: 0;
+  content: "";
+  width: .45em;
+  height: .45em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform .2s ease;
+  margin-bottom: .15em;
+}
+.mccia-nav .dropdown.show > .dropdown-toggle::after,
+.mccia-nav .dropdown:hover > .dropdown-toggle::after {
+  transform: rotate(225deg);
+  margin-bottom: -.05em;
+}
+
+/* < 992px */
+@media (max-width: 991.98px) {
+  .navbar.mccia-nav {
+    margin: 0 !important;
+    border-radius: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    background: #fff !important;
+  }
+  .navbar.mccia-nav .container.mobile-container,
+  .mccia-nav .container.mobile-container {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+  .navbar.mccia-nav .navbar-brand,
+  .mccia-nav .navbar-brand {
+    order: 1 !important;
+    margin: 0 auto 0 0 !important;
+    padding: 0 !important;
+    flex: 0 0 auto !important;
+  }
+  .navbar.mccia-nav .navbar-toggler,
+  .mccia-nav .navbar-toggler {
+    order: 2 !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    flex: 0 0 auto !important;
+    display: inline-flex !important;
+  }
+  .navbar.mccia-nav .mobile-container .navbar-collapse,
+  .navbar.mccia-nav .mobile-container .navbar-collapse.collapsing,
+  .navbar.mccia-nav .mobile-container .navbar-collapse.show,
+  .navbar.mccia-nav .navbar-collapse,
+  .navbar.mccia-nav .navbar-collapse.collapsing,
+  .navbar.mccia-nav .navbar-collapse.show,
+  .mccia-nav .navbar-collapse {
+    order: 3 !important;
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: calc(100vh - 70px) !important;
+    transform: none !important;
+    transition: none !important;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 !important;
+    margin-top: .5rem !important;
+    margin-right: 0 !important;
+    border-top: 1px solid rgba(0,0,0,.08);
+    border-radius: 0;
+    background: #fff !important;
+    flex-direction: column !important;
+    padding: .25rem 0 .5rem !important;
+  }
+  .navbar.mccia-nav .mobile-container .navbar-collapse.collapse:not(.show),
+  .navbar.mccia-nav .navbar-collapse.collapse:not(.show) {
+    display: none !important;
+  }
+  .navbar.mccia-nav .mobile-container .navbar-collapse.show,
+  .navbar.mccia-nav .navbar-collapse.show {
+    display: flex !important;
+  }
+  .mccia-nav .nav-link {
+    padding: .85rem .5rem;
+    border-bottom: 1px solid rgba(0,0,0,.06);
+  }
+  .mccia-nav .nav-divider { display: none; }
+
+  .mccia-nav .dropdown-menu {
+    position: static !important;
+    float: none;
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--mccia-navy);
+    box-shadow: none;
+    transform: none !important;
+  }
+  .mccia-nav .dropdown-item {
+    padding: .95rem 1.25rem;
+    min-height: 48px;
+    color: #fff;
+  }
+  .mccia-nav .initiatives-menu { column-count: 1; }
+
+  .mccia-nav .submenu-flyout { display: none; background: rgba(0,0,0,.25); }
+  .mccia-nav .dropdown-submenu:hover > .submenu-flyout,
+  .mccia-nav .dropdown-submenu:focus-within > .submenu-flyout,
+  .mccia-nav .dropdown-submenu.open > .submenu-flyout,
+  .mccia-nav .dropdown-submenu:hover > .expo-submenu,
+  .mccia-nav .dropdown-submenu:focus-within > .expo-submenu,
+  .mccia-nav .dropdown-submenu.open > .expo-submenu { display: block !important; }
+  .mccia-nav .submenu-flyout .dropdown-item { padding-left: 2.25rem; }
+  .mccia-nav .submenu-arrow { float: right; transition: transform .2s; }
+  .mccia-nav .dropdown-submenu.open .submenu-arrow { transform: rotate(90deg); }
+
+  .mccia-nav .dropdown.show > .dropdown-toggle::after {
+    transform: rotate(225deg);
+  }
+  .mccia-nav .dropdown:hover > .dropdown-toggle::after {
+    transform: rotate(45deg);
+  }
+  .mccia-nav .dropdown.show:hover > .dropdown-toggle::after {
+    transform: rotate(225deg);
+  }
+
+  .mccia-nav .login-item:not(.dropdown) {
+    padding: .75rem .5rem 1rem;
+  }
+  .mccia-nav .login-item:not(.dropdown) > .nav-link {
+    width: 100%;
+    margin-left: 0;
+    padding: .75rem 1rem !important;
+    font-weight: 700 !important;
+  }
+}
+
+/* ≤767: beat prod main.css left drawer (right: 100% → 0) */
+@media (max-width: 767px) {
+  .navbar.mccia-nav .mobile-container {
+    flex-direction: row !important;
+  }
+  .navbar.mccia-nav .mobile-container .navbar-brand {
+    order: 1 !important;
+    margin: 0 auto 0 0 !important;
+    padding: 0 !important;
+  }
+  .navbar.mccia-nav .mobile-container .navbar-toggler {
+    order: 2 !important;
+    margin-left: auto !important;
+  }
+  .navbar.mccia-nav .mobile-container .navbar-collapse,
+  .navbar.mccia-nav .mobile-container .navbar-collapse.collapsing,
+  .navbar.mccia-nav .mobile-container .navbar-collapse.show {
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: calc(100vh - 70px) !important;
+    margin: 0 !important;
+    margin-top: .5rem !important;
+    margin-right: 0 !important;
+    padding: .25rem 0 .5rem !important;
+    transform: none !important;
+    transition: none !important;
+    background: #fff !important;
+    overflow-y: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .navbar.mccia-nav .mobile-container .navbar-collapse.collapse:not(.show) {
+    display: none !important;
+  }
+  .navbar.mccia-nav .mobile-container .navbar-collapse.show {
+    display: flex !important;
+    right: auto !important;
+    margin-right: 0 !important;
+  }
+  .navbar.mccia-nav .mobile-container .navbar-collapse.collapsing {
+    height: auto !important;
+    right: auto !important;
+    margin-right: 0 !important;
+  }
+}
+
+/* >= 992px */
+@media (min-width: 992px) {
+  .mccia-nav .navbar-toggler { display: none; }
+  .mccia-nav .navbar-collapse {
+    order: 2;
+    width: auto;
+    flex-grow: 1;
+  }
+  .mccia-nav .dropdown:hover > .dropdown-menu { display: block; margin-top: 0; }
+
+  .mccia-nav .dropdown-menu { min-width: 14rem; overflow: visible; }
+  .mccia-nav .dropdown-menu .dropdown-item { padding: .7rem 1.25rem; }
+
+  .mccia-nav .initiatives-menu.show,
+  .mccia-nav .dropdown:hover > .initiatives-menu {
+    column-count: 2;
+    column-gap: 0;
+    min-width: 30rem;
+    overflow: visible;
+  }
+  .mccia-nav .initiatives-menu .dropdown-item { break-inside: avoid; }
+
+  .mccia-nav .dropdown-submenu { position: relative; break-inside: avoid; }
+  .mccia-nav .dropdown-submenu > .submenu-flyout {
+    display: none;
+    position: absolute;
+    top: -.5rem;
+    left: calc(100% + .75rem);
+    margin: 0;
+    min-width: 12rem;
+  }
+  .mccia-nav .dropdown-submenu:hover > .submenu-flyout,
+  .mccia-nav .dropdown-submenu.open > .submenu-flyout { display: block; }
+  .mccia-nav .submenu-arrow { float: right; margin-left: .75rem; }
+
+  .mccia-nav .nav-item:not(.login-item) > .nav-link:hover,
+  .mccia-nav .nav-item:not(.login-item) > .nav-link:focus,
+  .mccia-nav .dropdown:hover > .dropdown-toggle,
+  .mccia-nav .dropdown.show > .dropdown-toggle {
+    color: var(--mccia-blue) !important;
+    background: #fff !important;
+    background-color: #fff !important;
+  }
+  .mccia-nav .dropdown.show > .dropdown-toggle::after,
+  .mccia-nav .dropdown:hover > .dropdown-toggle::after {
+    transform: rotate(225deg);
+    margin-bottom: -.05em;
+  }
+  .mccia-nav .login-item:not(.dropdown) {
+    flex-grow: 0;
+    display: flex;
+    align-items: center;
+  }
+  .mccia-nav .login-item:not(.dropdown) > .nav-link {
+    width: auto;
+  }
+  .mccia-nav .login-item:not(.dropdown) > .nav-link:hover {
+    color: #fff !important;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .mccia-nav .nav-link { padding-left: .5rem; padding-right: .5rem; font-size: .78rem; }
+  .mccia-nav .dropdown:hover > .initiatives-menu { min-width: 26rem; }
+}
+
+@media (max-width: 575.98px) {
+  .mccia-nav { padding: .6rem .85rem !important; margin: 0 !important; border-radius: 0 !important; }
+  .mccia-nav .navbar-brand img { height: 36px; }
+  .events-section { margin-top: 1rem !important; }
+}
+
+.mccia-nav .nav-link {
+  font-family: "Segoe UI", sans-serif !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  color: #006bb6 !important;
+  padding: 0.55rem 0.85rem !important;
+  white-space: nowrap;
+  background: #fff !important;
+  background-color: #fff !important;
+}
+.mccia-nav .nav-item:not(.login-item) > .nav-link:hover,
+.mccia-nav .nav-item:not(.login-item) > .nav-link:focus,
+.mccia-nav .nav-item:not(.login-item) > .nav-link:active,
+.mccia-nav .nav-item:not(.login-item).show > .nav-link,
+.mccia-nav .nav-item:not(.login-item).dropdown:hover > .nav-link,
+.navbar.mccia-nav .navbar-nav .nav-item:not(.login-item) > .nav-link:hover,
+.navbar.mccia-nav .navbar-nav .nav-item:not(.login-item) > .nav-link:focus,
+.navbar-light.mccia-nav .navbar-nav .nav-link:hover,
+.navbar-light.mccia-nav .navbar-nav .nav-link:focus,
+.navbar-light.mccia-nav .navbar-nav .show > .nav-link,
+.navbar-light.mccia-nav .navbar-nav .active > .nav-link {
+  color: #006bb6 !important;
+  background: #fff !important;
+  background-color: #fff !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.mccia-nav .dropdown-menu .dropdown-item {
+  font-family: "Segoe UI", sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  padding: 0.3rem 0.7rem !important;
+  line-height: 1.3 !important;
+}
+
+.mccia-nav .navbar-brand img {
+  height: 44px !important;
+  width: auto;
+}
+
+.mccia-nav .login-item:not(.dropdown) > .nav-link,
+.mccia-nav .login-item:not(.dropdown) > .nav-link:hover,
+.mccia-nav .login-item:not(.dropdown) > .nav-link:focus {
+  color: #fff !important;
+  background: var(--mccia-blue) !important;
+  background-color: var(--mccia-blue) !important;
+}
+.mccia-nav .login-item:not(.dropdown) > .nav-link:hover,
+.mccia-nav .login-item:not(.dropdown) > .nav-link:focus {
+  background: #1a7fc4 !important;
+  background-color: #1a7fc4 !important;
+}
+.mccia-nav .login-item.dropdown > .nav-link,
+.mccia-nav .login-item.dropdown > .nav-link:hover,
+.mccia-nav .login-item.dropdown.show > .nav-link {
+  color: #006bb6 !important;
+  background: #fff !important;
+  background-color: #fff !important;
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .mccia-nav .nav-link {
+    font-size: 15px !important;
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+  }
+  .mccia-nav .login-item:not(.dropdown) > .nav-link {
+    padding: .4rem .9rem !important;
+    font-size: 14px !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .mccia-nav .nav-link {
+    font-size: 16px !important;
+    padding: 0.75rem 0.5rem !important;
+  }
+  .mccia-nav .dropdown-menu .dropdown-item {
+    font-size: 15px !important;
+  }
+  .mccia-nav .login-item:not(.dropdown) > .nav-link {
+    padding: .75rem 1rem !important;
+    color: #fff !important;
+  }
+}
+
+/* ============ Contact widget ("Connect with Us") ============ */
+.mccia-chat-widget {
+    --chat-blue: #075bb5;
+    --chat-blue-dark: #064789;
+    --chat-blue-soft: #eaf2fb;
+    --chat-green: #55a64e;
+    --chat-ink: #20242a;
+    --chat-muted: #68717d;
+    --chat-line: #dfe3e8;
+
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+                 "Segoe UI", sans-serif;
+    color: var(--chat-ink);
+    line-height: 1.5;
+}
+
+.mccia-chat-widget *,
+.mccia-chat-widget *::before,
+.mccia-chat-widget *::after {
+    box-sizing: border-box;
+}
+
+.mccia-chat-widget button,
+.mccia-chat-widget input,
+.mccia-chat-widget select,
+.mccia-chat-widget textarea {
+    font: inherit;
+}
+
+.mccia-chat-widget .launcher {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 10000;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    width: max-content;
+    height: 48px;
+    padding: 0 17px;
+    margin: 0;
+
+    border: none;
+    border-radius: 28px;
+    background: var(--chat-blue);
+    color: #fff;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+
+    box-shadow: 0 5px 18px rgba(7, 91, 181, 0.28);
+    transition: background .2s, box-shadow .2s;
+}
+
+
+.mccia-chat-widget .launcher:hover {
+    background: var(--chat-blue-dark);
+    transform: translateY(-2px);
+}
+
+.mccia-chat-widget .launcher[hidden] {
+    display: none !important;
+}
+
+/* Real chat icon: no white square background */
+.mccia-chat-widget .launcher .launcher-icon {
+    display: block;
+    width: 23px;
+    height: 23px;
+    flex: 0 0 23px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: #fff;
+}
+
+.mccia-chat-widget .launcher .launcher-icon svg {
+    display: block;
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+}
+
+.mccia-chat-widget .launcher-text {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.mccia-chat-widget .launcher[hidden] {
+    display: none !important;
+}
+
+/* Keyboard focus */
+.mccia-chat-widget .launcher:focus-visible,
+.mccia-chat-widget button:focus-visible,
+.mccia-chat-widget input:focus-visible,
+.mccia-chat-widget select:focus-visible,
+.mccia-chat-widget textarea:focus-visible {
+    outline: 3px solid #86b8ee;
+    outline-offset: 2px;
+}
+
+/* Contact form panel */
+.mccia-chat-widget .panel {
+    position: fixed;
+    z-index: 10001;
+    right: 22px;
+    bottom: 82px;
+
+    width: min(500px, calc(100vw - 28px));       /* was 410px */
+    height: min(780px, calc(100dvh - 110px));    /* was 680px */
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    border: 1px solid #d7e3f1;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 20px 70px #17212c30, 0 3px 12px #17212c12;
+
+    transform: translateY(12px) scale(.98);
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+
+    transition: opacity .18s, transform .18s, visibility .18s;
+}
+
+.mccia-chat-widget .panel.open {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+}
+
+.mccia-chat-widget .panel-head {
+    min-height: 66px;
+    padding: 0 18px 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+    background: var(--chat-blue);
+    border-top: 4px solid var(--chat-green);
+}
+
+.mccia-chat-widget .panel-head strong {
+    font-size: 18px;
+    letter-spacing: .02em;
+}
+
+.mccia-chat-widget .close {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    color: #fff;
+    background: transparent;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.mccia-chat-widget .close:hover {
+    background: #ffffff22;
+}
+
+.mccia-chat-widget .panel-body {
+    min-height: 0;
+    flex: 1;
+    overflow: auto;
+    padding: 18px 19px 20px;
+    background: #fff;
+}
+
+.mccia-chat-widget .intro {
+    margin: 0 0 17px;
+    color: #53677d;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Form fields */
+.mccia-chat-widget .field {
+    position: relative;
+    margin: 0 0 13px;
+}
+
+.mccia-chat-widget .field label {
+    display: block;
+    margin: 0 0 5px;
+    color: #284767;
+    font-size: 12px;
+    font-weight: 550;
+}
+
+.mccia-chat-widget .required {
+    color: #d74232;
+}
+
+.mccia-chat-widget .field input,
+.mccia-chat-widget .field select,
+.mccia-chat-widget .field textarea {
+    display: block;
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 11px;
+    border: 1px solid #d3deeb;
+    border-radius: 5px;
+    background: #fff;
+    color: var(--chat-ink);
+    font-size: 14px;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.mccia-chat-widget .field input::placeholder,
+.mccia-chat-widget .field textarea::placeholder {
+    color: #a2a9b1;
+}
+
+.mccia-chat-widget .field input:hover,
+.mccia-chat-widget .field select:hover,
+.mccia-chat-widget .field textarea:hover {
+    border-color: #8baaca;
+}
+
+.mccia-chat-widget .field input:focus,
+.mccia-chat-widget .field select:focus,
+.mccia-chat-widget .field textarea:focus {
+    border-color: var(--chat-blue);
+    box-shadow: 0 0 0 3px #075bb51c;
+    outline: none;
+}
+
+.mccia-chat-widget .two-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+}
+
+.mccia-chat-widget .two-col .field {
+    min-width: 0;
+}
+
+.mccia-chat-widget .field textarea {
+    resize: vertical;
+    min-height: 74px;
+}
+
+/* Submit button */
+.mccia-chat-widget .send {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px;
+    border: 0;
+    border-radius: 5px;
+    background: var(--chat-blue);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .15s, transform .15s;
+}
+
+.mccia-chat-widget .send:hover {
+    background: var(--chat-blue-dark);
+}
+
+.mccia-chat-widget .send:disabled {
+    background: #7b9fc7;
+    cursor: wait;
+}
+
+.mccia-chat-widget .fineprint {
+    margin: 10px 0 0;
+    color: #858d97;
+    font-size: 11px;
+}
+
+.mccia-chat-widget .status {
+    margin: 0 0 12px;
+    padding: 11px 12px;
+    border-radius: 6px;
+    background: #fff0ed;
+    color: #9f3021;
+    font-size: 13px;
+}
+
+.mccia-chat-widget .status[hidden],
+.mccia-chat-widget .date-picker[hidden] {
+    display: none !important;
+}
+
+/* Preferred date picker */
+.mccia-chat-widget .date-field {
+    position: relative;
+}
+
+.mccia-chat-widget .date-display {
+    cursor: pointer;
+    padding-right: 38px;
+}
+
+.mccia-chat-widget .date-display-wrap {
+    position: relative;
+}
+
+.mccia-chat-widget .date-display-wrap::after {
+    content: '▦';
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    color: var(--chat-blue);
+    font-size: 17px;
+    pointer-events: none;
+}
+
+.mccia-chat-widget .date-picker {
+    position: absolute;
+    z-index: 10002;
+    top: calc(100% + 6px);
+    left: 0;
+    width: min(300px, calc(100vw - 72px));
+    padding: 13px;
+    border: 1px solid #d7e3f1;
+    border-radius: 9px;
+    background: #fff;
+    box-shadow: 0 12px 32px #17212c2b;
+}
+
+.mccia-chat-widget .calendar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.mccia-chat-widget .calendar-month {
+    color: #173d67;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.mccia-chat-widget .calendar-nav {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid #d7e3f1;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--chat-blue);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.mccia-chat-widget .calendar-nav:hover:not(:disabled) {
+    background: var(--chat-blue-soft);
+}
+
+.mccia-chat-widget .calendar-nav:disabled {
+    color: #b6c0cb;
+    cursor: default;
+}
+
+.mccia-chat-widget .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 3px;
+    text-align: center;
+}
+
+.mccia-chat-widget .calendar-weekday {
+    padding: 5px 0;
+    color: #718096;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.mccia-chat-widget .calendar-empty {
+    min-height: 34px;
+}
+
+.mccia-chat-widget .calendar-day {
+    min-height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: #fff;
+    color: #27384d;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.mccia-chat-widget .calendar-day:hover {
+    background: var(--chat-blue-soft);
+    color: var(--chat-blue);
+}
+
+.mccia-chat-widget .calendar-day.today {
+    box-shadow: inset 0 0 0 1px #f28c00;
+}
+
+.mccia-chat-widget .calendar-day.selected {
+    background: var(--chat-blue);
+    color: #fff;
+    font-weight: 700;
+}
+
+.mccia-chat-widget .calendar-note {
+    margin: 10px 2px 0;
+    color: #718096;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+/* Mobile layout */
+@media (max-width: 540px) {
+    .mccia-chat-widget .launcher {
+        right: 14px !important;
+        bottom: 14px !important;
+        height: 44px;
+        padding: 0 14px;
+        font-size: 13px;
+    }
+
+    .mccia-chat-widget .panel {
+        right: 10px;
+        bottom: 68px;
+        width: calc(100vw - 20px);
+        height: min(700px, calc(100dvh - 84px));
+    }
+
+    .mccia-chat-widget .two-col {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+/* ===== Bigger widget overrides ===== */
+.mccia-chat-widget .launcher {
+    height: 60px !important;
+    padding: 0 26px !important;
+    font-size: 18px !important;
+    gap: 12px !important;
+    border-radius: 32px !important;
+}
+.mccia-chat-widget .launcher .launcher-icon {
+    width: 28px !important;
+    height: 28px !important;
+    flex: 0 0 28px !important;
+}
+/* Committees submenu - smaller height with scrollbar */
+.dropdown-submenu .submenu-flyout {
+    max-height: 250px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-width: 230px;
+}
+
+/* Optional: make committee links more compact */
+.dropdown-submenu .submenu-flyout .dropdown-item {
+    padding: 6px 12px;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+/* Optional: style the scrollbar */
+.dropdown-submenu .submenu-flyout::-webkit-scrollbar {
+    width: 5px;
+}
+
+.dropdown-submenu .submenu-flyout::-webkit-scrollbar-thumb {
+    background: #aaa;
+    border-radius: 5px;
+}
+
+.dropdown-submenu .submenu-flyout::-webkit-scrollbar-track {
+    background: #f1f1f1;
+} */ */
+
+    </style><style>
+    .carousel-control-next-icon{
+        width: 40px;
+        height: 40px;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23003961' viewBox='0 0 16 16' %3e%3cpath fill-rule='evenodd' d='M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-11.5.5a.5.5 0 0 1 0-1h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5z'/%3e%3c/svg%3e");
+    }
+    .carousel-control-prev-icon{
+        width: 40px;
+        height: 40px;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23003961' viewBox='0 0 16 16' %3e%3cpath fill-rule='evenodd' d='M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-4.5.5a.5.5 0 0 0 0-1H5.707l2.147-2.146a.5.5 0 1 0-.708-.708l-3 3a.5.5 0 0 0 0 .708l3 3a.5.5 0 0 0 .708-.708L5.707 8.5H11.5z'/%3e%3c/svg%3e");
+    }
+</style><meta name="google-site-verification" content="mUfuI_xlJQb2wlMy486Mc7oGEHLatJ3LvBkVGqXhwNo"><script async src="https://www.googletagmanager.com/gtag/js?id=G-3NGCEDDZ97"></script><script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-3NGCEDDZ97');
+    </script></head><body>
+
+
+
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light mccia-nav"><div class="container mobile-container">
+      <a class="navbar-brand" href="/">
+        <img src="/static/assets/images/logos/logo-mccia-white-blue-new.png" alt="MCCIA logo"></a>
+  
+      <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="toggler-bars" aria-hidden="true">
+          <span class="toggler-bar"></span>
+          <span class="toggler-bar"></span>
+          <span class="toggler-bar"></span>
+        </span>
+      </button>
+  
+      <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav nav-fill w-100"><li class="nav-item">
+            <a class="nav-link" href="/memberships/membership-landing-page/">MEMBERSHIP</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/events/events-landing-page/">EVENTS</a>
+          </li>
+  
+          
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navServices" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">SERVICES</a>
+            <div class="dropdown-menu" aria-labelledby="navServices">
+              <a class="dropdown-item" href="/services/advisory/">ADVISORY</a>
+  
+              <a class="dropdown-item" href="/hallbookings/hall-landing-page/">BOOK A HALL</a>
+              <a class="dropdown-item" href="/hallbookings/hall-landing-page/?hall_type=lounge">MEMBERS LOUNGE BOOKING</a>
+              <a class="dropdown-item" href="/hallbookings/hall-landing-page/?hall_type=studio">STUDIO BOOKING</a>
+              <a class="dropdown-item" href="/certificate-of-origin/">CERTIFICATE OF ORIGIN</a>
+              <a class="dropdown-item" href="/visarecommendation/visa-recommendation-service/">VISA RECOMMENDATION</a>
+              <a class="dropdown-item" href="/services/library/">LIBRARY</a>
+              <a class="dropdown-item" href="/services/aefc/">AGRI EXPORT FACILITATION CENTER</a>
+              <a class="dropdown-item" href="/services/sustainability-desk/">SUSTAINABILITY DESK</a>
+              <a class="dropdown-item" href="/visitor/">VISITOR</a>
+            </div>
+          </li>
+  
+          
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navInitiatives" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">INITIATIVES</a>
+            <div class="dropdown-menu initiatives-menu" aria-labelledby="navInitiatives">
+              <a class="dropdown-item" href="/initiatives/auto-cluster/">AUTO CLUSTER</a>
+              <a class="dropdown-item" href="/initiatives/electronic-cluster/">ELECTRONICS CLUSTER</a>
+              <a class="dropdown-item" href="/initiatives/mfg-lean-transfer/">MFG. LEAN TRANSFER</a>
+              <a class="dropdown-item" href="/initiatives/technology-transfer/">TECHNOLOGY TRANSFER</a>
+              <a class="dropdown-item" href="/awards/">AWARDS</a>
+              <a class="dropdown-item" href="/initiatives/ppcr/">PPCR</a>
+              <a class="dropdown-item" href="/initiatives/udo/">URBAN DATA OBSERVATORY</a>
+              <a class="dropdown-item" href="/initiatives/puneafc/">PUNE AFC</a>
+              <a class="dropdown-item" href="/initiatives/msme/">MSME HELPLINE</a>
+              <a class="dropdown-item" href="/initiatives/digital-directory-landing-page/">DIGITAL DIRECTORY</a>
+              <a class="dropdown-item" href="/initiatives/cewe/">CEWE</a>
+              <a class="dropdown-item" href="/initiatives/pibs/">PIBS 2027</a>
+  
+              
+              <div class="dropdown-submenu">
+                <a href="javascript:void(0);" class="dropdown-item submenu-toggle" aria-expanded="false">
+                  EXPO <span class="submenu-arrow">›</span>
+                </a>
+                <div class="dropdown-menu submenu-flyout">
+                  <a class="dropdown-item" href="/stallbookings/pune-expo-page/">PUNE EXPO 2026</a>
+                  <a class="dropdown-item" href="/stallbookings/defence-expo-page/">DEFENCE EXPO 2026</a>
+                </div>
+              </div>
+  
+              <a class="dropdown-item" href="/initiatives/gcc/">GCC</a>
+              <a class="dropdown-item" href="/initiatives/careers/">FELLOWSHIP PROGRAM</a>
+              <a class="dropdown-item" href="/initiatives/ai-studio/">AI STUDIO</a>
+            </div>
+          </li>
+  
+          
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navMedia" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">MEDIA</a>
+            <div class="dropdown-menu" aria-labelledby="navMedia">
+              <a class="dropdown-item" href="/publications/mccia-blog/">MCCIA BLOG</a>
+              <a class="dropdown-item" href="/publications/publication-sampada/">SAMPADA</a>
+              <a class="dropdown-item" href="/publications/publication-annual-report/">ANNUAL REPORT</a>
+              <a class="dropdown-item" href="/publications/other-publication-landing/">PUBLICATIONS</a>
+              <a class="dropdown-item" href="/mcciamedia/government-updates/">GOVERNMENT UPDATES</a>
+            </div>
+          </li>
+  
+          
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navAbout" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">ABOUT US</a>
+            <div class="dropdown-menu" aria-labelledby="navAbout">
+              <a class="dropdown-item" href="/mcciaadmin/about_us/">ABOUT MCCIA</a>
+              <a class="dropdown-item" href="/mcciaadmin/vision_tab/">VISION AND MISSION</a>
+              <a class="dropdown-item" href="/mcciaadmin/executive-board/">EXECUTIVE BOARD</a>
+              <a class="dropdown-item" href="/mcciaadmin/leadership_tab/">EXECUTIVE COMMITTEE</a>
+              <div class="dropdown-submenu">
+                <a href="javascript:void(0);" class="dropdown-item submenu-toggle" aria-expanded="false">
+                    COMMITTEES <span class="submenu-arrow">›</span>
+                </a>
+            
+                <div class="dropdown-menu submenu-flyout">
+                    <a class="dropdown-item" href="/committees/agriculture/">Agriculture</a>
+                    <a class="dropdown-item" href="/committees/chemical-committee/">Chemical &amp; Pharma Committee</a>
+                    <a class="dropdown-item" href="/committees/corporate-legislation-committee/">Corporate Legislation</a>
+                    <a class="dropdown-item" href="/committees/defence-committee/">Defence</a>
+                    <a class="dropdown-item" href="/committees/electronics-committee/">Electronics</a>
+                    <a class="dropdown-item" href="/committees/food-processing/">Food Processing</a>
+                    <a class="dropdown-item" href="/committees/foreign-trade-committee/">Foreign Trade</a>
+                    <a class="dropdown-item" href="/committees/higher-education-skill-development-committee/">Higher Education &amp; Skill Development</a>
+                    <a class="dropdown-item" href="/committees/hr-ir-committee/">HR &amp; IR</a>
+                    <a class="dropdown-item" href="/committees/IT-ITES-committee/">IT &amp; ITES</a>
+                    <a class="dropdown-item" href="/committees/indirect-taxation">Indirect Taxation</a>
+                    <a class="dropdown-item" href="/committees/innovation-incubation-committee/">Incubation &amp; Start Ups</a>
+                    <a class="dropdown-item" href="/committees/taxation-committee/">Direct Taxation</a>
+                    <a class="dropdown-item" href="/committees/women-entrepreneurs-committee/">Women Entrepreneurs</a>
+                    <a class="dropdown-item" href="/committees/energy-committee/">Energy Committee</a>
+                    
+                </div>
+            </div>
+              <a class="dropdown-item" href="/mcciaadmin/team_tab/">OUR TEAM</a>
+              <a class="dropdown-item" href="/mcciaadmin/past_presidents_tab/">PAST PRESIDENT</a>
+              <a class="dropdown-item" href="/mcciaadmin/contact-us/">CONTACT US</a>
+              <a class="dropdown-item" href="/mcciaadmin/career/">CAREER</a>
+            </div>
+          </li>
+  
+          <li class="nav-item nav-divider" aria-hidden="true"><span class="nav-link">|</span></li>
+  
+          
+          
+            <li class="nav-item login-item">
+              <a class="nav-link" href="#" data-toggle="modal" data-target="#membershipLogin">LOGIN</a>
+            </li>
+          
+        </ul></div>
+    </div>
+</nav><div class="d-none" id="gst_pan_udm_popup_base">
+    <div class="modal modal-login fade" id="gst_pan_udm-modal_base" data-backdrop="static" tabindex="-1" role="dialog" aria-modal="true" style="display: block; padding-left: 0px;">
+        <div class="modal-dialog modal-dialog-login modal-dialog-centered" role="document">
+            <div class="modal-content alert-danger">
+                <div class="modal-header">
+                    <h5 class="modal-title">It seems, some of your details are missing with us..</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" onclick="submit_missing_gst_pan_data_base();">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form method="post" id="submit_missing_gst_pan_data_base">
+                        
+                        <div class="form-group d-none" id="gst_d_base">
+                            <label for="gst_m_base" class="h4">GST No</label>
+                            <input type="text" class="form-control w-100" id="gst_m_base" name="gst_m_base" value="" pattern="[a-zA-Z0-9]{15}" maxlength="15" onkeypress="return /[\w,/.\s/-]/i.test(event.key)"></div>
+                        
+                        <div class="form-group d-none" id="pan_d_base">
+                            <label for="pan_m_base" class="h4">PAN</label>
+                            <input type="text" class="form-control w-100" id="pan_m_base" name="pan_m_base" pattern="[A-Z]{5}[0-9]{4}[A-Z]{1}" onkeypress="return /[\w,/./-]/i.test(event.key)" maxlength="10"></div>
+                        
+                        <div class="form-group d-none" id="udm_d_base">
+                            <label for="udm_m_base" class="h4">Udyam</label>
+                            <input type="text" class="form-control w-100" maxlength="20" id="udm_m_base" name="udm_m_base" placeholder="UDYAM-XX-00-0000000"></div>
+                        
+                        <div class="form-group form-check">
+                            <input type="checkbox" class="form-check-input" id="dont_show_gst_pan_popup_again_base"><label class="form-check-label" for="dont_show_gst_pan_popup_again_base">Don't show this popup again</label>
+                        </div>
+
+                        <input type="text" name="co_id" id="co_id" hidden><div class="d-flex justify-content-between mt-4">
+                            
+                            <button type="button" class="btn btn-primary" data-dismiss="modal" aria-label="Close" onclick="submit_missing_gst_pan_data_base();">Submit</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+ 
+<div class="mccia-chat-widget" id="mcciaChatWidget">
+
+  <button class="launcher" id="launcher" type="button" aria-label="Connect with MCCIA" aria-expanded="false" aria-controls="contactPanel">
+    <svg class="launcher-icon" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20 11.5a8.2 8.2 0 0 1-8.2 8.2H5l-2 1.5v-6.8a8.2 8.2 0 1 1 17-2.9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M8 10h8M8 14h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg><span class="launcher-text">Connect with Us</span>
+  </button>
+
+  <section class="panel" id="contactPanel" aria-label="MCCIA contact form" aria-hidden="true"><header class="panel-head"><strong>MCCIA</strong><button class="close" id="closePanel" type="button" aria-label="Close">×</button></header><div class="panel-body" id="panelBody">
+      <p class="intro">We’d be happy to connect. Share a few details and our team will get back to you.</p>
+      <div class="status" id="status" role="status" hidden></div>
+      <form id="contactForm">
+        <input type="hidden" name="csrfmiddlewaretoken" value="HROJTtxxlXalblhq0YV5VOu4bQlhef1rEN2ysf1GV8I5FvOeanUmDlOX1wfl9i5j"><div class="field"><label for="personName">Person name <span class="required">*</span></label><input id="personName" name="personName" autocomplete="name" placeholder="Your full name" required maxlength="120"></div>
+        <div class="field"><label for="companyName">Company name <span class="required">*</span></label><input id="companyName" name="companyName" autocomplete="organization" placeholder="Company or organisation" required maxlength="160"></div>
+        <div class="field"><label for="phone">Phone number <span class="required">*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. +91 98765 43210" required minlength="7" maxlength="20" pattern="[+()0-9 .\-]{7,20}" title="Enter a valid phone number using digits, spaces, +, parentheses or hyphens."></div>
+        <div class="field"><label for="domain">Domain <span style="color:#858d97">(optional)</span></label><select id="domain" name="domain"><option value="">Select a domain</option><option>Business Setup</option><option>GST &amp; Taxation</option><option>Finance</option><option>Government Schemes</option><option>GeM</option><option>Marketing &amp; Branding</option><option>Import &amp; Export</option><option>AI Consultation</option><option>Project Proposal &amp; DPR</option></select></div>
+        <div class="two-col">
+          <div class="field date-field"><label for="meetingDateDisplay">Preferred date <span class="required">*</span></label><div class="date-display-wrap"><input id="meetingDateDisplay" class="date-display" type="text" placeholder="Choose a date" readonly required aria-haspopup="dialog" aria-expanded="false" aria-controls="calendarPopup"></div><input id="meetingDate" name="meetingDate" type="hidden"><div id="calendarPopup" class="date-picker" role="dialog" aria-label="Choose a preferred date" hidden><div class="calendar-head"><button id="calendarPrev" class="calendar-nav" type="button" aria-label="Previous month" disabled>‹</button><strong id="calendarMonth" class="calendar-month" aria-live="polite"></strong><button id="calendarNext" class="calendar-nav" type="button" aria-label="Next month">›</button></div><div id="calendarGrid" class="calendar-grid" role="grid"></div><p class="calendar-note">Sundays, 2nd/4th/5th Saturdays, and MCCIA holidays are unavailable.</p></div></div>
+          <div class="field"><label for="meetingTime">Preferred time <span class="required">*</span></label><select id="meetingTime" name="meetingTime" required><option value="">Select time</option></select></div>
+        </div>
+        <div class="field"><label for="concern">Concern <span style="color:#858d97">(optional)</span></label><textarea id="concern" name="concern" placeholder="What would you like to discuss?" maxlength="1000"></textarea></div>
+        <button class="send" type="submit">Send</button>
+        <p class="fineprint">Your details will be used by MCCIA to respond to your enquiry.</p>
+      </form>
+    </div>
+  </section></div>
+
+<script>
+(function () {
+    const widget = document.getElementById('mcciaChatWidget');
+
+    if (!widget) {
+        console.error('MCCIA chat widget not found.');
+        return;
+    }
+
+    const launcher = widget.querySelector('#launcher');
+    const panel = widget.querySelector('#contactPanel');
+    const form = widget.querySelector('#contactForm');
+    const status = widget.querySelector('#status');
+    const panelBody = widget.querySelector('#panelBody');
+    const closePanel = widget.querySelector('#closePanel');
+    const meetingTime = widget.querySelector('#meetingTime');
+    // Fill the dropdown with 30-minute slots, 9:00 AM to 6:00 PM
+    if (meetingTime && meetingTime.tagName === 'SELECT') {
+        for (let mins = 9 * 60; mins <= 18 * 60; mins += 30) {
+            const h = Math.floor(mins / 60);
+            const m = mins % 60;
+            const value = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+            const label = ((h + 11) % 12 + 1) + ':' + String(m).padStart(2, '0') + ' ' + (h < 12 ? 'AM' : 'PM');
+            meetingTime.add(new Option(label, value));
+        }
+    }
+    // Snap any typed or picked time to the nearest :00 or :30, within 9:00-18:00
+    function snapMeetingTime() {
+        if (!meetingTime || !meetingTime.value) return;
+
+        const parts = meetingTime.value.split(':').map(Number);
+        let total = Math.round((parts[0] * 60 + parts[1]) / 30) * 30;
+
+        total = Math.max(9 * 60, Math.min(18 * 60, total));   // clamp to working hours
+
+        meetingTime.value =
+            String(Math.floor(total / 60)).padStart(2, '0') + ':' +
+            String(total % 60).padStart(2, '0');
+    }
+
+    if (meetingTime) {
+        meetingTime.addEventListener('change', snapMeetingTime);
+        meetingTime.addEventListener('blur', snapMeetingTime);
+    }
+
+    const meetingDate = widget.querySelector('#meetingDate');
+    const meetingDateDisplay = widget.querySelector('#meetingDateDisplay');
+    const calendarPopup = widget.querySelector('#calendarPopup');
+    const calendarMonth = widget.querySelector('#calendarMonth');
+    const calendarGrid = widget.querySelector('#calendarGrid');
+    const calendarPrev = widget.querySelector('#calendarPrev');
+    const calendarNext = widget.querySelector('#calendarNext');
+
+    if (
+        !launcher || !panel || !form || !status || !panelBody ||
+        !closePanel || !meetingDate || !meetingDateDisplay ||
+        !calendarPopup || !calendarMonth || !calendarGrid ||
+        !calendarPrev || !calendarNext
+    ) {
+        console.error('One or more MCCIA chat widget elements are missing.');
+        return;
+    }
+
+    function setOpen(open) {
+        panel.classList.toggle('open', open);
+        panel.setAttribute('aria-hidden', String(!open));
+        launcher.setAttribute('aria-expanded', String(open));
+        launcher.hidden = open;
+
+        if (open) {
+            window.setTimeout(function () {
+                const personName = widget.querySelector('#personName');
+                if (personName) personName.focus();
+            }, 120);
+        } else {
+            closeCalendar();
+        }
+    }
+
+    // Public hook: page buttons / FAQ links / map button open the form pre-filled.
+    window.mcciaOpenContact = function (domain, concern) {
+        if (form.isConnected) {
+            const domainSel = form.querySelector('[name="domain"]');
+            const concernBox = form.querySelector('[name="concern"]');
+            if (domainSel) domainSel.value = domain || '';
+            if (concernBox) concernBox.value = concern || '';
+        }
+        setOpen(true);
+    };
+
+    launcher.addEventListener('click', function () {
+        setOpen(true);
+    });
+
+    closePanel.addEventListener('click', function () {
+        setOpen(false);
+        launcher.focus();
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && panel.classList.contains('open')) {
+            if (!calendarPopup.hidden) {
+                closeCalendar();
+                meetingDateDisplay.focus();
+            } else {
+                setOpen(false);
+                launcher.focus();
+            }
+        }
+    });
+
+    function localDateValue(date) {
+        date = date || new Date();
+
+        return (
+            date.getFullYear() + '-' +
+            String(date.getMonth() + 1).padStart(2, '0') + '-' +
+            String(date.getDate()).padStart(2, '0')
+        );
+    }
+
+    const weekdays = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+
+    const recurringHolidays = new Set([
+        '01-01',
+        '01-26',
+        '05-01',
+        '08-15',
+        '10-02',
+        '12-25'
+    ]);
+
+    const datedHolidays = new Set([
+        '2026-03-19',
+        '2026-08-28',
+        '2026-09-14',
+        '2026-09-25',
+        '2026-10-20',
+        '2026-11-09',
+        '2026-11-10',
+        '2026-11-11'
+    ]);
+
+    function isBookableDate(date) {
+        const weekday = date.getDay();
+        const saturdayOccurrence = Math.ceil(date.getDate() / 7);
+
+        // Only the 1st and 3rd Saturdays are bookable.
+        const workingSaturday =
+            weekday === 6 &&
+            (saturdayOccurrence === 1 || saturdayOccurrence === 3);
+
+        const monthDay = localDateValue(date).slice(5);
+
+        return (
+            weekday !== 0 &&
+            (weekday !== 6 || workingSaturday) &&
+            !recurringHolidays.has(monthDay) &&
+            !datedHolidays.has(localDateValue(date))
+        );
+    }
+
+    const now = new Date();
+    let visibleMonth = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        1
+    );
+
+    function renderCalendar() {
+        const today = localDateValue();
+        const year = visibleMonth.getFullYear();
+        const month = visibleMonth.getMonth();
+
+        const firstWeekday = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        const currentDate = new Date();
+        const currentMonth = new Date(
+            currentDate.getFullYear(),
+            currentDate.getMonth(),
+            1
+        );
+
+        calendarMonth.textContent = visibleMonth.toLocaleDateString(
+            'en-IN',
+            {
+                month: 'long',
+                year: 'numeric'
+            }
+        );
+
+        calendarPrev.disabled = visibleMonth <= currentMonth;
+        calendarGrid.replaceChildren();
+
+        weekdays.forEach(function (day) {
+            const heading = document.createElement('span');
+            heading.className = 'calendar-weekday';
+            heading.setAttribute('role', 'columnheader');
+            heading.textContent = day;
+            calendarGrid.appendChild(heading);
+        });
+
+        for (let index = 0; index < firstWeekday; index++) {
+            const blank = document.createElement('span');
+            blank.className = 'calendar-empty';
+            blank.setAttribute('aria-hidden', 'true');
+            calendarGrid.appendChild(blank);
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            const date = new Date(year, month, day);
+            const value = localDateValue(date);
+
+            if (value < today || !isBookableDate(date)) {
+                const blank = document.createElement('span');
+                blank.className = 'calendar-empty';
+                blank.setAttribute('aria-hidden', 'true');
+                calendarGrid.appendChild(blank);
+                continue;
+            }
+
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'calendar-day';
+            button.textContent = String(day);
+
+            button.setAttribute('role', 'gridcell');
+            button.setAttribute(
+                'aria-label',
+                date.toLocaleDateString('en-IN', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                })
+            );
+
+            if (value === today) {
+                button.classList.add('today');
+            }
+
+            if (value === meetingDate.value) {
+                button.classList.add('selected');
+                button.setAttribute('aria-pressed', 'true');
+            }
+
+            button.addEventListener('click', function () {
+                meetingDate.value = value;
+
+                meetingDateDisplay.value = date.toLocaleDateString(
+                    'en-IN',
+                    {
+                        day: '2-digit',
+                        month: 'short',
+                        year: 'numeric'
+                    }
+                );
+
+                closeCalendar();
+                meetingDateDisplay.focus();
+            });
+
+            calendarGrid.appendChild(button);
+        }
+    }
+
+    function openCalendar() {
+        const currentDate = new Date();
+        const currentMonth = new Date(
+            currentDate.getFullYear(),
+            currentDate.getMonth(),
+            1
+        );
+
+        visibleMonth = meetingDate.value
+            ? new Date(
+                Number(meetingDate.value.slice(0, 4)),
+                Number(meetingDate.value.slice(5, 7)) - 1,
+                1
+            )
+            : currentMonth;
+
+        if (visibleMonth < currentMonth) {
+            visibleMonth = currentMonth;
+        }
+
+        renderCalendar();
+        calendarPopup.hidden = false;
+        meetingDateDisplay.setAttribute('aria-expanded', 'true');
+
+        window.requestAnimationFrame(function () {
+            const bodyRect = panelBody.getBoundingClientRect();
+            const pickerRect = calendarPopup.getBoundingClientRect();
+
+            if (pickerRect.bottom > bodyRect.bottom) {
+                panelBody.scrollBy({
+                    top: pickerRect.bottom - bodyRect.bottom + 12,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    }
+
+    function closeCalendar() {
+        calendarPopup.hidden = true;
+        meetingDateDisplay.setAttribute('aria-expanded', 'false');
+    }
+
+    meetingDateDisplay.addEventListener('click', function () {
+        if (calendarPopup.hidden) {
+            openCalendar();
+        } else {
+            closeCalendar();
+        }
+    });
+
+    meetingDateDisplay.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            openCalendar();
+        }
+
+        if (event.key === 'Escape') {
+            closeCalendar();
+        }
+    });
+
+    calendarPrev.addEventListener('click', function () {
+        const currentDate = new Date();
+        const currentMonth = new Date(
+            currentDate.getFullYear(),
+            currentDate.getMonth(),
+            1
+        );
+
+        const previous = new Date(
+            visibleMonth.getFullYear(),
+            visibleMonth.getMonth() - 1,
+            1
+        );
+
+        if (previous >= currentMonth) {
+            visibleMonth = previous;
+            renderCalendar();
+        }
+    });
+
+    calendarNext.addEventListener('click', function () {
+        visibleMonth = new Date(
+            visibleMonth.getFullYear(),
+            visibleMonth.getMonth() + 1,
+            1
+        );
+
+        renderCalendar();
+    });
+
+    document.addEventListener('pointerdown', function (event) {
+        if (
+            !event.target.closest('#mcciaChatWidget .date-field') &&
+            !calendarPopup.hidden
+        ) {
+            closeCalendar();
+        }
+    });
+
+    form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        snapMeetingTime(); 
+
+        if (!form.reportValidity()) {
+            return;
+        }
+
+        const data = Object.fromEntries(
+            new FormData(form).entries()
+        );
+        delete data.csrfmiddlewaretoken;
+
+        data.submittedAt = new Date().toISOString();
+
+        const submitButton = form.querySelector('.send');
+
+        submitButton.disabled = true;
+        submitButton.textContent = 'Sending...';
+
+        status.hidden = true;
+        status.textContent = '';
+
+        try {
+            const csrfToken = document.querySelector(
+                '[name=csrfmiddlewaretoken]'
+            )?.value || getCookie('csrftoken');
+
+            const response = await fetch('/api/contact', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': csrfToken
+                },
+                body: JSON.stringify(data)
+            });
+
+            const responseText = await response.text();
+
+            let result;
+
+            try {
+                result = JSON.parse(responseText);
+            } catch (error) {
+                console.error('Server returned HTML or invalid JSON:', responseText);
+                throw new Error(
+                    'The server returned an invalid response. Check the browser console and Django terminal.'
+                );
+            }
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message || result.error || 'The request could not be sent.'
+                );
+            }
+
+            panelBody.innerHTML = `
+                <div class="success">
+                    <div class="success-mark" aria-hidden="true">✓</div>
+                    <h2>Request sent</h2>
+                    <p>Your consultation request has been submitted successfully.</p>
+                    <button class="secondary" id="newRequest" type="button">
+                        Send another request
+                    </button>
+                </div>
+            `;
+
+            widget.querySelector('#newRequest').addEventListener(
+                'click',
+                function () {
+                    window.location.reload();
+                }
+            );
+
+        } catch (error) {
+            status.hidden = false;
+            status.textContent =
+                error.message ||
+                'We could not send the request. Your details are still in the form; please try again.';
+
+        } finally {
+            if (form.isConnected) {
+                submitButton.disabled = false;
+                submitButton.textContent = 'Send';
+            }
+        }
+    });
+
+})();
+
+function getCookie(name) {
+    const cookies = document.cookie ? document.cookie.split(';') : [];
+
+    for (let cookie of cookies) {
+        cookie = cookie.trim();
+
+        if (cookie.startsWith(name + '=')) {
+            return decodeURIComponent(
+                cookie.substring(name.length + 1)
+            );
+        }
+    }
+
+    return null;
+}
+</script><div class="modal modal-login fade" id="membershipLogin" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="loginLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-login modal-dialog-centered" role="document">
+        <div class="modal-content">
+
+            <div class="modal-body">
+                <button type="button" class="close close-login font-weight-dark" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+                <div class="text-center">
+                    
+                    <img src="/static/assets/images/logos/logo-mccia-white-blue-new.png" class="my-3" width="135" alt="mccia-logo"></div>
+
+                <form class="login-form p-3" id="login_form" method="post">
+                    <div class="loginSection" id="loginSection">
+                        <div class="text-center">
+                            <h5 class="modal-label mb-4" id="loginLabel">Sign in</h5>
+                        </div>
+
+                        <div class="form-group">
+                            
+                            <input class="form-control" name="username" type="text" id="username" placeholder="Membership No. or Email ID"><label id="nouser" style="color:red; display:none;"></label>
+                            <label id="invuser" style="color:red; display:none;"></label>
+
+                            <div class="text-right">
+                                <p><a href="javascript:;" class="forgot-link font-weight-normal" style="font-size:14px;" onclick="onLoginTypeClick('loginSection','forgotPassSectionusrn')">Forgot Membership No.?</a></p>
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+                            
+                            <input name="password" type="password" id="mpassword" class="form-control" placeholder="Password"><label id="nopass" style="color:red; display:none;"></label>
+                            <label id="inpass" style="color:red; display:none;"></label>
+
+                            <div class="text-right">
+                                <p><a href="javascript:;" class="forgot-link font-weight-normal" style="font-size:14px;" onclick="onLoginTypeClick('loginSection','forgotPassSection')">Forgot Password?</a></p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="g-recaptcha" data-sitekey="6LcO58EfAAAAAOExv8csaRRUpX0a7Q5iEtPv3n1J"></div>
+                        </div>
+                        <div class="text-center custom-control pl-0">
+                            <p class="login-button"><button type="button" class="btn px-5 py-2" onclick="Login();" id="_ctl0_imgLogin">Login</button></p>
+                            
+                            <p class="formlabel"><a style="font-size:20px;" href="/memberships/user-signup-form/">Sign up</a></p>
+                            <p>Facing trouble logging in? Contact Membership Department at 020-25709000.</p>
+
+                        </div>
+                    </div>
+                </form>
+
+                <form class="login-form" id="forgot_form" method="post">
+                    <div class="forgotSection" id="forgotPassSection" style="display:none">
+                        <div class="text-center">
+                            <h5 class="modal-label mb-5" id="forgotLabel">Forgot Password?</h5>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="formlabel">
+                                <ul><li>For members, please enter Membership No.</li>
+                                    <li>For non-members, please enter Email ID</li>
+                                  </ul></label>
+                            <input type="text" class="form-control" name="membership_no" id="membership_no"><label id="fguser" style="color:grey; display:none;"></label>
+                            <label id="link" style="color:grey; display:none;"></label>
+                        </div>
+                        
+                        
+
+                        <div class="text-center custom-control pl-0">
+                            <p class="pt-4 pb-3"><button type="button" class="btn px-5 py-2" onclick="forgot_password()">Send Reset Link</button></p>
+                            <p class="formlabel pb-5 mr-0"><a href="javascript:;" onclick="onLoginTypeClick('forgotPassSection','loginSection')">Back to Login</a></p>
+                        </div>
+                    </div>
+                </form>
+
+                 <div class="forgotSection" id="forgotPassSectionusrn" style="display:none">
+                        <div class="text-center">
+                            <h5 class="modal-label mb-4">Forgot Membership No.?</h5>
+                        </div>
+                        
+                        <p style="font-size:16px; line-height:1.6;">
+                            The Username is the Email ID or Membership Number associated with the account.
+                            If you do not know the email ID, Please get in touch with our Membership Department
+                            at 02025709168 for your account details.
+                        </p>
+                        <div class="text-center custom-control pl-0">
+                            <p class="formlabel pb-5 mr-0"><a href="javascript:;" onclick="onLoginTypeClick('forgotPassSectionusrn','loginSection')">Back to Login</a></p>
+                        </div>
+                        
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+<div>
+    <video id="myVideo" autoplay muted loop><source src="/static/assets/images/landing_images/landing_video.mp4" type="video/mp4"></source></video><div class="overlay container-fluid h-auto">
+        <p id="video-first-text" class="text-center">MCCIA</p>
+        <p id="video-second-text" class="text-center">Maharashtra's Largest Industry Network</p>
+        <div class="row justify-content-center">
+            <a href="/memberships/membership-landing-page/" class="btn btn-event video-left">Become a Member</a>
+            <a href="/mcciaadmin/about_us/" class="btn btn-event video-right">Learn More About Us</a>
+        </div>
+        <br><div class="row justify-content-center">
+            <a href="/hallbookings/virtual-tour/" class="btn btn-event video-right">MCCIA Virtual Tour</a>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="container-fluid text-center my-3">
+    <h1 class="head-text text-center"><span>Latest Updates</span></h1>
+</div>
+
+<div id="carouselExampleControls" class="carousel slide my-3" data-ride="carousel">
+    
+    <ol class="carousel-indicators"><li data-target="#carouselExampleControls" data-slide-to="1" class="active">
+            
+        
+            
+                <li data-target="#carouselExampleControls" data-slide-to="2">
+            
+        
+            
+                <li data-target="#carouselExampleControls" data-slide-to="3">
+            
+        
+            
+                <li data-target="#carouselExampleControls" data-slide-to="4">
+            
+        
+    </ol><div class="container carousel-inner active">
+        
+        
+        
+        <div class="carousel-item active">
+            <a href="https://www.mcciapune.com/stallbookings/pune-expo-page/"><img class="d-block mx-auto" src="/media/printmedia2023/PuneExpo_Web_Banner.jpg.jpeg"></a>
+        </div>
+        
+        
+        
+        <div class="carousel-item">
+            <a href="https://www.mcciapune.com/events/events-detail-page/3055/"><img class="d-block mx-auto" src="/media/printmedia2023/PIBS_Web_banner-02.jpg"></a>
+        </div>
+        
+        
+        
+        <div class="carousel-item">
+            <a href="https://www.mcciapune.com/events/events-detail-page/3156/"><img class="d-block mx-auto" src="/media/printmedia2023/Agri_-_food_Exim_web_baner.jpg.jpeg"></a>
+        </div>
+        
+        
+        
+        <div class="carousel-item">
+            <a href="https://www.mcciapune.com/events/events-detail-page/3168/"><img class="d-block mx-auto" src="/media/printmedia2023/edufest_Web_Banner.jpg.jpeg"></a>
+        </div>
+        
+        
+        </div>
+    <a class="carousel-control-prev" href="#carouselExampleControls" role="button" data-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="false"></span>
+        <span class="sr-only">Previous</span>
+    </a>
+    <a class="carousel-control-next" href="#carouselExampleControls" role="button" data-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="false"></span>
+        <span class="sr-only">Next</span>
+    </a>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+  
+
+  
+  
+
+
+
+
+
+<div id="service-tab-container">
+    <div id="services-tab">
+        <div class="container-fluid services-container text-center">
+        <div class="row">
+            <div class="col-12">
+                
+                <div class="container">
+                    <div class="mt-5">
+                        <h1 class="head-text"><span>OUR SERVICES</span></h1>
+                    </div>
+                    <p class="head-sub-text text-center pt-3">Maximise your potential with our wide range of services designed to empower your business</p>
+                </div>
+            </div>
+            <div class="col-12 pb-5">
+                <div class="container services-design">
+                    <div class="row py-3">
+                        <div class="col d-flex justify-content-center mob-padding">
+                            <div class="card py-4 shadow-lg p-3 bg-white rounded">
+                                <div class="text-center my-3">
+                                    <img src="/static/assets/images/landing_images/Service1.svg" class="card-img-top img-fluid" alt="interactive"></div>
+                                <div class="card-body d-flex flex-column">
+                                    <p class="head-sub-text">Interaction with Government</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col d-flex justify-content-center mob-padding">
+                            <div class="card py-4 shadow-lg p-3 bg-white rounded">
+                                <div class="text-center my-3">
+                                    <img src="/static/assets/images/landing_images/Service2.svg" class="card-img-top img-fluid" alt="interactive"></div>
+                                <div class="card-body  d-flex flex-column">
+                                    <p class="head-sub-text">Decoding the Regulatory Framework</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col d-flex justify-content-center mob-padding">
+                            <div class="card py-4 shadow-lg p-3 bg-white rounded">
+                                <div class="text-center my-3">
+                                    <img src="/static/assets/images/landing_images/Service3.svg" class="card-img-top img-fluid" alt="interactive"></div>
+                                <div class="card-body">
+                                    <p class="head-sub-text">Policy Advocacy</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row py-3">
+                        <div class="col d-flex justify-content-center mob-padding">
+                            <div class="card py-4 shadow-lg p-3 bg-white rounded">
+                                <div class="text-center my-3">
+                                    <img src="/static/assets/images/landing_images/Service4.svg" class="card-img-top img-fluid" alt="interactive"></div>
+                                <div class="card-body">
+                                    <p class="head-sub-text">Business Networking</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col d-flex justify-content-center mob-padding">
+                            <div class="card py-4 shadow-lg p-3 bg-white rounded">
+                                <div class="text-center my-3">
+                                    <img src="/static/assets/images/landing_images/Service5.svg" class="card-img-top img-fluid" alt="interactive"></div>
+                                <div class="card-body">
+                                    <p class="head-sub-text">Learning and
+                                        Development</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col d-flex justify-content-center mob-padding">
+                            <div class="card py-4 shadow-lg p-3 bg-white rounded">
+                                <div class="text-center my-3">
+                                    <img src="/static/assets/images/landing_images/Service6.svg" class="card-img-top img-fluid" alt="interactive"></div>
+                                <div class="card-body">
+                                    <p class="head-sub-text">Expert Advisory
+                                        Services</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                        
+                    <div class="circle-svg img-fluid mt-5">
+                        <div class="img-border">
+                            <div class="impact-del">
+                                <p id="impact-text">IMPACT DELIVERED</p>
+                                <p id="impact-sub-text">FY 2025-2026 at a Glimpse</p>
+                            </div>
+                            <img class="text-center circle-svg w-auto img-fluid" src="/static/assets/images/landing_images/impactcircles.jpeg"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>  
+    </div>
+</div>
+
+
+
+<div class="container-fluid MCCIA-Members-container py-5">
+    <div class="row">
+        <div class="col-md-9 text-center mx-auto">
+            <div class="container logo-container">
+                <h2 class="head-text text-center"><span>Our Members</span></h2>
+                
+                <div class="row justify-content-between align-items-center py-4 mob-logo-padding">
+                    <div class="d-flex col p-4 justify-content-center align-items-center logo-section">
+                        <img class="img-fluid-member" src="/static/assets/images/logos/Fiat.svg" alt="Fiat"></div>
+                    <div class="d-flex col p-4 justify-content-center align-items-center logo-section">
+                        <img class="img-fluid-member" src="/static/assets/images/logos/bajaj.svg" alt="bajaj"></div>
+                    <div class="d-flex col p-4 justify-content-center align-items-center logo-section">
+                        <img class="img-fluid-member" src="/static/assets/images/logos/persistent.svg" alt="persistent"></div>
+                    <div class="d-flex col p-4 justify-content-center align-items-center logo-section">
+                        <img class="img-fluid-member" src="/static/assets/images/logos/bank-of-maharashtra-seeklogo.svg" alt="bom"></div>
+                    <div class="d-flex col p-4 justify-content-center align-items-center logo-section">
+                        <img class="img-fluid-member" src="/static/assets/images/logos/kirloskar.svg" alt="kirloskar"></div>
+                    <div class="d-flex col p-4 justify-content-center align-items-center logo-section">
+                        <img class="img-fluid-member" src="/static/assets/images/logos/garware.svg" alt="garware"></div>
+                    <div class="d-flex col p-4 justify-content-center align-items-center logo-section">
+                        <img class="img-fluid-member" src="/static/assets/images/logos/electronica.svg" alt="electronica"></div>
+                    <div class="d-flex col p-4 justify-content-center align-items-center logo-section">
+                        <img class="img-fluid-member" src="/static/assets/images/logos/gestamp.svg" alt="gestamp"></div>
+                    <div class="d-flex col p-4 justify-content-center align-items-center logo-section">
+                        <img class="img-fluid-member" src="/static/assets/images/logos/Bharat%20Forge.svg" alt="bharatForge"></div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+
+
+
+
+<div class="darkblue">
+</div>
+<div class="bottom-footer-section shadow-lg">
+    <div class="container-fluid">
+        <div class="row justify-content-between py-3">
+            <div class="col-md-3">
+                <img id="footer-logo" class="mb-2 w-75" src="/static/assets/images/logos/logo-mccia-white.png"><p class="footer-section m-0">MAHRATTA CHAMBER OF COMMERCE,<br> INDUSTRIES AND AGRICULTURE</p>
+            </div>
+            <div class="col-md-1 p-0">
+                
+            </div>
+            <div class="col-md-4 text-center">
+                <p class="last-footer-text mob-footer-text-sec">5TH Floor, 505/506 A/B Wing, MCCIA Trade Tower,<br> 
+                    403 - A, Senapati Bapat Road, Pune, Maharashtra, 411016</p>
+                <p class="last-footer-text mob-footer-text-sec"><a href="tel:+91%20020%202570%209000" class="ml-2 last-footer-text mob-footer-text-sec"> +91 20 2570 9000</a> <a href="mailto:info@mcciapune.com" class="ml-2 last-footer-text mob-footer-text-sec"> info@mcciapune.com</a> </p>
+                <p class="last-footer-text mob-footer-text-sec"><a href="https://mcciapune.com/media/printmedia/MCCIA_Terms_of_Use.pdf" class="last-footer-text mob-footer-text-sec">Terms of Use</a> <a href="https://mcciapune.com/media/printmedia/MCCIA_Privacy_Policy.pdf" class="ml-2 last-footer-text mob-footer-text-sec">Privacy Policy</a></p>
+            </div>
+            <div class="col-md-1"></div>
+            <div class="col-md-3 text-center">
+                <div id="white" class="divider"></div>
+                <div class="border-bottom-line">
+                    <h4 class="text-white pb-3">Stay Connected</h4>
+                </div>
+                <div class="row justify-content-center">
+                        <a href="https://twitter.com/MCCIA_Pune" target="_blank" rel="noopener noreferrer"><img class="ml-3" src="/static/assets/images/twitter2.svg" alt="MCCIA Twitter Link"></a>
+                        <a href="https://www.youtube.com/punemccia" target="_blank" rel="noopener noreferrer"><img class="ml-3" src="/static/assets/images/youtube2.svg" alt="MCCIA Youtube Link"></a>
+                        <a href="https://www.facebook.com/punemccia" target="_blank" rel="noopener noreferrer"><img class="ml-3" src="/static/assets/images/fb2.svg" alt="MCCIA Facebook Link"></a>
+                </div>
+                <div class="row justify-content-center pt-2 ">
+                    <a href="https://www.linkedin.com/company/mcciapune/" target="_blank" rel="noopener noreferrer"><img class="ml-3" src="/static/assets/images/linkedin2.svg" alt="MCCIA LinkedIn Link"></a>
+                    <a href="https://www.instagram.com/mccia.pune/" target="_blank" rel="noopener noreferrer"><img class="ml-3" src="/static/assets/images/instagram2.svg" alt="MCCIA Facebook Link"></a>
+                    <a href="https://api.whatsapp.com/send?phone=0918806109000" target="_blank" rel="noopener noreferrer"><img class="ml-3" src="/static/assets/images/whatsapp.svg" height="40px" alt="MCCIA Facebook Link"></a>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4"></div>
+            <div class="col-md-4 text-center">
+                <p class="last-footer-text mob-copyright-text">Copyright © MCCIA 2023. All rights reserved. </p>
+                <a href="/committees/click/" target="_blank">Managed by Pixaflip Technologies Pune</a>
+            </div>
+                
+        </div>
+    </div>
+</div>
+
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-127033364-1"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-127033364-1');
+</script><script type="text/javascript">
+    (function() {
+        'use strict';
+        window.addEventListener('load', function() {
+            var navLinks = document.getElementsByClassName('nav-link');
+
+            Array.prototype.filter.call(navLinks, function(navLink) {
+                if (window.location.pathname.indexOf(navLink.getAttribute("href")) !== -1) {
+                    navLink.parentElement.classList.add("active");
+                }
+            });
+        }, false);
+    })();
+
+
+     function change_admin_url()
+    {
+        var pathname = window.location.pathname; // Returns path only
+        location_url_ID= pathname.split('/')[2]
+
+        if ( location_url_ID == "membership-form-admin"){
+                location.href = "/membershipapp/membership-form-admin/";
+        }
+        else{
+            location.href = '/membershipapp/membership-form/'
+        }
+    }
+
+
+    var url_string = window.location.href
+        var url = new URL(url_string);
+        if (url.searchParams != undefined){
+            var lf = url.searchParams.get("lf");
+            if (lf == 'true') {
+                    $("#open_dropdown").addClass('open');
+            }
+        }
+
+    var POST_LOGIN_REDIRECT_KEY = 'postLoginRedirect';
+    var RENEWAL_REDIRECT_URL = '/memberships/renew-member-profile-page/';
+
+    function setRenewalLoginRedirect() {
+        sessionStorage.setItem(POST_LOGIN_REDIRECT_KEY, RENEWAL_REDIRECT_URL);
+    }
+
+    function onLoginTypeClick(hideId, showId) {
+        $('#' + hideId).hide();
+        $('#' + showId).show();
+        /* FORGOT_MEMNO_LOOKUP_START - enable when going live
+        if (showId === 'loginSection') {
+            $('#forgot_memno_error').hide();
+            $('#forgot_memno_success').hide();
+            $('#forgot_memno_results').hide().html('');
+            $('#forgot_company_name').val('');
+        }
+        FORGOT_MEMNO_LOOKUP_END */
+    }
+
+    function handlePostLoginRedirect(response) {
+        var redirectUrl = sessionStorage.getItem(POST_LOGIN_REDIRECT_KEY);
+        if (!redirectUrl) {
+            return false;
+        }
+        sessionStorage.removeItem(POST_LOGIN_REDIRECT_KEY);
+        if (redirectUrl === RENEWAL_REDIRECT_URL && !response.membership) {
+            return false;
+        }
+        window.location.href = redirectUrl;
+        return true;
+    }
+
+    /* FORGOT_MEMNO_LOOKUP_START - enable when going live
+    function findMembershipNo() {
+        var companyName = $('#forgot_company_name').val().trim();
+        $('#forgot_memno_error').hide();
+        $('#forgot_memno_success').hide();
+        $('#forgot_memno_results').hide().html('');
+        if (companyName.length < 3) {
+            $('#forgot_memno_error').show().text('Please enter at least 3 characters of company name.');
+            return;
+        }
+        $.ajax({
+            type: 'POST',
+            url: '/memberships/find-membership-no/',
+            data: { company_name: companyName },
+            success: function(response) {
+                if (response.success === 'true') {
+                    if (response.multiple) {
+                        var html = '<p><strong>Multiple matches found:</strong></p><ul class="text-left pl-3">';
+                        $.each(response.results, function(i, item) {
+                            html += '<li>' + item.company_name + ' — <strong>' + item.membership_no + '</strong></li>';
+                        });
+                        html += '</ul>';
+                        $('#forgot_memno_results').html(html).show();
+                    } else {
+                        $('#forgot_memno_success').show().text(
+                            'Membership No. for ' + response.company_name + ': ' + response.membership_no
+                        );
+                    }
+                } else {
+                    $('#forgot_memno_error').show().text(response.message || 'No membership found.');
+                }
+            },
+            error: function() {
+                $('#forgot_memno_error').show().text('An error occurred. Please try again.');
+            }
+        });
+    }
+    FORGOT_MEMNO_LOOKUP_END */
+
+    function validatelogin(){
+        if(username("#username")&mpassword("#mpassword")) {
+            return true;
+        }
+        return false;
+    }
+
+
+    function username(username){
+        username = $(username).val()
+        if(username!=''){
+            $("#nouser").css("display", "none");
+            return true;
+        } else {
+            $("#nouser").css("display", "block");
+            $('#nouser').text("Please Enter username");
+            return false;
+        }
+    }
+
+    function mpassword(mpassword){
+        mpassword = $(mpassword).val()
+        if(mpassword!=''){
+            $("#nopass").css("display", "none");
+            return true;
+        } else {
+            $("#nopass").css("display", "block");
+            $('#nopass').text("Please Enter Password");
+            return false;
+        }
+    }
+
+    
+    function submit_missing_gst_pan_data_base(){
+        let formData = new FormData();
+        var pathname = window.location.pathname; // Returns path only
+        login_flag = true;
+        window.location.href = pathname+'?lf='+login_flag
+        formData.append("member_id", $('#co_id').val());
+        formData.append("co_id", $('#co_id').val());
+        formData.append("gst_m", $('#gst_m_base').val());
+        formData.append("pan_m", $('#pan_m_base').val());
+        formData.append("udm_m", $('#udm_m_base').val());
+        formData.append("dont_show_gst_pan_popup_again", $('#dont_show_gst_pan_popup_again_base').val());
+        $.ajax({
+            type: "POST",
+            url: '/memberships/submit_missing_gst_pan_data/',
+            data: formData,
+            processData: false, 
+            contentType: false,
+            success: function(response) {
+            },
+            error: function(response){
+                console.log('Error in saving gst_udm_pan data:',response);
+            }
+        });
+        var pathname = window.location.pathname;
+        login_flag = true;
+        window.location.href = pathname+'?lf='+login_flag
+    }
+
+    function refresh_window(){
+        var pathname = window.location.pathname;
+        login_flag = true;
+        window.location.href = pathname+'?lf='+login_flag
+    }
+
+    function Login(){
+        if (validatelogin()){
+                $.ajax({
+                    type : 'POST',
+                    url : '/mcciaadmin/member-sign_in/',
+                    data : $("#login_form").serialize(),
+                    success: function(response) {
+                    if(response.success=='true'){
+                        console.log("login-success.membership1:"+response.membership);
+                        var pathname = window.location.pathname; // Returns path only
+                        login_flag = true;
+                        // window.location.href = pathname+'?lf='+login_flag
+                        // moved to bottom
+                        
+                        $('.close-login').click();
+
+                        if (response.membership) {
+                            window.location.href = '/memberships/my-info/';
+                            return;
+                        }
+
+                        if (handlePostLoginRedirect(response)) {
+                            return;
+                        }
+                        
+                        //if logined in user is member, show popup
+                        console.log("login-success.membership2:"+response.membership);
+                        if (response.membership){
+                            co_id = response.co_id;
+                            $('#co_id').val(response.co_id);
+                            console.log("yes co_id:"+co_id);
+                            $.ajax({
+                                url: '/memberships/check_gst_pan_udm_data/',
+                                type: 'GET',
+                                dataType: 'json',
+                                data: {
+                                    member_id: co_id,
+                                 },
+                                error: function() {
+                        
+                                },
+                                success: function(res) {
+                                    
+                                    
+                                    console.log("sent ajax. Success");
+                                    if(!res.yes_all){
+                                        console.log("Not yes all: ");
+                                        $("#gst_pan_udm_popup_base").removeClass('d-none');
+                                        $('#gst_pan_udm-modal_base').modal('show');
+                
+                                        let gst_popup = false;
+                                        let pan_popup = false;
+                                        let udm_popup = false;
+                    
+                                        if (!res.gst){
+                                                $('#gst_d_base').removeClass('d-none');
+                                                gst_popup = true;
+                                        }
+                                        if (!res.pan){
+                                                $('#pan_d_base').removeClass('d-none');
+                                                pan_popup = true;
+                                        }
+                                        //if (!res.gst && !res.udm){
+                                        if (!res.udm){
+                                                $('#udm_d_base').removeClass('d-none');
+                                                udm_popup = true;
+                                        }
+                    
+                                        if (!gst_popup && !pan_popup && !udm_popup){
+                                            $("#gst_pan_udm_popup_base").addClass('d-none');
+                                            $('#gst_pan_udm-modal_base').modal('hide');
+                                            $('.modal-backdrop').remove();
+                                        }
+                    
+                    
+                                    }else{
+                                        var pathname = window.location.pathname;
+                                        login_flag = true;
+                                        window.location.href = pathname+'?lf='+login_flag
+                                    }
+                                }
+                        
+                               });
+                        }else{
+                            var pathname = window.location.pathname;
+                            login_flag = true;
+                            window.location.href = pathname+'?lf='+login_flag
+                        }
+                        
+                    }else if(response.success=='Invalid User'){
+                        bootbox.alert({
+                            "className" : "my-custom-class",
+                            "message": "This user is Deactivated. Please contact to Membership Department.",
+                        });
+                    }else if(response.success=='Invalid Username'){
+                        $("#invuser").css("display", "block");
+                        $('#invuser').text("Invalid Username");
+                        return false;
+                    }else if(response.success=='Invalid Password'){
+                        $("#invuser").css("display", "none");
+                        $("#inpass").css("display", "block");
+                        $('#inpass').text("Invalid Password");
+                        return false;
+                    }else if(response.success=='Not Found'){
+                        $("#inpass").css("display", "none");
+                        $("#invuser").css("display", "block");
+                        $('#invuser').text("Invalid Username");
+                        return false;
+                        }
+                    },
+                error: function(response){
+                alert(response.abc);
+                        console.log('error',response);
+            },
+                    });
+        }
+    }
+
+    function forgot_password(){
+        $.ajax({
+            type : 'POST',
+            url : '/mcciaadmin/send-mail/',
+            data : $("#forgot_form").serialize(),
+            success: function(response) {
+                if(response.success=='true')
+                        {
+                        $("#fguser").css("display", "none");
+                        $("#link").css("display", "block");
+                        $('#link').text("Password reset link is sent to registered email id.");
+                        return false;
+
+                    setTimeout(function(){window.location.href = "/"}, 1000);
+                }else if(response.success=='false') {
+                        $("#link").css("display", "none");
+                        $("#fguser").css("display", "block");
+                        $('#fguser').text("Sorry, we could not find any Email ID or membership number. If you do not know the Email ID or membership number, Please get in touch with our Membership Department at 02025709168 for your account details.");
+                        return false;
+                    }
+                else if(response.success=='Invalid Username'){
+                bootbox.alert({
+                            "className" : "my-custom-class",
+                            "message": "Please enter valid Username",
+                        });
+                }else if(response.success=='Invalid Password'){
+                    bootbox.alert({
+                            "className" : "my-custom-class",
+                            "message": "Please enter valid Password ",
+                        });
+                }else if(response.success=='false1'){
+                    $("#inactive").modal('show');
+                }
+            },
+            beforeSend: function () {
+                $("#processing").css('display','block');
+            },
+            complete: function () {
+                $("#processing").css('display','none');
+            },
+        error: function(response){
+                console.log('error',response);
+            },
+        });
+    }
+
+</script><script>
+(function () {
+  var nav = document.querySelector('.mccia-nav');
+  if (!nav) return;
+  var onScroll = function () {
+    if (window.scrollY > 8) {
+      nav.classList.add('is-stuck');
+    } else {
+      nav.classList.remove('is-stuck');
+    }
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+</script><script src="/static/custom-js/bootbox.min.js" type="text/javascript"></script><script src="/static/assets/js/common-validation.js" type="text/javascript"></script><script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ho+j7jyWK8fNQe+A12Hb8AhRq26LrZ/JpcUGGOn+Y7RsweNrtN/tE3MoK7ZeZDyx" crossorigin="anonymous"></script><script>
+    /* nav hover + mobile submenu */
+    (function () {
+      function init() {
+        var nav = document.querySelector('.mccia-nav');
+        if (!nav) return;
+        var isDesktop = function () { return window.matchMedia('(min-width: 992px)').matches; };
+    
+        // desktop: hover only (block BS click)
+        nav.querySelectorAll('.dropdown-toggle').forEach(function (el) {
+          el.addEventListener('click', function (e) {
+            if (isDesktop()) { e.preventDefault(); e.stopPropagation(); }
+          }, true);
+        });
+    
+        nav.querySelectorAll('.nav-item.dropdown').forEach(function (item) {
+          var menu = item.querySelector(':scope > .dropdown-menu');
+          var link = item.querySelector(':scope > .dropdown-toggle');
+          if (!menu || !link) return;
+          var timer;
+          item.addEventListener('mouseenter', function () {
+            if (!isDesktop()) return;
+            clearTimeout(timer);
+            item.classList.add('show');
+            menu.classList.add('show');
+            link.setAttribute('aria-expanded', 'true');
+          });
+          item.addEventListener('mouseleave', function () {
+            if (!isDesktop()) return;
+            timer = setTimeout(function () {
+              item.classList.remove('show');
+              menu.classList.remove('show');
+              link.setAttribute('aria-expanded', 'false');
+            }, 120);
+          });
+        });
+    
+        nav.querySelectorAll('.dropdown-submenu').forEach(function (sub) {
+          var link = sub.querySelector(':scope > a');
+          var timer;
+          sub.addEventListener('mouseenter', function () {
+            if (!isDesktop()) return;
+            clearTimeout(timer);
+            sub.classList.add('open');
+            if (link) link.setAttribute('aria-expanded', 'true');
+          });
+          sub.addEventListener('mouseleave', function () {
+            if (!isDesktop()) return;
+            timer = setTimeout(function () {
+              sub.classList.remove('open');
+              if (link) link.setAttribute('aria-expanded', 'false');
+            }, 120);
+          });
+        });
+    
+        // mobile submenu tap
+        document.addEventListener('click', function (e) {
+          if (isDesktop() || !e.target.closest) return;
+          var link = e.target.closest('.mccia-nav .dropdown-submenu > a');
+          if (!link) return;
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          var sub = link.parentElement;
+          if (window.matchMedia('(hover: hover)').matches) {
+            sub.classList.add('open');
+            link.setAttribute('aria-expanded', 'true');
+            return;
+          }
+          var open = sub.classList.toggle('open');
+          if (!open) link.blur();
+          link.setAttribute('aria-expanded', open);
+        }, true);
+    
+        document.addEventListener('touchstart', function () {}, { passive: true });
+    
+        if (window.jQuery) {
+          jQuery('.mccia-nav .dropdown').on('hidden.bs.dropdown', function () {
+            jQuery(this).find('.dropdown-submenu').removeClass('open');
+          });
+        }
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+      else init();
+    })();
+</script><script src="https://www.google.com/recaptcha/api.js"></script></body></html>

@@ -98,7 +98,7 @@ export async function SiteNav() {
         >
           <Menu className="size-5" />
         </summary>
-        <div className="absolute top-full right-0 z-50 mt-2 flex w-56 flex-col gap-1 rounded-2xl border border-rule bg-white/95 p-3 shadow-[0_20px_40px_rgba(0,63,138,0.08)] backdrop-blur-xl">
+        <div className="absolute top-full right-0 z-50 mt-2 flex w-56 flex-col gap-1 rounded-2xl border border-rule bg-white p-3 shadow-[0_8px_24px_rgba(0,0,0,0.1)]">
           <div className="flex flex-col gap-1">{navLinks}</div>
           {session?.user && (
             <p className="mt-2 truncate border-t border-rule pt-2 font-mono text-[11px] text-stone">
