@@ -87,7 +87,7 @@ export async function SiteNav() {
 
       <details className="group relative md:hidden">
         <summary
-          className="flex size-9 list-none items-center justify-center rounded-full hover:bg-sand hover:text-ink [&::-webkit-details-marker]:hidden"
+          className="flex size-11 list-none items-center justify-center rounded-full hover:bg-sand hover:text-ink [&::-webkit-details-marker]:hidden"
           aria-label="Open menu"
         >
           <Menu className="size-5" />

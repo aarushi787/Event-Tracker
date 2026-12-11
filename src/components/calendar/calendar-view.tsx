@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useMemo, useState } from "react"
-import { ChevronLeft, ChevronRight, MapPin, CalendarX } from "lucide-react"
+import { ChevronLeft, ChevronRight, MapPin, CalendarX, TriangleAlert } from "lucide-react"
 import type { CalendarItem } from "@/lib/calendar-events"
 import type { EventCategory, EventMode } from "@/generated/prisma/enums"
 import type { ActionItem, Event } from "@/generated/prisma/client"
@@ -324,8 +324,9 @@ export function CalendarView({ items, actionItems, isLoggedIn, feedUrl }: Calend
                             </span>
                             <div className="flex items-center gap-2">
                               {clashing && (
-                                <span className="px-2.5 py-0.5 rounded-full bg-terracotta-soft text-terracotta text-[11px] font-medium">
-                                  ⚠ Clashes with another plan
+                                <span className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-terracotta-soft text-terracotta text-[11px] font-medium">
+                                  <TriangleAlert className="size-3" />
+                                  Clashes with another plan
                                 </span>
                               )}
                               {badge && (
@@ -381,11 +382,11 @@ export function CalendarView({ items, actionItems, isLoggedIn, feedUrl }: Calend
               <h2 className="font-serif text-xl text-ink">
                 {MONTH_LABEL_FORMATTER.format(new Date(Date.UTC(monthCursor.year, monthCursor.month, 1)))}
               </h2>
-              <div className="flex items-center gap-1 text-stone">
+              <div className="flex items-center gap-2 text-stone">
                 <button
                   type="button"
                   onClick={() => shiftMonth(-1)}
-                  className="w-7 h-7 rounded-full border border-rule hover:text-ink flex items-center justify-center"
+                  className="size-11 rounded-full border border-rule hover:text-ink flex items-center justify-center"
                   aria-label="Previous month"
                 >
                   <ChevronLeft className="size-3.5" />
@@ -393,7 +394,7 @@ export function CalendarView({ items, actionItems, isLoggedIn, feedUrl }: Calend
                 <button
                   type="button"
                   onClick={() => shiftMonth(1)}
-                  className="w-7 h-7 rounded-full border border-rule hover:text-ink flex items-center justify-center"
+                  className="size-11 rounded-full border border-rule hover:text-ink flex items-center justify-center"
                   aria-label="Next month"
                 >
                   <ChevronRight className="size-3.5" />

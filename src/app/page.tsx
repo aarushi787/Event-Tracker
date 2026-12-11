@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
+export const instant = false;
+
 export default async function Home() {
   const [events, stats] = await Promise.all([getUpcomingEvents(), getHomeStats()]);
   const featured = events.slice(0, 4);

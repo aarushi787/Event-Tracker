@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { Star } from "lucide-react"
 import { setEventStatusAction, toggleBookmarkAction } from "@/lib/actions/user-events"
 import { Button } from "@/components/ui/button"
 import type { UserEventStatus } from "@/generated/prisma/enums"
@@ -52,7 +53,8 @@ export function EventStatusControl({
 
       <form action={toggleBookmarkAction.bind(null, eventId, slug)}>
         <Button type="submit" size="sm" variant={bookmarked ? "default" : "outline"}>
-          {bookmarked ? "★ Bookmarked" : "☆ Bookmark"}
+          <Star className={bookmarked ? "fill-current" : undefined} />
+          {bookmarked ? "Bookmarked" : "Bookmark"}
         </Button>
       </form>
     </div>

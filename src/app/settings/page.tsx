@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { redirect } from "next/navigation"
 import { io } from "next/cache"
+import { CheckCircle2 } from "lucide-react"
 import { auth } from "@/auth"
 import { prisma } from "@/lib/prisma"
 import { generateTelegramLinkToken } from "@/lib/telegram-link-token"
@@ -45,7 +46,10 @@ export default async function SettingsPage() {
 
         {user?.telegramChatId ? (
           <form action={disconnectTelegramAction} className="mt-4">
-            <p className="mb-3 text-sm font-semibold text-forest">✓ Telegram is connected.</p>
+            <p className="mb-3 flex items-center gap-1.5 text-sm font-semibold text-forest">
+              <CheckCircle2 className="size-4" />
+              Telegram is connected.
+            </p>
             <Button type="submit" variant="outline" size="sm">
               Disconnect Telegram
             </Button>

@@ -88,6 +88,7 @@ export function PushSubscribeButton() {
       variant="ghost"
       size="icon"
       title="Disable push notifications"
+      aria-label="Disable push notifications"
       className="rounded-full text-stone hover:bg-sand hover:text-ink"
       onClick={handleUnsubscribe}
     >
@@ -98,6 +99,7 @@ export function PushSubscribeButton() {
       variant="ghost"
       size="icon"
       title="Enable push notifications"
+      aria-label="Enable push notifications"
       className="rounded-full text-stone hover:bg-sand hover:text-ink"
       onClick={handleSubscribe}
     >

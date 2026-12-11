@@ -30,8 +30,8 @@ export const metadata: Metadata = {
   description: "Every AI event in Pune, in one calendar.",
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: "/mccia-logo-mark.jpg",
-    apple: "/mccia-logo-mark.jpg",
+    icon: "/mccia-logo.png",
+    apple: "/mccia-logo.png",
   },
 };
 
@@ -60,11 +60,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 h-20">
             <Link href="/" className="flex items-center gap-3">
               <Image
-                src="/mccia-logo-mark.jpg"
+                src="/mccia-logo.png"
                 alt="MCCIA"
                 width={112}
-                height={56}
-                className="h-10 w-auto shrink-0 object-contain"
+                height={112}
+                className="h-14 w-14 shrink-0 object-contain"
                 priority
               />
               <span>
