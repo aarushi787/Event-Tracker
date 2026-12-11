@@ -6,14 +6,131 @@
 - Local:         http://localhost:3003
 - Network:       http://192.168.10.64:3003
 - Environments: .env
-✓ Ready in 5.7s
+✓ Ready in 4.1s
 ⚠ Warning: Next.js ignored package-lock.json in C:\Users\Aarushi Gupta because it is outside the current Git repository (C:\Users\Aarushi Gupta\Downloads\Event Tracker Application).
  To use this directory, set `turbopack.root` in your Next.js config.
 
-✓ Running next.config.ts took 725ms
+✓ Running next.config.ts took 495ms
 - Cache Components enabled
 - Partial Prefetching enabled
 
 ○ Compiling / ...
- GET / 200 in 2.9s (next.js: 839ms, application-code: 2.0s)
- GET / 200 in 154ms (next.js: 6ms, application-code: 148ms)
+ GET / 200 in 600ms (next.js: 7ms, application-code: 593ms)
+ GET / 200 in 522ms (next.js: 15ms, application-code: 507ms)
+(node:7032) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ GET / 200 in 6.6s (next.js: 964ms, application-code: 5.6s)
+ GET /offline 200 in 836ms (next.js: 91ms, application-code: 745ms)
+○ Compiling /events ...
+ GET /events 200 in 3.2s (next.js: 179ms, application-code: 3.0s)
+○ Compiling /calendar ...
+ GET /calendar 200 in 734ms (next.js: 47ms, application-code: 687ms)
+ GET /notes 307 in 260ms (next.js: 43ms, application-code: 217ms)
+Route /events is rendering with server caches disabled. Next.js skips Instant Navigation validation for this request, so you won't see its errors or insights. Component Metadata in React DevTools cannot reliably show which parts of the route Next.js can prerender or prefetch at runtime. Learn more: https://nextjs.org/docs/messages/cache-bypass-in-dev
+ GET /events 200 in 1540ms (next.js: 9ms, application-code: 1532ms)
+Route /calendar is rendering with server caches disabled. Next.js skips Instant Navigation validation for this request, so you won't see its errors or insights. Component Metadata in React DevTools cannot reliably show which parts of the route Next.js can prerender or prefetch at runtime. Learn more: https://nextjs.org/docs/messages/cache-bypass-in-dev
+ GET /calendar 200 in 3.8s (next.js: 95ms, application-code: 3.7s)
+○ Compiling /events/[slug] ...
+Route /events/[slug] is rendering with server caches disabled. Next.js skips Instant Navigation validation for this request, so you won't see its errors or insights. Component Metadata in React DevTools cannot reliably show which parts of the route Next.js can prerender or prefetch at runtime. Learn more: https://nextjs.org/docs/messages/cache-bypass-in-dev
+ GET /events 200 in 2.5s (next.js: 33ms, application-code: 2.5s)
+ GET /events/women-in-ml-ds-pune-december-circle 200 in 6.5s (next.js: 97ms, generate-params: 4.3s, application-code: 2.1s)
+ GET /events 200 in 1098ms (next.js: 10ms, application-code: 1088ms)
+ GET /events/women-in-ml-ds-pune-december-circle 200 in 1091ms (next.js: 8ms, generate-params: 18ms, application-code: 1065ms)
+ GET /events 200 in 1817ms (next.js: 5ms, application-code: 1813ms)
+Route /map is rendering with server caches disabled. Next.js skips Instant Navigation validation for this request, so you won't see its errors or insights. Component Metadata in React DevTools cannot reliably show which parts of the route Next.js can prerender or prefetch at runtime. Learn more: https://nextjs.org/docs/messages/cache-bypass-in-dev
+ GET /map 200 in 2.0s (next.js: 74ms, application-code: 1971ms)
+Route /submit is rendering with server caches disabled. Next.js skips Instant Navigation validation for this request, so you won't see its errors or insights. Component Metadata in React DevTools cannot reliably show which parts of the route Next.js can prerender or prefetch at runtime. Learn more: https://nextjs.org/docs/messages/cache-bypass-in-dev
+ GET /submit 200 in 800ms (next.js: 150ms, application-code: 650ms)
+ GET /events 200 in 3.5s (next.js: 75ms, application-code: 3.4s)
+✓ Compiled in 3.5s
+ GET /events 200 in 3.9s (next.js: 87ms, application-code: 3.8s)
+✓ Compiled in 4.6s
+✓ Compiled in 2s
+✓ Compiled in 1812ms
+✓ Compiled in 1818ms
+✓ Compiled in 2.2s
+✓ Compiled in 1951ms
+✓ Compiled in 1857ms
+✓ Compiled in 8.4s
+✓ Compiled in 1992ms
+[browser] ./src/components/submit/submit-event-form.tsx:116:1
+Error: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+  114 |     </form>
+  115 |   )
+> 116 | }
+      | ^
+  117 |
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./src/components/submit/submit-event-form.tsx
+    ./src/app/submit/page.tsx 
+[browser] ./src/components/submit/submit-event-form.tsx:118:1
+Error: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+  116 |     </form>
+  117 |   )
+> 118 | }
+      | ^
+  119 |
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./src/components/submit/submit-event-form.tsx
+    ./src/app/submit/page.tsx 
+[browser] ./src/components/submit/submit-event-form.tsx:115:1
+Error: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+  113 |     </form>
+  114 |   )
+> 115 | }
+      | ^
+  116 |
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./src/components/submit/submit-event-form.tsx
+    ./src/app/submit/page.tsx 
+[browser] ./src/components/submit/submit-event-form.tsx:121:1
+Error: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+  119 |     </form>
+  120 |   )
+> 121 | }
+      | ^
+  122 |
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./src/components/submit/submit-event-form.tsx
+    ./src/app/submit/page.tsx 
+[browser] ./src/components/submit/submit-event-form.tsx:122:1
+Error: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+  120 |     </form>
+  121 |   )
+> 122 | }
+      | ^
+  123 |
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./src/components/submit/submit-event-form.tsx
+    ./src/app/submit/page.tsx 
+ GET /events/pune-tech-community-mlops-conf-2027 200 in 7.2s (next.js: 1147ms, generate-params: 237ms, application-code: 5.8s)
+ GET /events 200 in 3.7s (next.js: 127ms, application-code: 3.5s)
+ GET /events/coep-aitech-fest-ai-track-2027 200 in 8.4s (next.js: 17ms, generate-params: 0.3ms, application-code: 8.4s)
+ GET /events 200 in 5.8s (next.js: 24ms, application-code: 5.8s)

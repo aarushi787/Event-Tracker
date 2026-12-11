@@ -3,8 +3,6 @@ import { Suspense } from "react"
 import { Menu } from "lucide-react"
 import { io } from "next/cache"
 import { auth } from "@/auth"
-import { logoutAction } from "@/lib/actions/auth"
-import { Button } from "@/components/ui/button"
 import { NotificationBell } from "@/components/notifications/notification-bell"
 import { PushSubscribeButton } from "@/components/push/push-subscribe-button"
 
@@ -64,27 +62,8 @@ export async function SiteNav() {
         <NotificationBell userId={session.user.id} />
       </Suspense>
       <PushSubscribeButton />
-      <form action={logoutAction}>
-        <Button type="submit" variant="outline" size="sm" className="rounded-full">
-          Log out
-        </Button>
-      </form>
     </>
-  ) : (
-    <>
-      <Link href="/login" className="hover:text-ink">
-        Log in
-      </Link>
-      <Button
-        nativeButton={false}
-        render={<Link href="/signup" />}
-        size="sm"
-        className="rounded-full"
-      >
-        Sign up
-      </Button>
-    </>
-  )
+  ) : null
 
   return (
     <nav className="flex items-center gap-2 text-[13px] font-medium text-stone">

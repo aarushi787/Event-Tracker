@@ -1,16 +1,27 @@
 "use client"
 
-import { useActionState } from "react"
+import { useActionState, useState } from "react"
 import { submitEventAction, type SubmitEventResult } from "@/lib/actions/submissions"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
+import { Checkbox } from "@/components/ui/checkbox"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 
 const initialState: SubmitEventResult = { ok: false }
 
 export function SubmitEventForm() {
   const [state, formAction, isPending] = useActionState(submitEventAction, initialState)
+  const [mode, setMode] = useState("in_person")
+  const [isFree, setIsFree] = useState(true)
 
   if (state.ok) {
     return (
@@ -21,6 +32,12 @@ export function SubmitEventForm() {
   }
 
   return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Event details</CardTitle>
+        <CardDescription>Fill in what you know — an admin will review before it goes live.</CardDescription>
+      </CardHeader>
+      <CardContent>
     <form action={formAction} className="flex flex-col gap-4">
       <div>
         <Label htmlFor="title">Event title</Label>
@@ -45,11 +62,17 @@ export function SubmitEventForm() {
 
       <div>
         <Label htmlFor="mode">Mode</Label>
-        <select id="mode" name="mode" required className="h-9 w-full rounded-lg border border-rule bg-white px-3 text-sm text-ink focus-visible:border-terracotta focus-visible:ring-4 focus-visible:ring-terracotta/10 focus-visible:outline-none">
-          <option value="in_person">In-person</option>
-          <option value="online">Online</option>
-          <option value="hybrid">Hybrid</option>
-        </select>
+        <input type="hidden" name="mode" value={mode} />
+        <Select value={mode} onValueChange={(v) => setMode(v ?? "in_person")}>
+          <SelectTrigger id="mode" className="w-full">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="in_person">In-person</SelectItem>
+            <SelectItem value="online">Online</SelectItem>
+            <SelectItem value="hybrid">Hybrid</SelectItem>
+          </SelectContent>
+        </Select>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -64,7 +87,8 @@ export function SubmitEventForm() {
       </div>
 
       <div className="flex items-center gap-2">
-        <input id="isFree" name="isFree" type="checkbox" defaultChecked className="h-4 w-4" />
+        <input type="hidden" name="isFree" value={isFree ? "on" : ""} />
+        <Checkbox id="isFree" checked={isFree} onCheckedChange={(v) => setIsFree(v === true)} />
         <Label htmlFor="isFree">Free to attend</Label>
       </div>
 
@@ -94,5 +118,7 @@ export function SubmitEventForm() {
         {isPending ? "Submitting…" : "Submit event"}
       </Button>
     </form>
+      </CardContent>
+    </Card>
   )
 }

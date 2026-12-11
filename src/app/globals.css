@@ -5,52 +5,50 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * "Pune AI Events" booking-app theme, inspired by BookMyShow's visual
- * language (brand red, cosmic cobalt/violet gradient, flat white cards,
- * bold Inter type) — adapted to this app's own palette and branding, not
- * BookMyShow's name, logo or content.
+ * "Pune AI Events" theme, re-skinned in MCCIA's own brand colors: the blue
+ * and green from the MCCIA wordmark, on clean white surfaces.
  *
  * These custom tokens keep their original names (ink, stone, rule, paper,
  * cream, sand, terracotta, forest, cobalt) so every existing Tailwind
  * utility class in the codebase (text-ink, bg-terracotta, border-rule, ...)
  * picks up the new palette automatically, with no JSX changes required:
  *
- *   ink          -> primary text              #121212
- *   stone        -> muted/secondary text       #757575
- *   rule         -> default border             #eeeeee
+ *   ink          -> primary text              #0F172A
+ *   stone        -> muted/secondary text       #64748B
+ *   rule         -> default border             #E2E8F0
  *   paper        -> page background            #FFFFFF
- *   cream        -> card/alt surface           #FAFAFA
- *   sand         -> neutral hover tint          #F2F2F2
- *   terracotta   -> brand red (primary CTA)     #DF1827
- *   terracotta-soft -> red tint surface         #FDECEB
- *   forest       -> green accent (confirmed)    #1A7F37
- *   forest-soft  -> green tint surface          #E6F4EA
- *   cobalt       -> cosmic cobalt accent        #333290
- *   cobalt-soft  -> cobalt tint surface          #ECECF8
+ *   cream        -> card/alt surface           #FFFFFF
+ *   sand         -> neutral hover tint          #EFF4FA
+ *   terracotta   -> MCCIA blue (primary CTA)    #0B4DA2
+ *   terracotta-soft -> blue tint surface        #E8F0FB
+ *   forest       -> MCCIA green accent          #1E9A4B
+ *   forest-soft  -> green tint surface          #E8F8EE
+ *   cobalt       -> deep navy accent            #0A3A7A
+ *   cobalt-soft  -> navy tint surface           #E6EDF8
  */
 @theme {
   --color-paper: #ffffff;
-  --color-cream: #fafafa;
-  --color-sand: #f2f2f2;
-  --color-rule: #eeeeee;
-  --color-ink: #121212;
-  --color-stone: #757575;
-  --color-stone-subtle: #9e9e9e;
-  --color-terracotta: #df1827;
-  --color-terracotta-soft: #fdeceb;
-  --color-forest: #1a7f37;
-  --color-forest-soft: #e6f4ea;
-  --color-cobalt: #333290;
-  --color-cobalt-soft: #ececf8;
-  --color-violet: #522b86;
+  --color-cream: #ffffff;
+  --color-sand: #eff4fa;
+  --color-rule: #e2e8f0;
+  --color-ink: #0f172a;
+  --color-stone: #64748b;
+  --color-stone-subtle: #94a3b8;
+  --color-terracotta: #0b4da2;
+  --color-terracotta-soft: #e8f0fb;
+  --color-forest: #1e9a4b;
+  --color-forest-soft: #e8f8ee;
+  --color-cobalt: #0a3a7a;
+  --color-cobalt-soft: #e6edf8;
+  --color-violet: #0a3a7a;
   --color-danger: #d32f2f;
 
-  --gradient-primary: linear-gradient(135deg, #333290 0%, #522b86 55%, #e7165a 100%);
+  --gradient-primary: linear-gradient(135deg, #0a3a7a 0%, #0b4da2 55%, #1e9a4b 100%);
 
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.1);
-  --shadow-xl: 0 16px 40px rgba(0, 0, 0, 0.12);
+  --shadow-sm: 0 1px 3px rgba(10, 58, 122, 0.06);
+  --shadow-md: 0 4px 12px rgba(10, 58, 122, 0.08);
+  --shadow-lg: 0 8px 24px rgba(10, 58, 122, 0.1);
+  --shadow-xl: 0 16px 40px rgba(10, 58, 122, 0.12);
 
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -102,23 +100,23 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #121212;
+  --foreground: #0f172a;
   --card: #ffffff;
-  --card-foreground: #121212;
+  --card-foreground: #0f172a;
   --popover: #ffffff;
-  --popover-foreground: #121212;
-  --primary: #df1827;
+  --popover-foreground: #0f172a;
+  --primary: #0b4da2;
   --primary-foreground: #ffffff;
-  --secondary: #f5f5f5;
-  --secondary-foreground: #121212;
-  --muted: #f5f5f5;
-  --muted-foreground: #757575;
-  --accent: #fdeceb;
-  --accent-foreground: #df1827;
+  --secondary: #eff4fa;
+  --secondary-foreground: #0f172a;
+  --muted: #eff4fa;
+  --muted-foreground: #64748b;
+  --accent: #e8f0fb;
+  --accent-foreground: #0b4da2;
   --destructive: #d32f2f;
-  --border: #eeeeee;
-  --input: #eeeeee;
-  --ring: #df1827;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #0b4da2;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -136,24 +134,24 @@
 }
 
 .dark {
-  --background: #000000;
+  --background: #0a1220;
   --foreground: #ffffff;
-  --card: #121212;
+  --card: #0f1b30;
   --card-foreground: #ffffff;
-  --popover: #121212;
+  --popover: #0f1b30;
   --popover-foreground: #ffffff;
-  --primary: #df1827;
+  --primary: #2f7fe0;
   --primary-foreground: #ffffff;
   --secondary: rgba(255, 255, 255, 0.06);
   --secondary-foreground: #ffffff;
   --muted: rgba(255, 255, 255, 0.06);
   --muted-foreground: #a1a1a1;
-  --accent: rgba(223, 24, 39, 0.15);
+  --accent: rgba(11, 77, 162, 0.2);
   --accent-foreground: #ffffff;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: #1f1f1f;
+  --border: #1b2a40;
   --input: rgba(255, 255, 255, 0.12);
-  --ring: #df1827;
+  --ring: #2f7fe0;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -192,7 +190,7 @@
     letter-spacing: -0.03em;
   }
   ::selection {
-    background-color: rgba(223, 24, 39, 0.18);
+    background-color: rgba(11, 77, 162, 0.18);
   }
 }
 
@@ -211,10 +209,10 @@
 
   .btn-gradient-primary {
     background-color: var(--color-terracotta);
-    box-shadow: 0 4px 14px rgba(223, 24, 39, 0.25);
+    box-shadow: 0 4px 14px rgba(11, 77, 162, 0.25);
   }
   .btn-gradient-primary:hover {
-    box-shadow: 0 6px 20px rgba(223, 24, 39, 0.35);
+    box-shadow: 0 6px 20px rgba(11, 77, 162, 0.35);
   }
 
   .cta-banner {

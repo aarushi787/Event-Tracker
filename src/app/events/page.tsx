@@ -52,7 +52,7 @@ async function EventsList() {
                   </div>
                 )}
                 {event.almostFull && (
-                  <span className="absolute top-3 right-3 rounded-full bg-terracotta px-2.5 py-1 text-[10px] font-bold tracking-wide text-white uppercase shadow-[0_0_0_4px_rgba(223,24,39,0.15)]">
+                  <span className="absolute top-3 right-3 rounded-full bg-terracotta px-2.5 py-1 text-[10px] font-bold tracking-wide text-white uppercase shadow-[0_0_0_4px_rgba(11,77,162,0.15)]">
                     Filling fast
                   </span>
                 )}
