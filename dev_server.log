@@ -1,37 +1,19 @@
 
 > pune-ai-events@0.1.0 dev
-> next dev -p 3002
+> next dev -p 3003
 
 ▲ Next.js 16.5.1 (Turbopack)
-- Local:         http://localhost:3002
-- Network:       http://192.168.10.64:3002
+- Local:         http://localhost:3003
+- Network:       http://192.168.10.64:3003
 - Environments: .env
-✓ Ready in 2.5s
+✓ Ready in 5.7s
 ⚠ Warning: Next.js ignored package-lock.json in C:\Users\Aarushi Gupta because it is outside the current Git repository (C:\Users\Aarushi Gupta\Downloads\Event Tracker Application).
  To use this directory, set `turbopack.root` in your Next.js config.
 
-✓ Running next.config.ts took 371ms
+✓ Running next.config.ts took 725ms
 - Cache Components enabled
 - Partial Prefetching enabled
 
 ○ Compiling / ...
- GET / 200 in 1440ms (next.js: 475ms, application-code: 966ms)
-(node:7224) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'.
-In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq semantics, which have weaker security guarantees.
-
-To prepare for this change:
-- If you want the current behavior, explicitly use 'sslmode=verify-full'
-- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
-
-See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
-(Use `node --trace-warnings ...` to show where the warning was created)
- GET /events 200 in 2.9s (next.js: 27ms, application-code: 2.9s)
- GET /calendar 200 in 427ms (next.js: 22ms, application-code: 405ms)
- GET /login 200 in 95ms (next.js: 19ms, application-code: 77ms)
- GET / 200 in 72ms (next.js: 2ms, application-code: 69ms)
- GET /events 200 in 1863ms (next.js: 3ms, application-code: 1860ms)
-○ Compiling /events/[slug] ...
- GET /events/ai-webinar-diagrid-and-aws-durable-execution-for-agents-2026-12-09 200 in 9.6s (next.js: 298ms, generate-params: 4.6s, application-code: 4.7s)
- GET / 200 in 135ms (next.js: 5ms, application-code: 130ms)
- GET /events/ai-webinar-diagrid-and-aws-durable-execution-for-agents-2026-12-09 200 in 8.5s (next.js: 80ms, generate-params: 81ms, application-code: 8.4s)
- GET / 200 in 1162ms (next.js: 146ms, application-code: 1016ms)
+ GET / 200 in 2.9s (next.js: 839ms, application-code: 2.0s)
+ GET / 200 in 154ms (next.js: 6ms, application-code: 148ms)
