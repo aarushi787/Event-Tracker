@@ -3,6 +3,7 @@ import { Suspense } from "react"
 import { Menu } from "lucide-react"
 import { io } from "next/cache"
 import { auth } from "@/auth"
+import { Button } from "@/components/ui/button"
 import { NotificationBell } from "@/components/notifications/notification-bell"
 import { PushSubscribeButton } from "@/components/push/push-subscribe-button"
 
@@ -63,7 +64,17 @@ export async function SiteNav() {
       </Suspense>
       <PushSubscribeButton />
     </>
-  ) : null
+  ) : (
+    <Button
+      nativeButton={false}
+      render={<Link href="/login" />}
+      size="sm"
+      variant="outline"
+      className="rounded-full"
+    >
+      Log in
+    </Button>
+  )
 
   return (
     <nav className="flex items-center gap-2 text-[13px] font-medium text-stone">

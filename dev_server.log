@@ -146,3 +146,6 @@ Import trace:
  GET /events 200 in 2.8s (next.js: 27ms, application-code: 2.8s)
  GET /events 200 in 3.3s (next.js: 19ms, application-code: 3.3s)
  GET /events/women-in-ml-ds-pune-december-circle 200 in 2.4s (next.js: 22ms, generate-params: 44ms, application-code: 2.3s)
+✓ Compiled in 9.5s
+ GET /events 200 in 3.7s (next.js: 182ms, application-code: 3.5s)
+ GET / 200 in 214ms (next.js: 15ms, application-code: 199ms)
