@@ -1,0 +1,37 @@
+name: Cron - Pune AI events scraper
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r scrapers/requirements.txt
+
+      - name: Run scrapers
+        run: python scrapers/run_all.py
+
+      - name: Commit updated data if changed
+        run: |
+          if git diff --quiet -- data/pune_ai_events.csv; then
+            echo "No changes to data/pune_ai_events.csv"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/pune_ai_events.csv
+          git commit -m "chore: update Pune AI events data [skip ci]"
+          git push

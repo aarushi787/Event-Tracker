@@ -48,3 +48,8 @@ next-env.d.ts
 /.claude
 /.windsurf
 skills-lock.json
+
+# python (scrapers/)
+__pycache__/
+*.pyc
+.venv-scraper/
