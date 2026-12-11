@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useMemo, useState } from "react"
-import { ChevronLeft, ChevronRight, MapPin } from "lucide-react"
+import { ChevronLeft, ChevronRight, MapPin, CalendarX } from "lucide-react"
 import type { CalendarItem } from "@/lib/calendar-events"
 import type { EventCategory, EventMode } from "@/generated/prisma/enums"
 import type { ActionItem, Event } from "@/generated/prisma/client"
@@ -217,7 +217,7 @@ export function CalendarView({ items, actionItems, isLoggedIn, feedUrl }: Calend
       <section className="flex flex-col gap-4 border-b border-rule pb-6 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-widest text-terracotta mb-1">
-            Your Field Guide
+            Your Calendar
           </p>
           <h1 className="font-serif text-4xl text-ink">Your Pune AI Calendar</h1>
         </div>
@@ -355,7 +355,7 @@ export function CalendarView({ items, actionItems, isLoggedIn, feedUrl }: Calend
                               onClick={() => setSelectedItemId(item.id)}
                               className="text-[12px] font-semibold text-terracotta hover:underline"
                             >
-                              Open field notes →
+                              View details →
                             </button>
                           </div>
                         </div>
@@ -368,9 +368,10 @@ export function CalendarView({ items, actionItems, isLoggedIn, feedUrl }: Calend
           })}
 
           {upcomingByDay.length === 0 && (
-            <p className="glass-card p-8 text-center text-stone">
-              No upcoming gatherings match these filters.
-            </p>
+            <div className="glass-card flex flex-col items-center gap-2 p-12 text-center text-stone">
+              <CalendarX className="size-8 text-stone/50" />
+              <p>No upcoming gatherings match these filters.</p>
+            </div>
           )}
         </div>
 

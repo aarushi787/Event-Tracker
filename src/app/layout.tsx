@@ -30,8 +30,8 @@ export const metadata: Metadata = {
   description: "Every AI event in Pune, in one calendar.",
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: "/mccia-logo.png",
-    apple: "/mccia-logo.png",
+    icon: "/mccia-logo-mark.jpg",
+    apple: "/mccia-logo-mark.jpg",
   },
 };
 
@@ -43,18 +43,28 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${sans.variable} ${serif.variable} ${mono.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          // Applies the saved theme before first paint, so there is no
+          // flash of the wrong theme while React hydrates.
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-paper text-ink">
         <header className="border-b border-rule bg-paper/95 backdrop-blur-xl sticky top-0 z-40">
-          <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 h-16">
-            <Link href="/" className="flex items-center gap-2.5">
+          <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 h-20">
+            <Link href="/" className="flex items-center gap-3">
               <Image
-                src="/mccia-logo.png"
+                src="/mccia-logo-mark.jpg"
                 alt="MCCIA"
-                width={40}
-                height={40}
-                className="h-9 w-9 shrink-0 object-contain"
+                width={112}
+                height={56}
+                className="h-10 w-auto shrink-0 object-contain"
                 priority
               />
               <span>

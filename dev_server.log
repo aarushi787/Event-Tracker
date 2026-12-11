@@ -160,3 +160,135 @@ Import trace:
  GET /events/women-in-ml-ds-pune-december-circle 200 in 2.7s (next.js: 8ms, generate-params: 0.1ms, application-code: 2.7s)
  GET /events/women-in-ml-ds-pune-december-circle 200 in 1982ms (next.js: 7ms, generate-params: 14ms, application-code: 1961ms)
  GET /api/events/women-in-ml-ds-pune-december-circle/ics 200 in 5.1s (next.js: 3.2s, application-code: 1908ms)
+✓ Compiled in 6.7s
+ GET /events/women-in-ml-ds-pune-december-circle 200 in 2.5s (next.js: 68ms, generate-params: 41ms, application-code: 2.3s)
+ GET /events/women-in-ml-ds-pune-december-circle 200 in 2.0s (next.js: 18ms, generate-params: 35ms, application-code: 1992ms)
+ GET /events/women-in-ml-ds-pune-december-circle 200 in 509ms (next.js: 5ms, generate-params: 0.1ms, application-code: 504ms)
+✓ Compiled in 8.6s
+ GET /events/women-in-ml-ds-pune-december-circle 200 in 4.4s (next.js: 55ms, generate-params: 39ms, application-code: 4.3s)
+ GET / 200 in 491ms (next.js: 24ms, application-code: 467ms)
+ GET /events/women-in-ml-ds-pune-december-circle 200 in 6.1s (next.js: 78ms, generate-params: 94ms, application-code: 5.9s)
+ GET / 200 in 457ms (next.js: 5ms, application-code: 451ms)
+ GET /notes 200 in 3.2s (next.js: 57ms, application-code: 3.1s)
+✓ Compiled in 2.6s
+○ Compiling /calendar ...
+ GET /calendar 200 in 3.4s (next.js: 70ms, application-code: 3.3s)
+ GET /calendar 200 in 2.7s (next.js: 8ms, application-code: 2.7s)
+ GET /calendar 200 in 3.2s (next.js: 32ms, application-code: 3.2s)
+ GET /calendar 200 in 2.7s (next.js: 8ms, application-code: 2.7s)
+✓ Compiled in 2.4s
+ GET /calendar 200 in 2.4s (next.js: 10ms, application-code: 2.3s)
+✓ Compiled in 4.6s
+ GET /events/women-in-ml-ds-pune-december-circle 200 in 4.7s (next.js: 53ms, generate-params: 60ms, application-code: 4.6s)
+ GET /events/women-in-ml-ds-pune-december-circle 200 in 4.5s (next.js: 12ms, generate-params: 0.2ms, application-code: 4.5s)
+ GET /events/women-in-ml-ds-pune-december-circle 200 in 2.4s (next.js: 28ms, generate-params: 0.1ms, application-code: 2.4s)
+ GET /events 200 in 1383ms (next.js: 35ms, application-code: 1348ms)
+ GET /events 200 in 1375ms (next.js: 9ms, application-code: 1366ms)
+✓ Compiled in 11.9s
+✓ Compiled in 4s
+✓ Compiled in 9.1s
+✓ Compiled in 6.5s
+✓ Compiled in 5s
+ GET /events 200 in 2.7s (next.js: 127ms, application-code: 2.6s)
+Error: Route "/events": Next.js encountered uncached data during prerendering.
+
+`fetch(...)` or `connection()` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
+
+Ways to fix this:
+  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access
+  - [cache] Cache the data access with `"use cache"` (does not apply to `connection()`)
+  - [block] Set `export const instant = false` to allow a blocking route
+
+Learn more: https://nextjs.org/docs/messages/blocking-prerender-dynamic
+    at EventsPage (src\app\events\page.tsx:11:41)
+   9 |
+  10 | export default async function EventsPage() {
+> 11 |   const events = await getUpcomingEvents();
+     |                                         ^
+  12 |
+  13 |   return (
+  14 |     <div className="mx-auto max-w-5xl px-4 py-10">
+ GET /events 200 in 1449ms (next.js: 10ms, application-code: 1438ms)
+Error: Route "/events": Next.js encountered uncached data during prerendering.
+
+`fetch(...)` or `connection()` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
+
+Ways to fix this:
+  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access
+  - [cache] Cache the data access with `"use cache"` (does not apply to `connection()`)
+  - [block] Set `export const instant = false` to allow a blocking route
+
+Learn more: https://nextjs.org/docs/messages/blocking-prerender-dynamic
+    at EventsPage (src\app\events\page.tsx:11:41)
+   9 |
+  10 | export default async function EventsPage() {
+> 11 |   const events = await getUpcomingEvents();
+     |                                         ^
+  12 |
+  13 |   return (
+  14 |     <div className="mx-auto max-w-5xl px-4 py-10">
+✓ Compiled in 3.9s
+✓ Compiled in 11.1s
+✓ Compiled in 9.2s
+✓ Compiled in 6.7s
+✓ Compiled in 4.2s
+✓ Compiled in 4.1s
+✓ Compiled in 7.5s
+✓ Compiled in 2.3s
+✓ Compiled in 2.2s
+✓ Compiled in 2s
+✓ Compiled in 4.9s
+✓ Compiled in 3.4s
+✓ Compiled in 2.4s
+✓ Compiled in 2.9s
+ GET / 200 in 4.3s (next.js: 264ms, application-code: 4.0s)
+Error: Route "/": Next.js encountered uncached data during prerendering.
+
+`fetch(...)` or `connection()` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
+
+Ways to fix this:
+  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access
+  - [cache] Cache the data access with `"use cache"` (does not apply to `connection()`)
+  - [block] Set `export const instant = false` to allow a blocking route
+
+Learn more: https://nextjs.org/docs/messages/blocking-prerender-dynamic
+    at getHomeStats (src\lib\events.ts:34:11)
+    at Home (src\app\page.tsx:10:79)
+  32 |
+  33 | export async function getHomeStats(): Promise<HomeStats> {
+> 34 |   await io()
+     |           ^
+  35 |
+  36 |   const events = await prisma.event.findMany({
+  37 |     where: {
+ GET /events 200 in 4.3s (next.js: 35ms, application-code: 4.2s)
+ GET /calendar 200 in 1474ms (next.js: 26ms, application-code: 1449ms)
+ GET /map 200 in 381ms (next.js: 26ms, application-code: 356ms)
+ GET /events/women-in-ml-ds-pune-december-circle 200 in 1720ms (next.js: 27ms, generate-params: 25ms, application-code: 1668ms)
+ GET /events 200 in 5.8s (next.js: 119ms, application-code: 5.6s)
+✓ Compiled in 8.8s
+○ Compiling /events ...
+✓ Compiled in 3.6s
+ GET /events 200 in 5.2s (next.js: 1225ms, application-code: 4.0s)
+ GET /events 200 in 3.4s (next.js: 11ms, application-code: 3.4s)
+ GET /events 200 in 5.4s (next.js: 73ms, application-code: 5.3s)
+ GET / 200 in 1626ms (next.js: 63ms, application-code: 1563ms)
+Error: Route "/": Next.js encountered uncached data during prerendering.
+
+`fetch(...)` or `connection()` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
+
+Ways to fix this:
+  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access
+  - [cache] Cache the data access with `"use cache"` (does not apply to `connection()`)
+  - [block] Set `export const instant = false` to allow a blocking route
+
+Learn more: https://nextjs.org/docs/messages/blocking-prerender-dynamic
+    at getHomeStats (src\lib\events.ts:34:11)
+    at Home (src\app\page.tsx:10:79)
+  32 |
+  33 | export async function getHomeStats(): Promise<HomeStats> {
+> 34 |   await io()
+     |           ^
+  35 |
+  36 |   const events = await prisma.event.findMany({
+  37 |     where: {

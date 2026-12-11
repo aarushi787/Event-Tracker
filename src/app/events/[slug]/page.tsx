@@ -3,9 +3,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { io } from "next/cache";
 import { auth } from "@/auth";
-import { getEventBySlug } from "@/lib/events";
+import Link from "next/link";
+import { getEventBySlug, getRelatedEvents } from "@/lib/events";
 import { getUserEvent } from "@/lib/user-events";
-import { formatEventDateRange } from "@/lib/format-date";
+import { formatEventDateRange, formatShortDate } from "@/lib/format-date";
 import { categoryLabels, modeLabels } from "@/lib/event-meta";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -95,6 +96,7 @@ export default async function EventPage({ params }: EventPageProps) {
   }
 
   const speakers = parseSpeakers(event.speakers);
+  const relatedEvents = await getRelatedEvents(event);
   const mapsUrl =
     event.lat != null && event.lng != null
       ? `https://www.google.com/maps/search/?api=1&query=${event.lat},${event.lng}`
@@ -231,6 +233,26 @@ export default async function EventPage({ params }: EventPageProps) {
               )}
             </CardContent>
           </Card>
+
+          {relatedEvents.length > 0 && (
+            <div className="mt-8">
+              <h2 className="font-serif text-xl text-ink">You might also like</h2>
+              <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                {relatedEvents.map((related) => (
+                  <Link key={related.id} href={`/events/${related.slug}`}>
+                    <Card className="h-full bg-cream">
+                      <CardContent className="space-y-1">
+                        <span className="font-mono text-[11px] text-stone">
+                          {formatShortDate(related.startAt)}
+                        </span>
+                        <p className="font-serif text-base leading-snug text-ink">{related.title}</p>
+                      </CardContent>
+                    </Card>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
 
           <Suspense fallback={null}>
             <EventNotesSection eventId={event.id} slug={event.slug} />

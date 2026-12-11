@@ -6,6 +6,7 @@ import { auth } from "@/auth"
 import { Button } from "@/components/ui/button"
 import { NotificationBell } from "@/components/notifications/notification-bell"
 import { PushSubscribeButton } from "@/components/push/push-subscribe-button"
+import { ThemeToggle } from "@/components/theme-toggle"
 
 const PRIMARY_LINKS = [
   { href: "/events", label: "Events" },
@@ -79,7 +80,10 @@ export async function SiteNav() {
   return (
     <nav className="flex items-center gap-2 text-[13px] font-medium text-stone">
       <div className="hidden items-center gap-5 md:flex">{navLinks}</div>
-      <div className="hidden items-center gap-2 md:ml-5 md:flex">{accountActions}</div>
+      <div className="hidden items-center gap-2 md:ml-5 md:flex">
+        {accountActions}
+        <ThemeToggle />
+      </div>
 
       <details className="group relative md:hidden">
         <summary
@@ -95,7 +99,10 @@ export async function SiteNav() {
               {session.user.email}
             </p>
           )}
-          <div className="mt-1 flex flex-wrap items-center gap-2">{accountActions}</div>
+          <div className="mt-1 flex flex-wrap items-center gap-2">
+            {accountActions}
+            <ThemeToggle />
+          </div>
         </div>
       </details>
     </nav>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { io } from "next/cache"
+import { MapPinOff } from "lucide-react"
 import { prisma } from "@/lib/prisma"
 import { EventsMap } from "@/components/map/events-map"
 import type { MapEvent } from "@/components/map/events-map-inner"
@@ -39,15 +40,19 @@ export default async function MapPage() {
     }))
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-10">
-      <h1 className="mb-2 text-2xl font-semibold">Map</h1>
-      <p className="mb-6 text-sm text-muted-foreground">
+    <main className="mx-auto max-w-6xl px-4 py-10">
+      <p className="font-mono text-[11px] uppercase tracking-widest text-terracotta mb-1">
+        Where it's happening
+      </p>
+      <h1 className="font-serif text-4xl text-ink">Pune AI events map</h1>
+      <p className="mt-2 mb-6 text-sm text-stone">
         {mapEvents.length} upcoming event{mapEvents.length === 1 ? "" : "s"} with a known location.
       </p>
       {mapEvents.length === 0 ? (
-        <p className="text-sm text-muted-foreground">
-          No upcoming events have a location set yet.
-        </p>
+        <div className="flex flex-col items-center gap-2 rounded-xl border border-rule bg-sand p-12 text-center text-stone">
+          <MapPinOff className="size-8 text-stone/50" />
+          <p>No upcoming events have a location set yet.</p>
+        </div>
       ) : (
         <EventsMap events={mapEvents} />
       )}
