@@ -15,6 +15,7 @@ interface JsonLdEvent {
     name?: string
     address?: string | { streetAddress?: string }
   }
+  organizer?: { name?: string } | { name?: string }[]
 }
 
 function isEventType(value: JsonLdEvent["@type"]): boolean {
@@ -59,6 +60,21 @@ function extractAddress(location: JsonLdEvent["location"]): string | null {
   return typeof location.address === "string" ? location.address : location.address.streetAddress ?? null
 }
 
+function extractOrganizerName(organizer: JsonLdEvent["organizer"]): string | null {
+  const first = Array.isArray(organizer) ? organizer[0] : organizer
+  return first?.name ?? null
+}
+
+// Some sites' JSON-LD (e.g. stayhappening.com) embeds already-HTML-escaped
+// text in string values ("MarTech &amp; AI" instead of "MarTech & AI") —
+// decode it so it doesn't render literally on the page.
+function decodeHtmlEntities(value: string | null | undefined): string | null {
+  if (!value) {
+    return null
+  }
+  return cheerio.load(`<div>${value}</div>`)("div").text()
+}
+
 export async function fetchJsonLdEvents(source: JsonLdSourceConfig): Promise<RawEvent[]> {
   const response = await fetch(source.url)
   const html = await response.text()
@@ -81,15 +97,15 @@ export async function fetchJsonLdEvents(source: JsonLdSourceConfig): Promise<Raw
       Boolean(event.name && event.startDate && !Number.isNaN(Date.parse(event.startDate)))
     )
     .map((event) => ({
-      title: event.name,
-      description: event.description ?? null,
+      title: decodeHtmlEntities(event.name) ?? event.name,
+      description: decodeHtmlEntities(event.description),
       startAt: new Date(event.startDate),
       endAt: event.endDate ? new Date(event.endDate) : null,
-      venueName: event.location?.name ?? null,
-      address: extractAddress(event.location),
+      venueName: decodeHtmlEntities(event.location?.name),
+      address: decodeHtmlEntities(extractAddress(event.location)),
       isFree: event.isAccessibleForFree ?? null,
       priceText: null,
-      organizer: source.organizer,
+      organizer: decodeHtmlEntities(extractOrganizerName(event.organizer)) ?? source.organizer,
       imageUrl: Array.isArray(event.image) ? event.image[0] ?? null : event.image ?? null,
       primaryUrl: event.url ?? source.url,
       sourceEventId: event.identifier ?? `${source.name}-${event.name}-${event.startDate}`,

@@ -8,6 +8,19 @@ if (!connectionString) {
   throw new Error("DATABASE_URL is not set")
 }
 
+// This seed data is fabricated demo content (fake speakers, placeholder
+// images, invented venues) meant only for a local/dev database. `prisma
+// migrate dev` runs this script automatically after every migration, and
+// this project uses a single hosted DATABASE_URL for both local work and
+// the deployed app, so an accidental run here would pollute real production
+// data — as happened once already. Require an explicit opt-in before writing.
+if (process.env.SEED_CONFIRM !== "yes-seed-fake-demo-data") {
+  throw new Error(
+    "Refusing to run prisma/seed.ts: this inserts fabricated demo events, not real data.\n" +
+      "Set SEED_CONFIRM=yes-seed-fake-demo-data only when you intend to seed a local/dev database."
+  )
+}
+
 const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString }),
 })

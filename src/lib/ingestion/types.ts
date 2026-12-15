@@ -44,4 +44,27 @@ export interface HtmlSourceConfig {
   selectors: HtmlListSelectors
 }
 
-export type SourceConfig = IcsSourceConfig | JsonLdSourceConfig | HtmlSourceConfig
+export interface CommudleSourceConfig {
+  type: "commudle"
+  name: string
+  url: string
+  /** Only events whose venue address, community name or tags mention this city are kept — Commudle's public API has no location filter. */
+  cityFilter: string
+}
+
+export interface LumaSourceConfig {
+  type: "luma"
+  name: string
+  url: string
+  /** The calendar's slug, e.g. "aaif-pune" for https://luma.com/aaif-pune */
+  slug: string
+  /** Only events whose venue city or name mention this city are kept — some Luma calendars cover multiple cities. */
+  cityFilter: string
+}
+
+export type SourceConfig =
+  | IcsSourceConfig
+  | JsonLdSourceConfig
+  | HtmlSourceConfig
+  | CommudleSourceConfig
+  | LumaSourceConfig

@@ -1,8 +1,9 @@
 import nodemailer from "nodemailer"
+import type { Transporter } from "nodemailer"
 
-let transporter: nodemailer.Transporter | null | undefined
+let transporter: Transporter | null | undefined
 
-function getTransporter(): nodemailer.Transporter | null {
+function getTransporter(): Transporter | null {
   if (transporter !== undefined) {
     return transporter
   }

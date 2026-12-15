@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { httpUrlSchema } from "@/lib/validation/url"
 
 export const submissionSchema = z
   .object({
@@ -16,7 +17,7 @@ export const submissionSchema = z
     isFree: z.boolean(),
     priceText: z.string().trim().max(100).optional().or(z.literal("")),
     organizer: z.string().trim().max(200).optional().or(z.literal("")),
-    primaryUrl: z.string().trim().url("Must be a valid URL"),
+    primaryUrl: httpUrlSchema,
     submitterEmail: z.string().trim().email().optional().or(z.literal("")),
   })
   .refine(

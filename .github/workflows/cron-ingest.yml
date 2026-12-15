@@ -1,8 +1,11 @@
 name: Cron - Event ingestion
 
+# Runs daily at 9:00 AM and 2:00 PM IST (03:30 and 08:30 UTC — India has no
+# DST, so this stays correct year-round) to check every configured source
+# (see src/lib/ingestion/sources.ts) for new AI-related Pune events.
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "30 3,8 * * *"
   workflow_dispatch: {}
 
 jobs:

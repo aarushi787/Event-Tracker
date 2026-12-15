@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { httpUrlSchema } from "@/lib/validation/url"
 
 export const noteSectionSchema = z.enum(["before", "after", "people"])
 
@@ -15,7 +16,7 @@ export const contactSchema = z.object({
   name: z.string().min(1, "Name is required").max(200),
   role: z.string().max(200).optional().or(z.literal("")),
   company: z.string().max(200).optional().or(z.literal("")),
-  linkedinUrl: z.string().url().optional().or(z.literal("")),
+  linkedinUrl: httpUrlSchema.optional().or(z.literal("")),
   followUpNote: z.string().max(2000).optional().or(z.literal("")),
 })
 

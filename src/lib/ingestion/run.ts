@@ -3,6 +3,8 @@ import { SOURCES } from "@/lib/ingestion/sources"
 import { fetchIcsEvents } from "@/lib/ingestion/adapters/ics"
 import { fetchJsonLdEvents } from "@/lib/ingestion/adapters/json-ld"
 import { fetchHtmlEvents } from "@/lib/ingestion/adapters/html"
+import { fetchCommudleEvents } from "@/lib/ingestion/adapters/commudle"
+import { fetchLumaEvents } from "@/lib/ingestion/adapters/luma"
 import { upsertEventFromRaw } from "@/lib/ingestion/upsert-event"
 import type { RawEvent, SourceConfig } from "@/lib/ingestion/types"
 
@@ -23,6 +25,10 @@ async function fetchSourceEvents(source: SourceConfig): Promise<RawEvent[]> {
       return fetchJsonLdEvents(source)
     case "html":
       return fetchHtmlEvents(source)
+    case "commudle":
+      return fetchCommudleEvents(source)
+    case "luma":
+      return fetchLumaEvents(source)
   }
 }
 

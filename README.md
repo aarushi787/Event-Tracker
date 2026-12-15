@@ -50,11 +50,17 @@ linking is skipped) when its variables are missing.
 
 ```bash
 npx prisma migrate dev --name init
-npx prisma db seed
+SEED_CONFIRM=yes-seed-fake-demo-data npx prisma db seed
 ```
 
 This creates the schema (see `prisma/schema.prisma`) and inserts ~10
-realistic sample Pune AI events (`prisma/seed.ts`).
+**fabricated** sample Pune AI events (`prisma/seed.ts`) — fake speakers,
+placeholder images, invented venues. The seed script refuses to run unless
+`SEED_CONFIRM=yes-seed-fake-demo-data` is set, since this project uses a
+single hosted `DATABASE_URL` for both local work and the deployed app, and
+`prisma migrate dev` would otherwise auto-seed whichever database that
+points at. Only set that variable against a local/dev database, never
+against the deployed one.
 
 ## 4. Run the dev server
 
@@ -64,12 +70,8 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-Test account (seeded by `prisma/seed.ts`):
-
-```text
-Email: phase2-test@example.com
-Password: testpass123
-```
+To test signed-in features locally, sign up for your own account at `/signup` —
+don't commit a real test account's credentials here, since this file is public.
 
 ## Project status
 
