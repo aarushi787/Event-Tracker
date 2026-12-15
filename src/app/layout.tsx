@@ -62,9 +62,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Image
                 src="/mccia-logo.png"
                 alt="MCCIA"
-                width={112}
-                height={112}
-                className="h-14 w-14 shrink-0 object-contain"
+                width={738}
+                height={210}
+                className="h-10 w-auto shrink-0 object-contain"
                 priority
               />
               <span>
